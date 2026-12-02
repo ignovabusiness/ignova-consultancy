@@ -16,6 +16,8 @@ import { headersFor, parseHeaders } from "./headers.mjs";
 const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(HERE, "out");
 const PORT = Number(process.env.PORT ?? 3961);
+/** Local only: never reachable from outside this machine (the live test reaches it through an SSH tunnel). */
+export const HOST = "127.0.0.1";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon", ".yml": "text/yaml" };
 
 /** The file a request path maps to inside out/, or null when there is none (never a path outside out/). */
@@ -64,6 +66,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const extra = Object.fromEntries(headersFor(RULES, urlPath));
     res.writeHead(file ? 200 : 404, { ...extra, "content-type": TYPES[path.extname(served)] ?? "application/octet-stream" });
     createReadStream(served).pipe(res);
-  // Local only: never reachable from outside this machine (the live test reaches it through an SSH tunnel).
-  }).listen(PORT, "127.0.0.1", () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}`));
+  }).listen(PORT, HOST, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}`));
 }
