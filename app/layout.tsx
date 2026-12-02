@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "~/components/analytics";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
-import { INDEXABLE, SITE_URL } from "~/lib/site";
+import { INDEXABLE, organizationJsonLd, SITE_URL } from "~/lib/site";
 import "./site.css";
 
 /** Manrope, served from the site itself (no font service): the Ignova look. */
@@ -34,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </div>
         <Footer />
         <Analytics />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

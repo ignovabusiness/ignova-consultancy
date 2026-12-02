@@ -15,3 +15,38 @@ export const HELLO_EMAIL = "hello@ignova.co.uk";
 export const PRIVACY_EMAIL = "privacy@ignova.co.uk";
 /** Whether search engines may index the site: off until launch. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
+
+/**
+ * The site's own pages (not Insights), for the sitemap. Insights pages are listed by the Insights code itself.
+ * Every address ends with "/", as the static export serves them.
+ */
+export const STATIC_PAGES: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/services/", priority: 0.9 },
+  { path: "/services/itsm-consultancy/", priority: 0.8 },
+  { path: "/services/automation-and-productivity/", priority: 0.8 },
+  { path: "/services/it-strategy-and-leadership/", priority: 0.8 },
+  { path: "/services/joiners-movers-leavers/", priority: 0.9 },
+  { path: "/about/", priority: 0.7 },
+  { path: "/book/", priority: 0.7 },
+  { path: "/contact/", priority: 0.6 },
+  { path: "/company/", priority: 0.3 },
+  { path: "/privacy/", priority: 0.3 },
+  { path: "/cookies/", priority: 0.3 },
+  { path: "/terms/", priority: 0.3 },
+  { path: "/accessibility/", priority: 0.3 },
+  { path: "/security/", priority: 0.3 },
+];
+
+/** The Organization structured data on every page (schema.org): who Ignova is, with no invented facts. */
+export const organizationJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Ignova",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/brand/ignova-logo-web.png`,
+  email: HELLO_EMAIL,
+  description: "An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns.",
+  areaServed: { "@type": "Country", name: "United Kingdom" },
+});
