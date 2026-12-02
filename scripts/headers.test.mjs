@@ -6,9 +6,9 @@ import { headersFor, parseHeaders } from "./headers.mjs";
 const rules = parseHeaders(readFileSync(path.join(import.meta.dirname, "..", "public", "_headers"), "utf8"));
 
 describe("the site's _headers, as Cloudflare Pages applies them", () => {
-  it("give every page the security headers, with no eval and no forms", () => {
+  it("give every page the security headers, with no eval, and forms to the site itself only", () => {
     const h = headersFor(rules, "/services/");
-    expect(h.get("content-security-policy")).toContain("form-action 'none'");
+    expect(h.get("content-security-policy")).toContain("form-action 'self'");
     expect(h.get("content-security-policy")).not.toContain("unsafe-eval");
     expect(h.get("cross-origin-opener-policy")).toBe("same-origin");
     expect(h.get("strict-transport-security")).toMatch(/max-age=31536000/);
@@ -23,6 +23,7 @@ describe("the site's _headers, as Cloudflare Pages applies them", () => {
     expect(csp).not.toContain("unsafe-eval");
     expect(h.get("cross-origin-opener-policy")).toBe("same-origin-allow-popups");
     expect(h.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(csp).toContain("form-action 'none'");
   });
 
   it("join a repeated header and honour a removal", () => {
