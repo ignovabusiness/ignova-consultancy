@@ -67,6 +67,27 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     expect(await problems()).toEqual([]);
   });
 
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the search form still submits to /insights/?q=, the policy allows it, and the list shows every article", async ({ page }) => {
+      // No page script runs here, so the policy is watched through the browser's own console reports.
+      const reports: string[] = [];
+      page.on("console", (m) => {
+        if (/Content Security Policy|Refused to/i.test(m.text())) reports.push(m.text());
+      });
+      await page.goto(`${SAMPLE}/insights/`);
+      const box = page.getByRole("searchbox", { name: "Search articles" });
+      await box.fill("catalogue");
+      const [response] = await Promise.all([page.waitForResponse((r) => r.url().startsWith(`${SAMPLE}/insights/?q=`)), box.press("Enter")]);
+      expect(response.status()).toBe(200);
+      await expect(page).toHaveURL(`${SAMPLE}/insights/?q=catalogue`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plain advice on IT service management, written to be used");
+      await expect(page.locator("article.card.art")).toHaveCount(4);
+      expect(reports).toEqual([]);
+    });
+  });
+
   test("a search in the address (?q=) runs when the page loads", async ({ page }) => {
     await page.goto(`${SAMPLE}/insights/?q=offboarding`);
     await expect(page.getByRole("searchbox", { name: "Search articles" })).toHaveValue("offboarding");
