@@ -8,16 +8,17 @@ The legal pages are not included: the lawyer reviews those. Their titles are lis
 
 1. The one-hour conversation is free, and said lightly: a free 30-minute consultation; then a free one-hour deep dive into a piece of work; then a high-level proposal for the work, with its cost. No other promises. This is on the Services page (How it works) and on Book.
 2. No reply-time promise anywhere. Contact stays as it is.
-3. The Founder's profile (name, photograph and its description, short bio, experience line and qualifications) is edited by the Founder in the blog editor (Author profiles), on the live site. The pages read it from there; nothing about the Founder is written into the pages. It shows on About and under every article.
+3. The Founder's profile (name, photograph and its description, short bio, experience line and qualifications) is edited by the Founder in the blog editor (Author profiles), on the live site. The pages read it from there; nothing about the Founder is written into the pages. It shows on About and under every article. The profile ships with the experience line and the three qualifications the Founder confirmed (they identify no one without the name); the name, photograph and bio are placeholders until the Founder fills them in.
 4. Booking is live at go-live, by a link to Microsoft Bookings. A launch build cannot be made without the link. The Book page's "Online booking opens soon" wording exists only before launch. The booking asks for the same details as the Reclaim free-trial sign-up, plus "What would you like to discuss?"; the privacy notice names them.
 5. Search: each page's browser tab title and search engine description now come from one list the Product Manager approved, and each page's first sentence names what the page is for (for example "Our ITSM consulting services: ..."). Both are shown under each page below.
-6. Left out of the approved mock-ups, and staying out (no promises the Founder has not made): Contact's "We reply within one working day"; Book's "After the call, a short written summary of what we discussed" and "a phone call if you prefer"; Book's "A proposal only if you ask for one. No follow-up calls unless you want them" (replaced by the steps above); the notes "For the Founder"; the highlight on the specialism in the menu and on the Services page (DEC-390).
+6. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". Confirmed.
+7. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirmed.
+8. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them. Confirmed.
+9. Left out of the approved mock-ups, and staying out (no promises the Founder has not made): Contact's "We reply within one working day"; Book's "After the call, a short written summary of what we discussed" and "a phone call if you prefer"; Book's "A proposal only if you ask for one. No follow-up calls unless you want them" (replaced by the steps above); the notes "For the Founder"; the highlight on the specialism in the menu and on the Services page (DEC-390).
 
 ## Still open
 
-1. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". The Founder's longer original hero paragraphs are not used. Confirm.
-2. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
-3. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
+None. Every wording question is answered (DEC-392).
 
 ## On every page: the header and the Services menu
 
