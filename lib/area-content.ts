@@ -25,7 +25,7 @@ export const AREA_CONTENT: AreaContent[] = [
     title: "ITSM consultancy",
     description: "Independent IT service management advice: health checks, process design to ITIL good practice, platform optimisation and service desk improvement.",
     h1: "Practical IT service management advice, from how it runs today to how it should",
-    lede: "Independent advice on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.",
+    lede: "Independent ITSM consultancy for UK organisations, on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.",
     sections: [
       {
         id: "health-checks",
@@ -144,7 +144,7 @@ export const AREA_CONTENT: AreaContent[] = [
     title: "Joiners, movers, leavers and equipment returns",
     description: "Our specialism: joiner, mover and leaver processes and equipment returns, understood, redesigned and automated, with nothing left behind.",
     h1: "One process from the first day of employment to the return of the last piece of equipment",
-    lede: "Our specialism. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.",
+    lede: "Our specialism: the joiners, movers and leavers process. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.",
     visual: "lifecycle",
     sections: [
       {

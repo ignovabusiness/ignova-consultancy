@@ -32,7 +32,7 @@ export default function Services() {
           <p className="eyebrow">Services</p>
           <h1>Advice and guidance on IT service management, automation and strategy</h1>
           <p className="lede">
-            Three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
+            Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/book/" data-forward>

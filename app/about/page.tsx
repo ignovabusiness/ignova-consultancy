@@ -21,7 +21,7 @@ export default function About() {
           <p className="eyebrow">About</p>
           <h1>About Ignova</h1>
           <p className="lede">
-            Ignova is an IT Service Management consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the
+            Ignova is an independent IT Service Management (ITSM) consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the
             improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.
           </p>
           <h2>The founder</h2>

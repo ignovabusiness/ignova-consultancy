@@ -16,7 +16,7 @@ export default function Contact() {
         <div className="copy">
           <p className="eyebrow">Contact</p>
           <h1>Talk to Ignova</h1>
-          <p className="lede">The quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.</p>
+          <p className="lede">To contact an ITSM consultant, the quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.</p>
           <div className="actions">
             <Link className="btn primary" href="/book/" data-forward>
               Book a free consultation

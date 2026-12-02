@@ -21,7 +21,7 @@ export default function Book() {
           <p className="eyebrow">Book a free consultation</p>
           <h1>A free, remote call about one of your services or processes</h1>
           <p className="lede">
-            Thirty minutes about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.
+            A free, 30-minute ITSM consultation about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.
           </p>
           <div className="cards">
             <div className="card">
