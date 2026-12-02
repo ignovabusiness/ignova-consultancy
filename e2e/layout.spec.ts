@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+import { STATIC_PAGES } from "../lib/site";
+import { expectNoOverflow, watch } from "./helpers";
+import { REAL, SAMPLE } from "./urls";
+
+// Every page of the site, with the security headers applied (public/_headers, by scripts/serve.mjs): nothing scrolls
+// sideways at desktop, laptop and phone widths, and the Content Security Policy blocks nothing the pages use.
+const PAGES = [
+  ...STATIC_PAGES.map((p) => `${REAL}${p.path}`),
+  `${REAL}/insights/`,
+  `${REAL}/insights/category/joiners-movers-leavers/`,
+  `${SAMPLE}/insights/`,
+  `${SAMPLE}/insights/category/joiners-movers-leavers/`,
+  `${SAMPLE}/insights/test-leavers/`,
+];
+const WIDTHS = [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+];
+
+for (const viewport of WIDTHS) {
+  test.describe(`at ${viewport.width}px wide`, () => {
+    test.use({ viewport });
+
+    test("no page scrolls sideways and the policy blocks nothing", async ({ page }) => {
+      test.setTimeout(90_000);
+      const problems = await watch(page);
+      for (const url of PAGES) {
+        const response = await page.goto(url, { waitUntil: "networkidle" });
+        expect(response?.status(), url).toBe(200);
+        expect(response?.headers()["content-security-policy"], `${url} carries the policy`).toContain("default-src 'self'");
+        await expectNoOverflow(page, url.replace(/^http:\/\/localhost:\d+/, ""));
+      }
+      expect(await problems()).toEqual([]);
+    });
+  });
+}
+
+test("the menus open without the policy blocking anything", async ({ page }) => {
+  const problems = await watch(page);
+  await page.goto(`${REAL}/`);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
+  await expectNoOverflow(page, "/ with the Services menu open");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expectNoOverflow(page, "/ with the phone menu open");
+  expect(await problems()).toEqual([]);
+});
