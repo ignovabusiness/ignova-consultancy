@@ -25,6 +25,17 @@ const marked = new Marked({
       const external = /^https?:/i.test(safe);
       return `<a class="link" href="${escape(safe)}"${title ? ` title="${escape(title)}"` : ""}${external ? ' rel="noreferrer"' : ""}>${text}</a>`;
     },
+    // Each cell carries its column's heading, so a narrow screen can show the table as one card per row (BUG-291).
+    // The roles keep it a table for screen readers when the stylesheet changes how it is laid out.
+    table({ header, rows }: Tokens.Table) {
+      // The heading as marked renders it is already escaped; only its tags come off.
+      const labels = header.map((h) => this.parser.parseInline(h.tokens).replace(/<[^>]+>/g, ""));
+      const head = header.map((h) => `<th role="columnheader" scope="col">${this.parser.parseInline(h.tokens)}</th>`).join("");
+      const body = rows
+        .map((row) => `<tr role="row">${row.map((c, i) => `<td role="cell" data-label="${labels[i] ?? ""}">${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`)
+        .join("\n");
+      return `<table role="table"><thead role="rowgroup"><tr role="row">${head}</tr></thead><tbody role="rowgroup">\n${body}\n</tbody></table>\n`;
+    },
     image({ href, title, text }: Tokens.Image) {
       const safe = /^(https?:|\/)/i.test(href) ? href : "";
       if (!safe) return "";

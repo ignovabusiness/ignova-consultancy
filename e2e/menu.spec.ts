@@ -14,8 +14,9 @@ test.describe("the Services menu (desktop)", () => {
     await page.keyboard.press("Enter");
     await expect(button).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
+    // The menu comes next in the Tab order (BUG-288).
     await page.keyboard.press("Tab");
-    await expect(page.locator(":focus")).toHaveText(/./);
+    await expect(panel.getByRole("link").first()).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
     await expect(button).toBeFocused();
@@ -24,6 +25,21 @@ test.describe("the Services menu (desktop)", () => {
     await page.keyboard.press("Space");
     await expect(panel).toBeHidden();
     expect(await problems()).toEqual([]);
+  });
+
+  test("Tab goes through every link in it, then on to Insights, and the menu closes (BUG-288)", async ({ page }) => {
+    await page.goto(`${REAL}/`);
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const panel = page.locator("#services-menu");
+    await nav.getByRole("button", { name: "Services" }).focus();
+    await page.keyboard.press("Enter");
+    const links = await panel.getByRole("link").count();
+    expect(links).toBeGreaterThan(10);
+    for (let i = 0; i < links; i++) await page.keyboard.press("Tab");
+    await expect(panel.getByRole("link").last()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(nav.getByRole("link", { name: "Insights" })).toBeFocused();
+    await expect(panel).toBeHidden();
   });
 
   test("never opens on hover alone, closes on a click outside, and its links are in the page while closed", async ({ page }) => {
@@ -80,5 +96,29 @@ test.describe("the phone menu sheet", () => {
     await expect(page).toHaveURL(`${REAL}/insights/`);
     await expect(page.locator("#site-menu")).toBeHidden();
     await expect(page.locator("body")).not.toHaveClass(/menu-open/);
+  });
+});
+
+test.describe("without JavaScript (BUG-289)", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Services is a link to the services page", async ({ page }) => {
+    await page.goto(`${REAL}/`);
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("button", { name: "Services" })).toHaveCount(0);
+    await nav.getByRole("link", { name: "Services" }).click();
+    await expect(page).toHaveURL(`${REAL}/services/`);
+  });
+
+  test.describe("on a phone", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("Menu is a link to the footer, which has every page", async ({ page }) => {
+      await page.goto(`${REAL}/`);
+      await expect(page.getByRole("button", { name: "Menu" })).toHaveCount(0);
+      await page.getByRole("link", { name: "Menu" }).click();
+      await expect(page).toHaveURL(`${REAL}/#site-footer`);
+      await expect(page.locator("footer#site-footer").getByRole("link", { name: "All services" })).toBeInViewport();
+    });
   });
 });

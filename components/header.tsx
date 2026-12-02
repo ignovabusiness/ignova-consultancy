@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AREAS, areaHref, offeringHref } from "~/lib/services";
 
 const NAV = [
@@ -17,13 +17,30 @@ const Chevron = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const MenuIcon = ({ open }: { open: boolean }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+  </svg>
+);
+
+const noSubscribe = () => () => {};
+
 /**
  * The header on every page: the logo; Services (a disclosure that opens the mega menu, never on hover alone), Insights,
  * About and Contact; the outlined "Book a free consultation". Below 1024px a menu button opens a full-width sheet with
  * Services as an accordion. The menu's links are in the page's HTML even while closed, so search engines see them.
+ * The Services menu comes straight after its button in the page, so the next Tab goes into it (BUG-288). Until the
+ * page's script runs (or with JavaScript off), Services is a link to /services/ and Menu a link to the footer, so
+ * neither is a button that does nothing (BUG-289).
  */
 export function Header() {
   const pathname = usePathname() ?? "/";
+  // False in the static HTML and until the page's script has run; true after.
+  const live = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
   // Each menu remembers the page it was opened on, so going to another page closes it.
   const [megaAt, setMegaAt] = useState<string | null>(null);
   const [sheetAt, setSheetAt] = useState<string | null>(null);
@@ -52,6 +69,12 @@ export function Header() {
       setMegaAt(null);
       setSheetAt(null);
     };
+    // Tabbing out of the Services menu closes it.
+    const onFocus = (e: FocusEvent) => {
+      const target = e.target as Node;
+      if (megaButton.current?.contains(target) || document.getElementById("services-menu")?.contains(target)) return;
+      setMegaAt(null);
+    };
     const onClick = (e: MouseEvent) => {
       if (header.current && !header.current.contains(e.target as Node)) {
         setMegaAt(null);
@@ -60,7 +83,9 @@ export function Header() {
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
+    if (mega) document.addEventListener("focusin", onFocus);
     return () => {
+      document.removeEventListener("focusin", onFocus);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
     };
@@ -80,17 +105,55 @@ export function Header() {
           <img src="/brand/ignova-logo-web.png" alt="Ignova" width={1580} height={426} />
         </Link>
         <nav className="main" aria-label="Main">
-          <button
-            ref={megaButton}
-            type="button"
-            aria-expanded={mega}
-            aria-controls="services-menu"
-            aria-current={pathname.startsWith("/services/") ? "page" : undefined}
-            onClick={() => setMega((open) => !open)}
-          >
-            Services
-            <Chevron className="chev" />
-          </button>
+          {live ? (
+            <button
+              ref={megaButton}
+              type="button"
+              aria-expanded={mega}
+              aria-controls="services-menu"
+              aria-current={pathname.startsWith("/services/") ? "page" : undefined}
+              onClick={() => setMega((open) => !open)}
+            >
+              Services
+              <Chevron className="chev" />
+            </button>
+          ) : (
+            <Link href="/services/" aria-current={current("/services/")}>
+              Services
+              <Chevron className="chev" />
+            </Link>
+          )}
+          <div className="mega" id="services-menu" hidden={!mega}>
+            <div className="wrap">
+              <div className="mega-grid">
+                {AREAS.map((area) => (
+                  <div className="mega-col" key={area.slug}>
+                    <Link className="mega-cat" href={areaHref(area)} onClick={close}>
+                      {area.name} →
+                    </Link>
+                    <ul>
+                      {area.offerings.map((o) => (
+                        <li key={o.id}>
+                          <Link href={offeringHref(area, o)} onClick={close}>
+                            <b>{o.name}</b>
+                            <span>{o.summary}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="mega-foot">
+                <Link className="link" href="/services/" onClick={close}>
+                  All services →
+                </Link>
+                <Link className="link" href="/book/" onClick={close}>
+                  Book a free consultation →
+                </Link>
+              </div>
+            </div>
+          </div>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={current(n.href)}>
               {n.label}
@@ -101,43 +164,15 @@ export function Header() {
           <Link className="btn secondary" href="/book/">
             Book a free consultation
           </Link>
-          <button ref={menuButton} type="button" className="menu" aria-label="Menu" aria-expanded={sheet} aria-controls="site-menu" onClick={() => setSheet((open) => !open)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {sheet ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div className="mega" id="services-menu" hidden={!mega}>
-        <div className="wrap">
-          <div className="mega-grid">
-            {AREAS.map((area) => (
-              <div className="mega-col" key={area.slug}>
-                <Link className="mega-cat" href={areaHref(area)} onClick={close}>
-                  {area.name} →
-                </Link>
-                <ul>
-                  {area.offerings.map((o) => (
-                    <li key={o.id}>
-                      <Link href={offeringHref(area, o)} onClick={close}>
-                        <b>{o.name}</b>
-                        <span>{o.summary}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mega-foot">
-            <Link className="link" href="/services/" onClick={close}>
-              All services →
-            </Link>
-            <Link className="link" href="/book/" onClick={close}>
-              Book a free consultation →
-            </Link>
-          </div>
+          {live ? (
+            <button ref={menuButton} type="button" className="menu" aria-label="Menu" aria-expanded={sheet} aria-controls="site-menu" onClick={() => setSheet((open) => !open)}>
+              <MenuIcon open={sheet} />
+            </button>
+          ) : (
+            <a className="menu" href="#site-footer" aria-label="Menu">
+              <MenuIcon open={false} />
+            </a>
+          )}
         </div>
       </div>
 

@@ -7,7 +7,7 @@ import { CardGrid } from "./article-card";
 /**
  * The search box on the Insights list. The index is fetched once, on the first search, and filtered here in the
  * browser (no search service). The query is kept in the address (?q=), so a search can be shared or reloaded.
- * Without JavaScript the form still submits, and the list shows every article.
+ * Without JavaScript the search cannot run (a static site has no server to filter on), so a note says so (BUG-289).
  */
 export function InsightsSearch({ indexPath, chips, children }: { indexPath: string; chips: React.ReactNode; children: React.ReactNode }) {
   const [query, setQuery] = useState("");
@@ -78,6 +78,9 @@ export function InsightsSearch({ indexPath, chips, children }: { indexPath: stri
             Search
           </button>
         </form>
+        <noscript>
+          <p className="small muted">The search needs JavaScript, which is switched off in this browser. Browse a category instead.</p>
+        </noscript>
         {failed && (
           <p className="small muted" role="alert">
             The search could not load. Please try again, or browse a category.

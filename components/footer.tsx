@@ -28,7 +28,7 @@ export function Footer() {
     },
   ];
   return (
-    <footer className="site">
+    <footer className="site" id="site-footer">
       <div className="wrap">
         <div className="cols">
           <div className="brand">

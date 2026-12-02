@@ -47,3 +47,22 @@ test("the menus open without the policy blocking anything", async ({ page }) => 
   await expectNoOverflow(page, "/ with the phone menu open");
   expect(await problems()).toEqual([]);
 });
+
+test.describe("the privacy notice's tables on a phone (BUG-291)", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("show one card per row, every value on screen under its column's heading", async ({ page }) => {
+    await page.goto(`${REAL}/privacy/`);
+    const tables = page.locator("main table");
+    expect(await tables.count()).toBeGreaterThanOrEqual(2);
+    for (const cell of await page.locator("main td").all()) {
+      const box = await cell.boundingBox();
+      expect(box, "a cell is laid out").not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+      expect(await cell.getAttribute("data-label")).toMatch(/^(What|Why|Lawful basis|Who|What they do|Where)$/);
+    }
+    // Still a table to a screen reader.
+    await expect(page.getByRole("table").first().getByRole("columnheader", { name: "Lawful basis" })).toHaveCount(1);
+  });
+});

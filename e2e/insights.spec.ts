@@ -70,7 +70,7 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
-    test("the search form still submits to /insights/?q=, the policy allows it, and the list shows every article", async ({ page }) => {
+    test("the search form still submits to /insights/?q=, the policy allows it, the list shows every article, and a note says the search did not run (BUG-289)", async ({ page }) => {
       // No page script runs here, so the policy is watched through the browser's own console reports.
       const reports: string[] = [];
       page.on("console", (m) => {
@@ -84,6 +84,9 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
       await expect(page).toHaveURL(`${SAMPLE}/insights/?q=catalogue`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plain advice on IT service management, written to be used");
       await expect(page.locator("article.card.art")).toHaveCount(4);
+      // Playwright switches scripts off without the browser showing <noscript> (a browser with JavaScript off does),
+      // so the note is checked in the page's HTML, straight after the form.
+      expect(await page.locator("form[role=search] + noscript").textContent()).toContain("The search needs JavaScript, which is switched off in this browser. Browse a category instead.");
       expect(reports).toEqual([]);
     });
   });

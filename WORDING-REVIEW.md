@@ -222,22 +222,26 @@ Bullet: Health checks and assessments
 Bullet: Process design and improvement
 Bullet: Platform optimisation
 Bullet: Service desk and operations improvement
+Link text: See the page →
 Label: AUTOMATION AND PRODUCTIVITY
 H3: Automation that starts from the process, not the tool
 Bullet: ITSM automation
 Bullet: Workflow and approval automation
 Bullet: Reducing manual administration
+Link text: See the page →
 Label: IT STRATEGY AND LEADERSHIP
 H3: Clear direction for IT, and someone to help carry it
 Bullet: Operating model and governance
 Bullet: Fractional IT leadership
 Bullet: Business cases and roadmaps
+Link text: See the page →
 Label: JOINERS, MOVERS, LEAVERS AND RETURNS
 H3: Joiners, movers, leavers and equipment returns
 Bullet: Joiners: ready from day one
 Bullet: Movers: every change accounted for
 Bullet: Leavers: securely closed out
 Bullet: Equipment returns: nothing left behind
+Link text: See the page →
 Label: How it works
 H2: From a first conversation to a proposal
 H3: A free 30-minute consultation
@@ -446,6 +450,11 @@ Chip: Movers: every change accounted for
 Chip: Leavers: securely closed out
 Chip: Equipment returns: nothing left behind
 Picture description: The employee lifecycle as a loop: join, move, leave, return
+Picture words: Join; ready from day one
+Picture words: Move; every change accounted for
+Picture words: Leave; securely closed out
+Picture words: Return; nothing left behind
+Picture words: One process, start to finish
 Label: Joiners, movers, leavers and equipment returns
 H2: Joiners: ready from day one
 Text: Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.

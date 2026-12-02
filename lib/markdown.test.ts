@@ -8,8 +8,15 @@ describe("markdownToHtml", () => {
     expect(html).toContain('<h2 id="who-we-are">Who we are</h2>');
     expect(html).toContain("<li>one</li>");
     expect(html).toContain("<blockquote>");
-    expect(html).toContain("<table>");
+    expect(html).toContain('<table role="table">');
     expect(html).not.toContain("<h1");
+  });
+
+  it("labels each table cell with its column's heading, for the phone layout (BUG-291)", () => {
+    const html = markdownToHtml('| **What** | Why "it" |\n|---|---|\n| *Visits* | [Security](/security/) |\n');
+    expect(html).toContain('<th role="columnheader" scope="col"><strong>What</strong></th>');
+    expect(html).toContain('<td role="cell" data-label="What"><em>Visits</em></td>');
+    expect(html).toContain('<td role="cell" data-label="Why &quot;it&quot;"><a class="link" href="/security/">Security</a></td>');
   });
 
   it("shows raw HTML as text, never as markup", () => {

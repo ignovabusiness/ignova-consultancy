@@ -20,14 +20,14 @@ export function Lifecycle() {
       <g fontFamily={font} fontWeight="700" fontSize="17" fill="#1c1f24" textAnchor="middle">
         <rect x="240" y="48" width="120" height="60" rx="12" fill="#fff" stroke="#dcdfe3" />
         <text x="300" y="74">Join</text>
-        <text x="300" y="94" fontSize="11" fontWeight="500" fill="#4a5059">ready on day one</text>
-        <rect x="390" y="200" width="150" height="60" rx="12" fill="#fff" stroke="#dcdfe3" />
+        <text x="300" y="94" fontSize="11" fontWeight="500" fill="#4a5059">ready from day one</text>
+        <rect x="380" y="200" width="170" height="60" rx="12" fill="#fff" stroke="#dcdfe3" />
         <text x="465" y="226">Move</text>
-        <text x="465" y="246" fontSize="11" fontWeight="500" fill="#4a5059">every change carried through</text>
+        <text x="465" y="246" fontSize="11" fontWeight="500" fill="#4a5059">every change accounted for</text>
         <rect x="240" y="350" width="120" height="60" rx="12" fill="#fff" stroke="#dcdfe3" />
         <text x="300" y="376">Leave</text>
         <text x="300" y="396" fontSize="11" fontWeight="500" fill="#4a5059">securely closed out</text>
-        <rect x="60" y="200" width="150" height="60" rx="12" fill="#fff1ea" stroke="#c43d0f" />
+        <rect x="50" y="200" width="170" height="60" rx="12" fill="#fff1ea" stroke="#c43d0f" />
         <text x="135" y="226" fill="#a0330c">Return</text>
         <text x="135" y="246" fontSize="11" fontWeight="500" fill="#a0330c">nothing left behind</text>
         <text x="300" y="224" fontSize="13" fontWeight="600" fill="#4a5059">One process,</text>
