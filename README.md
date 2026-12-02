@@ -21,7 +21,9 @@ repository (`npm run lint` checks this), so the folder can be moved into its own
 ## Hosting
 
 The build is plain files in `out/`, so any static host can serve it (DEC-390: the host is not decided). Nothing in
-the site needs a server, except the small sign-in helper the blog editor uses (added later, in `auth/`).
+the site needs a server, except the blog editor's sign-in helper: two Cloudflare Pages Functions in `functions/api/decap/`,
+with their logic in `functions/_lib/decap-oauth.ts`. Their settings are `GITHUB_CLIENT_ID`, `SITE_ORIGIN` and the secret
+`GITHUB_CLIENT_SECRET` (see `.dev.vars.example`).
 
 The site is not indexed until launch: `robots` in `app/layout.tsx` is switched on as a launch step.
 
