@@ -64,5 +64,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const extra = Object.fromEntries(headersFor(RULES, urlPath));
     res.writeHead(file ? 200 : 404, { ...extra, "content-type": TYPES[path.extname(served)] ?? "application/octet-stream" });
     createReadStream(served).pipe(res);
-  }).listen(PORT, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}`));
+  // Local only: never reachable from outside this machine (the live test reaches it through an SSH tunnel).
+  }).listen(PORT, "127.0.0.1", () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}`));
 }
