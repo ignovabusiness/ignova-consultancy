@@ -30,7 +30,7 @@ for (const viewport of WIDTHS) {
         const response = await page.goto(url, { waitUntil: "networkidle" });
         expect(response?.status(), url).toBe(200);
         expect(response?.headers()["content-security-policy"], `${url} carries the policy`).toContain("default-src 'self'");
-        await expectNoOverflow(page, url.replace(/^http:\/\/localhost:\d+/, ""));
+        await expectNoOverflow(page, url.replace(/^http:\/\/127\.0\.0\.1:\d+/, ""));
       }
       expect(await problems()).toEqual([]);
     });
