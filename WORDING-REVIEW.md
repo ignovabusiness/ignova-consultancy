@@ -1,20 +1,23 @@
 # Consultancy Website: wording review pack
 
-Every sentence a visitor sees, page by page and in page order, taken from the built site (branch consultancy at 83ff68a9, the same as main). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
+Every sentence a visitor sees, page by page and in page order, taken from the built site (on main 70d44cbe plus the DEC-392 changes). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
 
 The legal pages are not included: the lawyer reviews those. Their titles are listed at the end.
 
-## Open wording questions
+## Answered (DEC-392, 2 December 2026)
 
-1. Is the one-hour detailed conversation free? The site does not say either way. It appears on the Services hub (How it works, step 2: "A one-hour detailed conversation") and on Book ("If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you").
-2. A reply-time promise on Contact. The approved mock-up said "We reply within one working day." It was left out because it is a promise the Founder has not made. Add it back, change it (for example "within two working days"), or leave it out?
-3. The Founder's profile. The name, photograph and short bio are placeholders ("[Founder's name]", "[A short bio, written by the Founder]"). The Founder fills them in the blog editor (Author profiles), not in this document. They show on About and under every article. Also confirm the experience line: "Over 10 years in IT service management and IT operations leadership."
-4. Left out of, or softened from, the approved mock-ups (each can come back in this review): (a) Contact: "We reply within one working day." (b) Book: "After the call, a short written summary of what we discussed." (c) Book: "a phone call if you prefer" (the call is now video only). (d) Book: "A proposal only if you ask for one. No follow-up calls unless you want them", replaced by the Founder's model: "If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you." (e) The Services hub's placeholder about how services are bought, replaced by How it works in three steps, with no prices. (f) The notes "For the Founder" on the mock-ups. (g) The highlight on the specialism in the menu and on the Services hub (DEC-390).
-5. Book, before the Microsoft Bookings link exists: "Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time." Once the link is set, the same card says: "The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this." with the button "Choose a time on Microsoft Bookings". Is the interim wording right?
-6. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". The Founder's longer original hero paragraphs are not used. Confirm.
-7. The search engine descriptions (the "Search engine description" line under each page) were written by the developers, not the Founder. Each is about 160 characters at most. Review them as wording.
-8. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
-9. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
+1. The one-hour conversation is free, and said lightly: a free 30-minute consultation; then a free one-hour deep dive into a piece of work; then a high-level proposal for the work, with its cost. No other promises. This is on the Services page (How it works) and on Book.
+2. No reply-time promise anywhere. Contact stays as it is.
+3. The Founder's profile (name, photograph and its description, short bio, experience line and qualifications) is edited by the Founder in the blog editor (Author profiles), on the live site. The pages read it from there; nothing about the Founder is written into the pages. It shows on About and under every article.
+4. Booking is live at go-live, by a link to Microsoft Bookings. A launch build cannot be made without the link. The Book page's "Online booking opens soon" wording exists only before launch. The booking asks for the same details as the Reclaim free-trial sign-up, plus "What would you like to discuss?"; the privacy notice names them.
+5. Left out of the approved mock-ups, and staying out (no promises the Founder has not made): Contact's "We reply within one working day"; Book's "After the call, a short written summary of what we discussed" and "a phone call if you prefer"; Book's "A proposal only if you ask for one. No follow-up calls unless you want them" (replaced by the steps above); the notes "For the Founder"; the highlight on the specialism in the menu and on the Services page (DEC-390).
+
+## Still open
+
+1. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". The Founder's longer original hero paragraphs are not used. Confirm.
+2. The search engine descriptions (the "Search engine description" line under each page) were written by the developers, not the Founder. Each is about 160 characters at most. Review them as wording.
+3. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
+4. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
 
 ## On every page: the header and the Services menu
 
@@ -238,10 +241,10 @@ Label: How it works
 H2: From a first conversation to a proposal
 H3: A free 30-minute consultation
 Text: A remote call about the service or process you want to improve: how it runs today, and whether Ignova can help.
-H3: A one-hour detailed conversation
-Text: A closer look at one specific problem or need, with the people who know it best.
-H3: A high-level proposal, tailored to you
-Text: What we recommend, how we would help, and what it involves, written for your organisation.
+H3: A free one-hour deep dive
+Text: A closer look at one piece of work, with the people who know it best.
+H3: A high-level proposal, with its cost
+Text: What we recommend for the work, how we would help, and what it would cost.
 H2: Not sure where to start?
 Text: One process that everyone complains about is often the best place to start. The consultation is the place to work out which.
 Button: Book a free consultation
@@ -505,6 +508,7 @@ Button: Write to us
 Address: /about/
 Browser tab title: About | Ignova
 Search engine description: Ignova is an IT Service Management consultancy run from the United Kingdom, with a specialism in joiners, movers, leavers and equipment returns.
+Note: the profile's lines (name, role, experience, bio, qualifications) come from the Founder's profile in the blog editor; shown here with the placeholders the site ships with.
 
 Label: About
 H1: About Ignova
@@ -538,7 +542,7 @@ Button: Book a free consultation
 Address: /book/
 Browser tab title: Book a free consultation | Ignova
 Search engine description: A free, remote 30-minute call about one of your IT services or processes: how it runs today, where it breaks, and whether Ignova can help.
-Note: as it shows until the Microsoft Bookings link is set (see question 5).
+Note: as built before launch, with no Bookings link yet. At launch the "Choose a time" card reads instead: Text: The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this. / Button: Choose a time on Microsoft Bookings
 
 Label: Book a free consultation
 H1: A free, remote call about one of your services or processes
@@ -553,7 +557,7 @@ Bullet: Where: remote, by video call
 Bullet: Who: you and whoever runs the process with you; no preparation needed
 H2: What happens after you book
 Bullet: A confirmation email with the call link and a calendar invitation, from Microsoft Bookings
-Bullet: If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you
+Bullet: If it is useful, a free one-hour deep dive into a piece of work, then a high-level proposal for the work, with its cost
 H2: Choose a time
 Text: Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time.
 Text: Prefer to write first? Email us.

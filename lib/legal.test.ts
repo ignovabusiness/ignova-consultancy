@@ -18,6 +18,8 @@ describe("the legal pages", () => {
     expect(text.privacy).toContain("Microsoft Bookings");
     expect(text.privacy).toContain("mailto:privacy@ignova.co.uk");
     expect(text.privacy).toContain("hello@ignova.co.uk");
+    // The booking asks for the trial sign-up's details plus the topic (DEC-392).
+    for (const detail of ["its sector and its size", "your department and job title", "what you would like to discuss"]) expect(text.privacy).toContain(detail);
   });
 
   it("writes dates in full", () => {

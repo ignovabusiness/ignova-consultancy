@@ -17,11 +17,11 @@ const HEADLINES: Record<string, string> = {
   "joiners-movers-leavers": "Joiners, movers, leavers and equipment returns",
 };
 
-/** How services are bought (DEC-390 item 8): three steps, no prices; whether the hour is free is not said yet. */
+/** How services are bought (DEC-390 item 8, DEC-392): three light steps, no prices on the site, no other promises. */
 const HOW_IT_WORKS = [
   { title: "A free 30-minute consultation", text: "A remote call about the service or process you want to improve: how it runs today, and whether Ignova can help." },
-  { title: "A one-hour detailed conversation", text: "A closer look at one specific problem or need, with the people who know it best." },
-  { title: "A high-level proposal, tailored to you", text: "What we recommend, how we would help, and what it involves, written for your organisation." },
+  { title: "A free one-hour deep dive", text: "A closer look at one piece of work, with the people who know it best." },
+  { title: "A high-level proposal, with its cost", text: "What we recommend for the work, how we would help, and what it would cost." },
 ];
 
 export default function Services() {

@@ -6,10 +6,11 @@ export const SITE_NAME = "Ignova";
 /** The site's own address, for canonical links, the sitemap and previews. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ignova.co.uk").replace(/\/$/, "");
 /**
- * The Founder's Microsoft Bookings page (DEC-388: a link, never an embed). Not set until the Founder creates it; until
- * then the Book page says how to write to us instead.
+ * The Founder's Microsoft Bookings page (DEC-388: a link, never an embed). Required for a launch build
+ * (scripts/check-launch.mjs, DEC-392); a pre-launch build without it says to email instead. Only an https address is
+ * used.
  */
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
+export const BOOKING_URL = /^https:\/\/\S+$/.test(process.env.NEXT_PUBLIC_BOOKING_URL ?? "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : "";
 /** The public addresses (DEC-390 item 5). */
 export const HELLO_EMAIL = "hello@ignova.co.uk";
 export const PRIVACY_EMAIL = "privacy@ignova.co.uk";

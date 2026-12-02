@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 /**
  * Book: the free consultation, booked on Microsoft Bookings by a link (DEC-388; never embedded, so this site sets no
- * cookies for it). Until the Founder's Bookings page exists (NEXT_PUBLIC_BOOKING_URL), the card says to email instead.
+ * cookies for it). The link is required for a launch build (scripts/check-launch.mjs, DEC-392); only a pre-launch build,
+ * with no link yet, says to email instead.
  */
 export default function Book() {
   return (
@@ -52,7 +53,7 @@ export default function Book() {
               <h2 className="h3-size">What happens after you book</h2>
               <ul>
                 <li>A confirmation email with the call link and a calendar invitation, from Microsoft Bookings</li>
-                <li>If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you</li>
+                <li>If it is useful, a free one-hour deep dive into a piece of work, then a high-level proposal for the work, with its cost</li>
               </ul>
             </div>
           </div>
