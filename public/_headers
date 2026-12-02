@@ -1,5 +1,6 @@
 # Security headers for Cloudflare Pages (DEC-391). Every page is static. Scripts are the site's own, plus Next's
-# inline page data and, once its token is set, Cloudflare's cookie-free statistics beacon.
+# inline page data and, once its token is set, Cloudflare's cookie-free statistics beacon. Pages applies every rule
+# whose path matches; "! Name" removes a header an earlier rule set. scripts/headers.test.mjs checks the result.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -8,6 +9,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
 
-# The blog editor is never indexed.
+# The blog editor (Decap CMS): never indexed; it talks to GitHub's API and shows GitHub's pictures; its sign-in opens
+# a popup that must keep its opener, so this path allows popups. Decap's styles are inline; its scripts are the
+# site's own (DEC-389: no CDN).
 /admin/*
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   X-Robots-Tag: noindex, nofollow

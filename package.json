@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev --port 3960",
-    "build": "next build",
+    "build": "next build && node scripts/copy-admin.mjs",
     "serve": "node scripts/serve.mjs",
     "lint": "node scripts/check-separation.mjs && eslint",
     "typecheck": "tsc --noEmit",
