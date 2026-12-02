@@ -1,0 +1,736 @@
+# Consultancy Website: wording review pack
+
+Every sentence a visitor sees, page by page and in page order, taken from the built site (branch consultancy at 83ff68a9, the same as main). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
+
+The legal pages are not included: the lawyer reviews those. Their titles are listed at the end.
+
+## Open wording questions
+
+1. Is the one-hour detailed conversation free? The site does not say either way. It appears on the Services hub (How it works, step 2: "A one-hour detailed conversation") and on Book ("If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you").
+2. A reply-time promise on Contact. The approved mock-up said "We reply within one working day." It was left out because it is a promise the Founder has not made. Add it back, change it (for example "within two working days"), or leave it out?
+3. The Founder's profile. The name, photograph and short bio are placeholders ("[Founder's name]", "[A short bio, written by the Founder]"). The Founder fills them in the blog editor (Author profiles), not in this document. They show on About and under every article. Also confirm the experience line: "Over 10 years in IT service management and IT operations leadership."
+4. Left out of, or softened from, the approved mock-ups (each can come back in this review): (a) Contact: "We reply within one working day." (b) Book: "After the call, a short written summary of what we discussed." (c) Book: "a phone call if you prefer" (the call is now video only). (d) Book: "A proposal only if you ask for one. No follow-up calls unless you want them", replaced by the Founder's model: "If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you." (e) The Services hub's placeholder about how services are bought, replaced by How it works in three steps, with no prices. (f) The notes "For the Founder" on the mock-ups. (g) The highlight on the specialism in the menu and on the Services hub (DEC-390).
+5. Book, before the Microsoft Bookings link exists: "Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time." Once the link is set, the same card says: "The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this." with the button "Choose a time on Microsoft Bookings". Is the interim wording right?
+6. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". The Founder's longer original hero paragraphs are not used. Confirm.
+7. The search engine descriptions (the "Search engine description" line under each page) were written by the developers, not the Founder. Each is about 160 characters at most. Review them as wording.
+8. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
+9. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
+
+## On every page: the header and the Services menu
+
+Link: Ignova home
+Picture description: Ignova
+Button: Services
+Link: Insights
+Link: About
+Link: Contact
+Button: Book a free consultation
+Button: Menu
+Link: ITSM consultancy →
+Bullet: Health checks and assessments: How your IT services run today, and what to change first
+Bullet: Process design and improvement: Incident, problem, change, request, knowledge, catalogue, transition
+Bullet: Platform optimisation: More from the service management platform you already have
+Bullet: Service desk and operations improvement: A support model that fits, and reporting people use
+Link: Automation and productivity →
+Bullet: ITSM automation: The routine run by your platform; only the exceptions to people
+Bullet: Workflow and approval automation: Approvals that reach the right person, on time, on the record
+Bullet: Reducing manual administration: The spreadsheets, chasing and reminders, found and removed
+Link: IT strategy and leadership →
+Bullet: Operating model and governance: Who decides, who delivers, who is accountable
+Bullet: Fractional IT leadership: Senior service management leadership, part-time or interim
+Bullet: Business cases and roadmaps: The case for change, written for executive buy-in
+Link: Joiners, movers, leavers and returns →
+Bullet: Joiners: ready from day one: Accounts, equipment and access through one structured process
+Bullet: Movers: every change accounted for: Role, team and access changes coordinated and recorded
+Bullet: Leavers: securely closed out: Access removal and recovery, with a clear record
+Bullet: Equipment returns: nothing left behind: Tracked, requested and followed up until accounted for
+Link: All services →
+Link: Book a free consultation →
+Menu: Services
+Text: ITSM consultancy
+Bullet: Health checks and assessments
+Bullet: Process design and improvement
+Bullet: Platform optimisation
+Bullet: Service desk and operations improvement
+Text: Automation and productivity
+Bullet: ITSM automation
+Bullet: Workflow and approval automation
+Bullet: Reducing manual administration
+Text: IT strategy and leadership
+Bullet: Operating model and governance
+Bullet: Fractional IT leadership
+Bullet: Business cases and roadmaps
+Text: Joiners, movers, leavers and returns
+Bullet: Joiners: ready from day one
+Bullet: Movers: every change accounted for
+Bullet: Leavers: securely closed out
+Bullet: Equipment returns: nothing left behind
+Link: All services →
+Link: Insights
+Link: About
+Link: Contact
+Link: Book a free consultation
+Link: Skip to the content
+
+Note: the header's links appear twice above: once in the desktop menu (with a one-line description under each service) and once in the phone menu.
+
+## On every page: the footer
+
+Picture description: Ignova
+Text: An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns. Run from the United Kingdom.
+H2: Services
+Bullet: ITSM consultancy
+Bullet: Automation and productivity
+Bullet: IT strategy and leadership
+Bullet: Joiners, movers, leavers and returns
+Bullet: All services
+H2: Insights
+Bullet: All articles
+Bullet: ITSM consultancy
+Bullet: Automation and productivity
+Bullet: IT strategy and leadership
+Bullet: Joiners, movers, leavers and returns
+H2: Company
+Bullet: About
+Bullet: Contact
+Bullet: Book a free consultation
+Bullet: Company details
+Bullet: Security reporting policy
+H2: Legal
+Bullet: Privacy notice
+Bullet: Cookies
+Bullet: Website terms of use
+Bullet: Accessibility statement
+Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
+Text: © 2026 Ignova. Company name, number and registered address as on Company details.
+
+## Home
+
+Address: /
+Browser tab title: Ignova: IT Service Management consultancy
+Search engine description: Independent IT Service Management advice: processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns.
+
+Label: Ignova IT Service Management Consultancy
+H1: Too much time managing processes. Not enough time improving services.
+Text: Ignova helps businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick. From onboarding and equipment returns to service management strategy and automation, we work with the tools you already have, or help you choose the right ones.
+Button: Book a free consultation
+Button: Explore our services
+Text: A free, remote 30-minute consultation. No obligation, no hard sell. Remote consultations throughout the United Kingdom.
+Label: What we do
+H2: Better processes. Better control. Less administration.
+Text: Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved.
+Text: We help businesses understand how their IT services operate, identify opportunities for improvement and develop practical strategies to make things work better.
+Label: DESIGN
+H3: IT strategy and service design
+Text: Understand how your services operate today and identify where they can work better. We design practical processes, service models, governance and responsibilities aligned with ITIL best practice.
+Label: SERVICE MANAGEMENT
+H3: Platforms, service desk and operations
+Text: Get more from your existing service management tools or make informed decisions about new platforms. We provide independent advice on platform selection, service desk models, operational structures, reporting and service improvement.
+Label: AUTOMATION
+H3: Process improvement and automation
+Text: Identify repetitive manual activities and opportunities to automate. From request fulfilment and employee lifecycle management to equipment returns and incident, problem and change management, we help design efficient processes and define how technology can support them.
+Label: Where we focus
+H2: Joiners, movers, leavers and equipment returns
+Text: Employee lifecycle management creates a surprising amount of work for IT teams.
+Text: Accounts need creating. Equipment needs preparing. Access needs changing. Assets need tracking. And when someone leaves, everything needs to be recovered, removed and recorded.
+Text: Too often, these activities rely on emails, spreadsheets, reminders and people chasing other people.
+Text: Ignova helps businesses understand, improve and redesign these processes, creating a consistent and accountable approach from the first day of employment to the return of the last piece of equipment.
+Label: JOINERS
+H3: Ready from day one
+Text: Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.
+Label: MOVERS
+H3: Every change accounted for
+Text: Role, team and access changes coordinated across the business, ensuring permissions are updated and no longer required access is removed.
+Label: LEAVERS
+H3: Securely closed out
+Text: Access removal, outstanding responsibilities and equipment recovery properly coordinated, with a clear record of what was done, by whom and when.
+Label: RETURNS
+H3: Nothing left behind
+Text: Equipment tracked, return requests triggered and outstanding assets followed up until everything is accounted for.
+Text: Fewer manual hand-offs. Fewer missed tasks. Better visibility. More control.
+Label: How an engagement works
+H2: From understanding your challenges to making change happen.
+Text: Successful improvement isn't just about better processes and technology. It is about understanding the people involved, bringing them along on the journey and making sure everyone understands the benefits of doing things differently.
+Text: Our four-stage approach combines practical IT service management expertise with a focus on people, processes and business outcomes.
+Label: DISCOVER
+H3: Understand your business and its challenges
+Text: We start by talking to the people involved and understanding how your IT services and processes operate today.
+Text: What's working? What's causing frustration? Where are the bottlenecks and opportunities for improvement?
+Text: Through discussion and assessment, we build an understanding of your current situation, business priorities and what you want to achieve.
+Label: DESIGN
+H3: Create a better way of working
+Text: We assess existing processes and design practical improvements aligned with ITIL best practice.
+Text: This may include new workflows, service models, governance, roles and responsibilities, platform recommendations and opportunities for automation.
+Text: The focus is on creating processes that work for the business and the people who use them.
+Label: ADVISE
+H3: Turn recommendations into a clear plan
+Text: We provide independent, practical advice on how to move forward, explaining what needs to change, why it matters and how best to approach it.
+Text: This can include prioritised recommendations, technology and platform selection, implementation roadmaps, timescales, costs and business cases to support investment decisions.
+Label: EMPOWER
+H3: Bring people on board and make change meaningful
+Text: Successful change needs people to understand it, support it and embrace it.
+Text: We help communicate and showcase proposed improvements, engage stakeholders and demonstrate how new processes will work and the benefits they bring.
+Text: Through knowledge sharing, guidance and practical recommendations, we help your teams build the confidence and understanding to take ownership of the changes and make them part of everyday operations.
+Text: Technology enables change. People make it happen.
+Label: Why Ignova
+H2: Practical expertise. Straightforward advice. Meaningful improvements.
+Text: You don't need another consultancy delivering complicated recommendations that never make it into everyday operations.
+Text: You need someone who understands how IT services actually work, knows how to make them better and can help bring your people along on the journey.
+Label: INDEPENDENT ADVICE
+H3: Your business. Your tools. Your decisions.
+Text: We don't push a particular platform or vendor. We work with the tools you already have where possible and help you make informed decisions when something different is needed.
+Label: PEOPLE-FOCUSED
+H3: Technology and processes are only part of the answer.
+Text: We recognise that successful change depends on people. We help engage stakeholders, communicate improvements and give teams the understanding and confidence to embrace new ways of working.
+Label: LESS ADMINISTRATION, MORE CONTROL
+Text: We measure success by the improvements businesses achieve: less manual effort, fewer missed activities, better visibility and processes that people can rely on.
+H2: What could your business do with fewer manual processes?
+Text: You probably already know which processes take too much time, rely on too many people or never seem to run quite as smoothly as they should.
+Text: Let's talk about making them better.
+Text: A free, remote 30-minute consultation. No obligation. No complicated sales process. Just a straightforward conversation about your business and how Ignova could help.
+Button: Book a free consultation
+Button: Write to us
+Text: Remote consultations throughout the United Kingdom.
+
+## Services
+
+Address: /services/
+Browser tab title: Services | Ignova
+Search engine description: Advice and guidance on IT service management, automation and strategy, with a specialism in joiners, movers, leavers and equipment returns.
+
+Label: Services
+H1: Advice and guidance on IT service management, automation and strategy
+Text: Three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
+Button: Book a free consultation
+H2: In short
+Term: Areas
+Value: ITSM · Automation · Strategy and leadership
+Term: Specialism
+Value: Joiners, movers, leavers, returns
+Term: How
+Value: Advice and guidance; your team owns the change
+Term: Starts with
+Value: A free, remote consultation
+H2 (for screen readers only): The service areas
+Label: ITSM CONSULTANCY
+H3: Practical advice on processes, platform and service desk
+Bullet: Health checks and assessments
+Bullet: Process design and improvement
+Bullet: Platform optimisation
+Bullet: Service desk and operations improvement
+Label: AUTOMATION AND PRODUCTIVITY
+H3: Automation that starts from the process, not the tool
+Bullet: ITSM automation
+Bullet: Workflow and approval automation
+Bullet: Reducing manual administration
+Label: IT STRATEGY AND LEADERSHIP
+H3: Clear direction for IT, and someone to help carry it
+Bullet: Operating model and governance
+Bullet: Fractional IT leadership
+Bullet: Business cases and roadmaps
+Label: JOINERS, MOVERS, LEAVERS AND RETURNS
+H3: Joiners, movers, leavers and equipment returns
+Bullet: Joiners: ready from day one
+Bullet: Movers: every change accounted for
+Bullet: Leavers: securely closed out
+Bullet: Equipment returns: nothing left behind
+Label: How it works
+H2: From a first conversation to a proposal
+H3: A free 30-minute consultation
+Text: A remote call about the service or process you want to improve: how it runs today, and whether Ignova can help.
+H3: A one-hour detailed conversation
+Text: A closer look at one specific problem or need, with the people who know it best.
+H3: A high-level proposal, tailored to you
+Text: What we recommend, how we would help, and what it involves, written for your organisation.
+H2: Not sure where to start?
+Text: One process that everyone complains about is often the best place to start. The consultation is the place to work out which.
+Button: Book a free consultation
+
+## ITSM consultancy
+
+Address: /services/itsm-consultancy/
+Browser tab title: ITSM consultancy | Ignova
+Search engine description: Independent IT service management advice: health checks, process design to ITIL good practice, platform optimisation and service desk improvement.
+
+Label: ITSM consultancy
+H1: Practical IT service management advice, from how it runs today to how it should
+Text: Independent advice on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.
+Button: Book a free consultation
+Text: On this page
+Chip: Health checks and assessments
+Chip: Process design and improvement
+Chip: Platform optimisation
+Chip: Service desk and operations improvement
+Label: ITSM consultancy
+H2: Health checks and assessments
+Text: A plain-spoken assessment of how your IT services run today, from the people who run them, with what to change first.
+H3: What we look at
+Bullet: How requests, incidents and changes actually flow, not how the document says they flow
+Bullet: Where work waits for a reply nobody is chasing
+Bullet: What an auditor or a new manager would be shown
+H3: How we help
+Bullet: A short, structured review: conversations, a look at the data, a walk through the tools
+Bullet: A written picture in plain words, with the quick wins and the structural fixes separated
+Bullet: A prioritised list your team can act on without us
+Label: ITSM consultancy
+H2: Process design and improvement
+Text: The ITSM processes designed to ITIL good practice and to the size of your organisation, written for the people who use them.
+H3: The processes
+Bullet: Incident
+Bullet: Major incident
+Bullet: Problem
+Bullet: Change
+Bullet: Request fulfilment
+Bullet: Knowledge
+Bullet: Service catalogue
+Bullet: Service transition
+H3: What we look at
+Bullet: Who owns each process, who does each step, and where it hands over
+Bullet: What is recorded, and whether anyone uses it
+Bullet: Which good practice applies to you, and what is overkill
+H3: How we help
+Bullet: Processes redesigned with the people who run them, not handed down
+Bullet: Roles, hand-offs and records agreed before any tool is touched
+Bullet: Guidance for your team as the new way of working beds in
+Label: ITSM consultancy
+H2: Platform optimisation
+Text: Get more from the service management platform you already have: configuration that matches your processes, fewer unused features, cleaner data.
+H3: What we look at
+Bullet: What is configured, what is unused, and what works against you
+Bullet: Forms, categories and workflows that have grown by accident
+Bullet: Reporting nobody reads
+H3: How we help
+Bullet: A platform health check with findings in order of value
+Bullet: Advice on configuration your team can make, with us alongside
+Bullet: Independent of any vendor: no product is sold here
+Label: ITSM consultancy
+H2: Service desk and operations improvement
+Text: A support model that fits your size, first line that resolves what it should, and reporting senior people read and act on.
+H3: What we look at
+Bullet: The support model and its tiers; what first line resolves and what it passes on
+Bullet: How new and changed services move into operations
+Bullet: The three numbers that tell the board whether IT is working
+H3: How we help
+Bullet: A support model and service levels designed for your organisation
+Bullet: Service transition guidance so new services land properly
+Bullet: Performance reporting designed for the people who read it
+Label: Platforms
+H2: Platforms we have hands-on experience with
+Text: Jira Service Management, Zendesk and Freshservice. We work with whichever service management platform you already have, and advise independently when you are choosing one.
+H2: Not sure where to start?
+Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Button: Book a free consultation
+Button: Write to us
+
+## Automation and productivity
+
+Address: /services/automation-and-productivity/
+Browser tab title: Automation and productivity | Ignova
+Search engine description: ITSM-led automation advice: what to automate, in what order, approvals that reach the right person, and less manual administration.
+
+Label: Automation and productivity
+H1: Automation that starts from the process, not the tool
+Text: ITSM-led automation: the routine run by your service management platform, approvals that reach the right person on time, and less manual administration for the people who keep IT running. We advise on what to automate, in what order, and how to keep it honest.
+Button: Book a free consultation
+Text: On this page
+Chip: ITSM automation
+Chip: Workflow and approval automation
+Chip: Reducing manual administration
+Label: Automation and productivity
+H2: ITSM automation
+Text: Triggers, routing, notifications and escalation inside your service management platform, so the routine runs itself and only the exceptions reach people.
+H3: What we look at
+Bullet: Which repetitive activities are worth automating, and which are not
+Bullet: Where a process has to be agreed before it can be automated
+Bullet: What your platform can already do that nobody has switched on
+H3: How we help
+Bullet: A prioritised automation plan, by value and by effort
+Bullet: Guidance for your team as they configure it, with us alongside
+Bullet: A check that the exceptions still reach a named person
+Label: Automation and productivity
+H2: Workflow and approval automation
+Text: Requests that find their approver, approvals that do not sit in an inbox, and a record of who agreed what, when.
+H3: What we look at
+Bullet: Approvals that are really just notifications
+Bullet: Hand-offs between teams that rely on email
+Bullet: Who is accountable when an approval stalls
+H3: How we help
+Bullet: Approval chains designed to be short, timed and recorded
+Bullet: Workflow design your team can keep changing without us
+Bullet: Advice on the limits: what should never be automatic
+Label: Automation and productivity
+H2: Reducing manual administration
+Text: The spreadsheet that is out of date the day someone leaves, the chasing emails, the reminders: found, removed or made routine.
+H3: What we look at
+Bullet: Where your team spends its week on admin that adds nothing
+Bullet: Records kept twice, in two places, by hand
+Bullet: Chasing: who chases whom, and what happens when nobody does
+H3: How we help
+Bullet: Admin mapped and measured, honestly, before anything changes
+Bullet: The routine moved into your tools, with records kept as a by-product
+Bullet: A plain account of what your team no longer has to do
+H2: Not sure where to start?
+Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Button: Book a free consultation
+Button: Write to us
+
+## IT strategy and leadership
+
+Address: /services/it-strategy-and-leadership/
+Browser tab title: IT strategy and leadership | Ignova
+Search engine description: Operating model and governance advice, fractional IT leadership, and business cases and roadmaps written for the people who approve spending.
+
+Label: IT strategy and leadership
+H1: Clear direction for IT, and someone to help carry it
+Text: Operating model and governance advice, fractional IT leadership while a role is vacant or a change is under way, and business cases and roadmaps written for the people who approve spending.
+Button: Book a free consultation
+Text: On this page
+Chip: Operating model and governance
+Chip: Fractional IT leadership
+Chip: Business cases and roadmaps
+Label: IT strategy and leadership
+H2: Operating model and governance
+Text: Who decides, who delivers and who is accountable, written down and agreed, with the service catalogue and governance that keep it true.
+H3: What we look at
+Bullet: Which services IT provides, to whom, and how they are requested
+Bullet: Decision rights, escalation and accountability
+Bullet: Governance that is followed, and governance that is only written
+H3: How we help
+Bullet: An operating model designed to ITIL good practice and your size
+Bullet: A service catalogue your organisation recognises
+Bullet: Governance kept light enough to survive contact with real work
+Label: IT strategy and leadership
+H2: Fractional IT leadership
+Text: Senior IT service management leadership on a part-time or interim basis: direction, decisions and a steady hand, without a full-time hire.
+H3: When it fits
+Bullet: A leadership role is vacant and the work cannot wait
+Bullet: A change programme needs an experienced owner for a while
+Bullet: A growing organisation needs direction before it needs a department
+H3: How we help
+Bullet: A defined number of days, clear decisions, a written handover
+Bullet: Advice and guidance to the team you have, so capability stays when we leave
+Bullet: Independent: no vendor to sell, no team to grow
+Label: IT strategy and leadership
+H2: Business cases and roadmaps
+Text: The case for change, with benefits, costs and return set out for executive buy-in, and a roadmap that says what happens first and why.
+H3: What we look at
+Bullet: What the improvement is worth, in the organisation's own terms
+Bullet: The options considered, and the one recommended
+Bullet: What has to be true for the benefits to arrive
+H3: How we help
+Bullet: A business case the executive can approve, not a slide deck to decode
+Bullet: A prioritised roadmap with timescales and dependencies
+Bullet: Guidance through the approval, and honesty about the risks
+H2: Not sure where to start?
+Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Button: Book a free consultation
+Button: Write to us
+
+## Joiners, movers, leavers and returns (the specialism)
+
+Address: /services/joiners-movers-leavers/
+Browser tab title: Joiners, movers, leavers and equipment returns | Ignova
+Search engine description: Our specialism: joiner, mover and leaver processes and equipment returns, understood, redesigned and automated, with nothing left behind.
+
+Label: Joiners, movers, leavers and equipment returns
+H1: One process from the first day of employment to the return of the last piece of equipment
+Text: Our specialism. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.
+Button: Book a free consultation
+Text: On this page
+Chip: Joiners: ready from day one
+Chip: Movers: every change accounted for
+Chip: Leavers: securely closed out
+Chip: Equipment returns: nothing left behind
+Picture description: The employee lifecycle as a loop: join, move, leave, return
+Label: Joiners, movers, leavers and equipment returns
+H2: Joiners: ready from day one
+Text: Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.
+H3: What good looks like
+Bullet: One request that starts everything, from the directory record
+Bullet: Account, equipment and access with owners and timings
+Bullet: A new starter who finds everything ready, and a record of what was given
+H3: How we help
+Bullet: The joiner process mapped from the people who run it today
+Bullet: Roles, hand-offs and timings redesigned and agreed
+Bullet: Guidance on automating the routine in your own platform
+Label: Joiners, movers, leavers and equipment returns
+H2: Movers: every change accounted for
+Text: Role, team and access changes coordinated across the business, ensuring permissions are updated and no longer required access is removed.
+H3: What good looks like
+Bullet: The move as one process: what moves, what is removed, who confirms
+Bullet: Access that is taken away, not left behind
+Bullet: Equipment reassigned on the record
+H3: How we help
+Bullet: The mover process designed with the people who approve and deliver it
+Bullet: The exceptions named: who decides when a step cannot run
+Bullet: Advice on the controls an auditor will ask about
+Label: Joiners, movers, leavers and equipment returns
+H2: Leavers: securely closed out
+Text: Access removal, outstanding responsibilities and equipment recovery properly coordinated, with a clear record of what was done, by whom and when.
+H3: What good looks like
+Bullet: Access gone on the day, from the leave date in the directory
+Bullet: Escalation that reaches the manager, then the manager's manager
+Bullet: A record an auditor can read
+H3: How we help
+Bullet: The leaver process from the leave date to the last item back
+Bullet: Owners, timings and escalation agreed before any tool is touched
+Bullet: Guidance on automating reminders, escalation and the record
+Label: Joiners, movers, leavers and equipment returns
+H2: Equipment returns: nothing left behind
+Text: Equipment tracked, return requests triggered and outstanding assets followed up until everything is accounted for.
+H3: What good looks like
+Bullet: Someone knows who holds what, today
+Bullet: One way of asking, reminding and escalating, on a schedule
+Bullet: What came back, what did not, and its value, on the record
+H3: How we help
+Bullet: The returns process designed around collections, handovers and in-person returns
+Bullet: Advice on tracking, evidence and write-offs
+Bullet: Guidance on automating the chasing in your own platform
+Label: Why this is our specialism
+H2: Fewer manual hand-offs. Fewer missed tasks. Better visibility. More control.
+Text: These are the processes we know best, and where the gains are easiest to show: a starter ready on day one, a leaver closed out on the day, and the equipment back. Every engagement starts with how it runs in your organisation today.
+H3: Understand
+Text: How joiners, movers, leavers and returns are handled today, from the people who handle them: where the time goes, and where the records stop.
+H3: Redesign
+Text: One accountable process for each, with owners, timings, escalation and records, designed to ITIL good practice and your size.
+H3: Automate and hand over
+Text: Guidance on running the routine in your own platform, and a handover your team keeps running without us.
+H2: Start with the process everyone complains about.
+Text: Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, remote 30-minute consultation is the place to work it out.
+Button: Book a free consultation
+Button: Write to us
+
+## About
+
+Address: /about/
+Browser tab title: About | Ignova
+Search engine description: Ignova is an IT Service Management consultancy run from the United Kingdom, with a specialism in joiners, movers, leavers and equipment returns.
+
+Label: About
+H1: About Ignova
+Text: Ignova is an IT Service Management consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.
+H2: The founder
+Text: [Founder's name] · Founder, Ignova
+Text: Over 10 years in IT service management and IT operations leadership.
+Text: [A short bio, written by the Founder]
+H3: Qualifications
+Bullet: MBA (Distinction)
+Bullet: ITIL 4 Managing Professional
+Bullet: CMI Level 5 Diploma in Management and Leadership
+H2: The approach
+Text: Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it.
+Text: We advise and guide. We don't push a particular platform or vendor: we work with the tools you already have where possible and help you make informed decisions when something different is needed.
+H2: How Ignova is run
+Text: Ignova is run from the United Kingdom. Consultations and engagements are delivered remotely, in UK working hours. The company's legal details are on Company details.
+H2: In short
+Term: What
+Value: IT service management consultancy
+Term: Specialism
+Value: Joiners, movers, leavers, returns
+Term: How
+Value: Advice and guidance
+Term: Delivered
+Value: Remotely, from the United Kingdom
+Button: Book a free consultation
+
+## Book a free consultation
+
+Address: /book/
+Browser tab title: Book a free consultation | Ignova
+Search engine description: A free, remote 30-minute call about one of your IT services or processes: how it runs today, where it breaks, and whether Ignova can help.
+Note: as it shows until the Microsoft Bookings link is set (see question 5).
+
+Label: Book a free consultation
+H1: A free, remote call about one of your services or processes
+Text: Thirty minutes about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.
+H2: What the call covers
+Bullet: How the service or process runs in your organisation today: a joiner, mover or leaver process, equipment returns, request fulfilment, incident, problem or change, or the service desk itself
+Bullet: Where the time goes, and where the records stop
+Bullet: Whether Ignova can help, and what the next step would be
+H2: The practical details
+Bullet: Length: 30 minutes
+Bullet: Where: remote, by video call
+Bullet: Who: you and whoever runs the process with you; no preparation needed
+H2: What happens after you book
+Bullet: A confirmation email with the call link and a calendar invitation, from Microsoft Bookings
+Bullet: If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you
+H2: Choose a time
+Text: Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time.
+Text: Prefer to write first? Email us.
+Text: Your name, work email and the time you choose are held by Microsoft Bookings, in Ignova's own Microsoft 365, and used to run the call. The privacy notice says so in its own section.
+
+## Contact
+
+Address: /contact/
+Browser tab title: Contact | Ignova
+Search engine description: Talk to Ignova: book a free, remote consultation, or email hello@ignova.co.uk.
+
+Label: Contact
+H1: Talk to Ignova
+Text: The quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.
+Button: Book a free consultation
+Text: The company's registered name, number and address are on Company details.
+H2: Write to us
+Text: Email hello@ignova.co.uk.
+H3: What to include
+Bullet: Your organisation and roughly how many people it employs
+Bullet: Which service or process you are asking about
+Bullet: Whether you would like a call: we send a booking link
+Text: Questions about your data go to privacy@ignova.co.uk.
+
+## Company details
+
+Address: /company/
+Browser tab title: Company details | Ignova
+Search engine description: The registered name, number and address of the company behind Ignova.
+
+Label: Company
+H1: Company details
+Text: The legal details of the company behind Ignova.
+Term: Company name
+Value: [To be added before launch]
+Term: Company number
+Value: [To be added before launch]
+Term: Registered office
+Value: [To be added before launch]
+Term: Contact
+Value: hello@ignova.co.uk · privacy@ignova.co.uk
+
+## Ignova Insights: the list, with no articles yet
+
+Address: /insights/
+Browser tab title: Ignova Insights | Ignova
+Search engine description: Articles on IT service management processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns.
+Note: today's site has no articles, so this is the empty page visitors see first.
+
+Label: Ignova Insights
+H1: Plain advice on IT service management, written to be used
+Text: Articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
+Bullet: All
+Bullet: ITSM consultancy
+Bullet: Automation and productivity
+Bullet: IT strategy and leadership
+Bullet: Joiners, movers, leavers and returns
+H2: No articles yet
+Text: There are no articles yet. They will appear here when they are published. In the meantime, a free consultation is the quickest way to an answer.
+Button: Explore our services
+H2: Rather talk it through?
+Text: A free, remote 30-minute consultation about the process you have in mind.
+Button: Book a free consultation
+
+## Ignova Insights: a category page, with no articles yet
+
+Address: /insights/category/itsm-consultancy/
+Browser tab title: ITSM consultancy: Ignova Insights | Ignova
+Search engine description: Service management processes, platforms and the service desk.
+Note: every category page reads the same, with its own name and description (see the footer for the four categories).
+
+Bullet: Ignova Insights
+Bullet: Category
+H1: ITSM consultancy
+Text: Service management processes, platforms and the service desk.
+Bullet: All
+Bullet: ITSM consultancy
+Bullet: Automation and productivity
+Bullet: IT strategy and leadership
+Bullet: Joiners, movers, leavers and returns
+H2: No articles in this category yet
+Text: Articles on ITSM consultancy will appear here. In the meantime, the other categories are above, and a free consultation is the quickest way to an answer.
+Button: All articles
+H2: Rather talk it through?
+Text: A free, remote 30-minute consultation about the process you have in mind.
+Button: Book a free consultation
+
+## Ignova Insights: the list, once there are articles
+
+Address: /insights/
+Note: the titles, summaries and dates below are test articles, shown only to give the page's own wording in place. The "[Test]" articles do not exist on the site.
+
+Label: Ignova Insights
+H1: Plain advice on IT service management, written to be used
+Text: Articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
+Text (for screen readers only): Search articles
+Box hint: Search articles
+Button: Search
+Bullet: All
+Bullet: ITSM consultancy
+Bullet: Automation and productivity
+Bullet: IT strategy and leadership
+Bullet: Joiners, movers, leavers and returns
+Label: Featured
+Text: Joiners, movers, leavers and returns
+H2: [Test] Why leaver processes fail quietly
+Text: A test summary about leavers and unreturned laptops.
+Text: [Founder's name] · 4 November 2026 · 1 min read
+Text: Joiners, movers, leavers and returns
+H3: [Test] Equipment returns, nothing left behind
+Text: 3 November 2026 · 1 min read
+Text: ITSM consultancy
+H3: [Test] What a service catalogue is for
+Text: 2 November 2026 · 1 min read
+Text: Automation and productivity
+H3: [Test] Approvals that are really notifications
+Text: 1 November 2026 · 1 min read
+Text: New articles by RSS: the Ignova Insights feed.
+H2: Rather talk it through?
+Text: A free, remote 30-minute consultation about the process you have in mind.
+Button: Book a free consultation
+Text (after a search with results): 1 article matches "<the words searched>". (or: 3 articles match "<the words searched>".)
+H2 (after a search with no results): No articles match "<the words searched>"
+Text (after a search with no results): Try fewer words, or browse a category above. The search looks at titles, summaries, categories and tags; it runs in your browser, with no service behind it.
+Button (after any search): Clear the search
+
+## Ignova Insights: an article
+
+Address: /insights/<the article's address>/
+Browser tab title: <the article's title> | Ignova
+Search engine description: <the article's summary>
+Note: everything except the article's own title, summary, body and dates is the page's wording. The byline reads "<name>, <role> · <date> · <minutes> min read". The test article's body lines are left out.
+
+Bullet: Ignova Insights
+Bullet: Joiners, movers, leavers and returns
+H1: [Test] Why leaver processes fail quietly
+Text: A test summary about leavers and unreturned laptops.
+Text: [Founder's name], Founder, Ignova · 4 November 2026 · 1 min read
+Button: Share on LinkedIn
+Text: [Founder's name]
+Text: Founder, Ignova
+Text: Over 10 years in IT service management and IT operations leadership.
+Button: Share on LinkedIn
+Label: Related articles
+H2: More from Ignova Insights
+Text: Joiners, movers, leavers and returns
+H3: [Test] Equipment returns, nothing left behind
+Text: 3 November 2026 · 1 min read
+Text: ITSM consultancy
+H3: [Test] What a service catalogue is for
+Text: 2 November 2026 · 1 min read
+Text: Automation and productivity
+H3: [Test] Approvals that are really notifications
+Text: 1 November 2026 · 1 min read
+H2: Is this your leaver process?
+Text: A free, remote 30-minute consultation about how it runs in your organisation today. No obligation, no hard sell.
+Button: Book a free consultation
+Note: the closing band is "Rather talk it through?" with "A free, remote 30-minute consultation about the process you have in mind." except in the joiners, movers, leavers and returns category, shown above.
+
+## Page not found (any address that does not exist)
+
+Address: /nope/
+Browser tab title: Ignova: IT Service Management consultancy
+Search engine description: Independent IT Service Management advice: processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns.
+
+Label: Page not found
+H1: This page does not exist
+Text: The address may be mistyped, or the page may have moved.
+Button: Go to the home page
+Button: See our services
+
+## Legal pages (the lawyer reviews these; not included here)
+
+- Privacy notice (/privacy/). Search engine description: What personal data this website and Ignova's consultancy enquiries involve, why, who else handles it, and your rights.
+- Cookies (/cookies/). Search engine description: This website sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
+- Website terms of use (/terms/). Search engine description: The terms for using this website.
+- Accessibility statement (/accessibility/). Search engine description: What Ignova does to make this website usable by everyone, what we check, the limits we know of, and how to tell us about a problem.
+- Security reporting policy (/security/). Search engine description: How to tell Ignova about a security problem in this website.
+
+Each legal page shows "Draft for legal review" until the lawyer step removes it. Company details is above, as it is not a legal text.
