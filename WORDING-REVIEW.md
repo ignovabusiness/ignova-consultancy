@@ -1,6 +1,6 @@
 # Consultancy Website: wording review pack
 
-Every sentence a visitor sees, page by page and in page order, taken from the built site (on main 70d44cbe plus the DEC-392 changes). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
+Every sentence a visitor sees, page by page and in page order, taken from the built site (main ec122abc). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
 
 The legal pages are not included: the lawyer reviews those. Their titles are listed at the end.
 
@@ -10,14 +10,14 @@ The legal pages are not included: the lawyer reviews those. Their titles are lis
 2. No reply-time promise anywhere. Contact stays as it is.
 3. The Founder's profile (name, photograph and its description, short bio, experience line and qualifications) is edited by the Founder in the blog editor (Author profiles), on the live site. The pages read it from there; nothing about the Founder is written into the pages. It shows on About and under every article.
 4. Booking is live at go-live, by a link to Microsoft Bookings. A launch build cannot be made without the link. The Book page's "Online booking opens soon" wording exists only before launch. The booking asks for the same details as the Reclaim free-trial sign-up, plus "What would you like to discuss?"; the privacy notice names them.
-5. Left out of the approved mock-ups, and staying out (no promises the Founder has not made): Contact's "We reply within one working day"; Book's "After the call, a short written summary of what we discussed" and "a phone call if you prefer"; Book's "A proposal only if you ask for one. No follow-up calls unless you want them" (replaced by the steps above); the notes "For the Founder"; the highlight on the specialism in the menu and on the Services page (DEC-390).
+5. Search: each page's browser tab title and search engine description now come from one list the Product Manager approved, and each page's first sentence names what the page is for (for example "Our ITSM consulting services: ..."). Both are shown under each page below.
+6. Left out of the approved mock-ups, and staying out (no promises the Founder has not made): Contact's "We reply within one working day"; Book's "After the call, a short written summary of what we discussed" and "a phone call if you prefer"; Book's "A proposal only if you ask for one. No follow-up calls unless you want them" (replaced by the steps above); the notes "For the Founder"; the highlight on the specialism in the menu and on the Services page (DEC-390).
 
 ## Still open
 
 1. Home's hero paragraph is the streamlined one from the chosen hero (option (b)): "Ignova helps businesses find the inefficiencies...". The Founder's longer original hero paragraphs are not used. Confirm.
-2. The search engine descriptions (the "Search engine description" line under each page) were written by the developers, not the Founder. Each is about 160 characters at most. Review them as wording.
-3. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
-4. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
+2. Insights: the page says "Written by the Founder." and each article's closing band asks "Rather talk it through?" (the joiners, movers, leavers and returns category asks "Is this your leaver process?"). Confirm, or give other questions per category.
+3. Company details shows "[To be added before launch]" for the company name, number and registered office until the Founder gives them.
 
 ## On every page: the header and the Services menu
 
@@ -110,8 +110,8 @@ Text: © 2026 Ignova. Company name, number and registered address as on Company 
 ## Home
 
 Address: /
-Browser tab title: Ignova: IT Service Management consultancy
-Search engine description: Independent IT Service Management advice: processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns.
+Browser tab title: IT service management consultancy UK | Ignova
+Search engine description: Independent IT service management consultancy for UK businesses: better processes, automation and leadership in the tools you use. Book a free consultation.
 
 Label: Ignova IT Service Management Consultancy
 H1: Too much time managing processes. Not enough time improving services.
@@ -198,12 +198,12 @@ Text: Remote consultations throughout the United Kingdom.
 ## Services
 
 Address: /services/
-Browser tab title: Services | Ignova
-Search engine description: Advice and guidance on IT service management, automation and strategy, with a specialism in joiners, movers, leavers and equipment returns.
+Browser tab title: ITSM consulting services: process and automation | Ignova
+Search engine description: ITSM consulting services for process design, automation, strategy and joiners, movers and leavers, with your team owning the change. Book a free consultation.
 
 Label: Services
 H1: Advice and guidance on IT service management, automation and strategy
-Text: Three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
+Text: Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
 Button: Book a free consultation
 H2: In short
 Term: Areas
@@ -252,12 +252,12 @@ Button: Book a free consultation
 ## ITSM consultancy
 
 Address: /services/itsm-consultancy/
-Browser tab title: ITSM consultancy | Ignova
-Search engine description: Independent IT service management advice: health checks, process design to ITIL good practice, platform optimisation and service desk improvement.
+Browser tab title: ITSM consultancy UK: health checks, process design | Ignova
+Search engine description: ITSM consultancy for UK teams: IT service management health checks, process design to ITIL good practice and service desk improvement. Book a free consultation.
 
 Label: ITSM consultancy
 H1: Practical IT service management advice, from how it runs today to how it should
-Text: Independent advice on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.
+Text: Independent ITSM consultancy for UK organisations, on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.
 Button: Book a free consultation
 Text: On this page
 Chip: Health checks and assessments
@@ -328,8 +328,8 @@ Button: Write to us
 ## Automation and productivity
 
 Address: /services/automation-and-productivity/
-Browser tab title: Automation and productivity | Ignova
-Search engine description: ITSM-led automation advice: what to automate, in what order, approvals that reach the right person, and less manual administration.
+Browser tab title: ITSM automation and workflow approval automation | Ignova
+Search engine description: ITSM automation that starts from the process: routine work run by your platform, approvals on time and less manual work for IT teams. Book a free consultation.
 
 Label: Automation and productivity
 H1: Automation that starts from the process, not the tool
@@ -380,8 +380,8 @@ Button: Write to us
 ## IT strategy and leadership
 
 Address: /services/it-strategy-and-leadership/
-Browser tab title: IT strategy and leadership | Ignova
-Search engine description: Operating model and governance advice, fractional IT leadership, and business cases and roadmaps written for the people who approve spending.
+Browser tab title: Fractional IT leadership, IT strategy, governance | Ignova
+Search engine description: Fractional IT leadership while a role is vacant or a change is under way, plus operating models, governance and business cases. Book a free consultation today.
 
 Label: IT strategy and leadership
 H1: Clear direction for IT, and someone to help carry it
@@ -432,12 +432,12 @@ Button: Write to us
 ## Joiners, movers, leavers and returns (the specialism)
 
 Address: /services/joiners-movers-leavers/
-Browser tab title: Joiners, movers, leavers and equipment returns | Ignova
-Search engine description: Our specialism: joiner, mover and leaver processes and equipment returns, understood, redesigned and automated, with nothing left behind.
+Browser tab title: Joiners, movers, leavers process and returns | Ignova
+Search engine description: A joiners, movers and leavers process without the chasing: accounts ready on day one, access removed and equipment returned. Book a free consultation today.
 
 Label: Joiners, movers, leavers and equipment returns
 H1: One process from the first day of employment to the return of the last piece of equipment
-Text: Our specialism. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.
+Text: Our specialism: the joiners, movers and leavers process. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.
 Button: Book a free consultation
 Text: On this page
 Chip: Joiners: ready from day one
@@ -506,13 +506,13 @@ Button: Write to us
 ## About
 
 Address: /about/
-Browser tab title: About | Ignova
-Search engine description: Ignova is an IT Service Management consultancy run from the United Kingdom, with a specialism in joiners, movers, leavers and equipment returns.
+Browser tab title: Independent ITSM consultancy, run from the UK | Ignova
+Search engine description: Ignova is an independent ITSM consultancy run from the UK, with a specialism in joiners, movers, leavers and equipment returns. Book a free consultation.
 Note: the profile's lines (name, role, experience, bio, qualifications) come from the Founder's profile in the blog editor; shown here with the placeholders the site ships with.
 
 Label: About
 H1: About Ignova
-Text: Ignova is an IT Service Management consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.
+Text: Ignova is an independent IT Service Management (ITSM) consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.
 H2: The founder
 Text: [Founder's name] · Founder, Ignova
 Text: Over 10 years in IT service management and IT operations leadership.
@@ -540,13 +540,13 @@ Button: Book a free consultation
 ## Book a free consultation
 
 Address: /book/
-Browser tab title: Book a free consultation | Ignova
-Search engine description: A free, remote 30-minute call about one of your IT services or processes: how it runs today, where it breaks, and whether Ignova can help.
+Browser tab title: Free ITSM consultation: 30 minutes, remote | Ignova
+Search engine description: A free ITSM consultation: 30 minutes, remote, about one IT service or process, how it runs today and where it breaks. No obligation. Book a free consultation.
 Note: as built before launch, with no Bookings link yet. At launch the "Choose a time" card reads instead: Text: The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this. / Button: Choose a time on Microsoft Bookings
 
 Label: Book a free consultation
 H1: A free, remote call about one of your services or processes
-Text: Thirty minutes about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.
+Text: A free, 30-minute ITSM consultation about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.
 H2: What the call covers
 Bullet: How the service or process runs in your organisation today: a joiner, mover or leaver process, equipment returns, request fulfilment, incident, problem or change, or the service desk itself
 Bullet: Where the time goes, and where the records stop
@@ -566,12 +566,12 @@ Text: Your name, work email and the time you choose are held by Microsoft Bookin
 ## Contact
 
 Address: /contact/
-Browser tab title: Contact | Ignova
-Search engine description: Talk to Ignova: book a free, remote consultation, or email hello@ignova.co.uk.
+Browser tab title: Contact an ITSM consultant | Ignova
+Search engine description: Contact an ITSM consultant at Ignova about your IT services and processes: email hello@ignova.co.uk, or choose a time and book a free consultation online.
 
 Label: Contact
 H1: Talk to Ignova
-Text: The quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.
+Text: To contact an ITSM consultant, the quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.
 Button: Book a free consultation
 Text: The company's registered name, number and address are on Company details.
 H2: Write to us
@@ -585,8 +585,8 @@ Text: Questions about your data go to privacy@ignova.co.uk.
 ## Company details
 
 Address: /company/
-Browser tab title: Company details | Ignova
-Search engine description: The registered name, number and address of the company behind Ignova.
+Browser tab title: Ignova company details | Ignova
+Search engine description: Ignova company details: the registered company name, company number and registered office address of the business behind this website and its consultancy work.
 
 Label: Company
 H1: Company details
@@ -603,13 +603,13 @@ Value: hello@ignova.co.uk · privacy@ignova.co.uk
 ## Ignova Insights: the list, with no articles yet
 
 Address: /insights/
-Browser tab title: Ignova Insights | Ignova
-Search engine description: Articles on IT service management processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns.
+Browser tab title: IT service management blog: Ignova Insights | Ignova
+Search engine description: An IT service management blog with practical advice on ITSM processes, automation, leadership, joiners and leavers. Prefer to talk? Book a free consultation.
 Note: today's site has no articles, so this is the empty page visitors see first.
 
 Label: Ignova Insights
 H1: Plain advice on IT service management, written to be used
-Text: Articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
+Text: Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
 Bullet: All
 Bullet: ITSM consultancy
 Bullet: Automation and productivity
@@ -625,8 +625,8 @@ Button: Book a free consultation
 ## Ignova Insights: a category page, with no articles yet
 
 Address: /insights/category/itsm-consultancy/
-Browser tab title: ITSM consultancy: Ignova Insights | Ignova
-Search engine description: Service management processes, platforms and the service desk.
+Browser tab title: ITSM best practice articles: processes and tools | Ignova
+Search engine description: ITSM best practice articles on service management processes, platforms and the service desk, written for IT teams. Prefer to talk? Book a free consultation.
 Note: every category page reads the same, with its own name and description (see the footer for the four categories).
 
 Bullet: Ignova Insights
@@ -652,7 +652,7 @@ Note: the titles, summaries and dates below are test articles, shown only to giv
 
 Label: Ignova Insights
 H1: Plain advice on IT service management, written to be used
-Text: Articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
+Text: Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.
 Text (for screen readers only): Search articles
 Box hint: Search articles
 Button: Search
@@ -731,10 +731,10 @@ Button: See our services
 
 ## Legal pages (the lawyer reviews these; not included here)
 
-- Privacy notice (/privacy/). Search engine description: What personal data this website and Ignova's consultancy enquiries involve, why, who else handles it, and your rights.
-- Cookies (/cookies/). Search engine description: This website sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
-- Website terms of use (/terms/). Search engine description: The terms for using this website.
-- Accessibility statement (/accessibility/). Search engine description: What Ignova does to make this website usable by everyone, what we check, the limits we know of, and how to tell us about a problem.
-- Security reporting policy (/security/). Search engine description: How to tell Ignova about a security problem in this website.
+- Privacy notice (/privacy/). Search engine description: The Ignova privacy notice: what personal data this website and consultancy enquiries involve, why we use it, who else handles it, and your rights over it.
+- Cookie policy (/cookies/). Search engine description: The Ignova cookie policy: this website sets no cookies for visitors, shows no consent banner and counts visits without cookies, so there is nothing to accept.
+- Website terms of use (/terms/). Search engine description: The terms of use for the Ignova website: using its pages and articles, copyright in what it publishes, and why its articles are general information, not advice.
+- Accessibility statement (/accessibility/). Search engine description: The Ignova accessibility statement: what we do to make it usable by everyone, how we check it, the limits we know of, and how to tell us about a problem.
+- Security reporting policy (/security/). Search engine description: The Ignova security reporting policy: how to tell us about a security problem in this website, what to include, what we do next, and how we keep you informed.
 
 Each legal page shows "Draft for legal review" until the lawyer step removes it. Company details is above, as it is not a legal text.
