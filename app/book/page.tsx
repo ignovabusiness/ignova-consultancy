@@ -41,7 +41,7 @@ export default function Book() {
                   <b>Length:</b> 30 minutes
                 </li>
                 <li>
-                  <b>Where:</b> remote, by video call; a phone call if you prefer
+                  <b>Where:</b> remote, by video call
                 </li>
                 <li>
                   <b>Who:</b> you and whoever runs the process with you; no preparation needed
@@ -52,8 +52,7 @@ export default function Book() {
               <h2 className="h3-size">What happens after you book</h2>
               <ul>
                 <li>A confirmation email with the call link and a calendar invitation, from Microsoft Bookings</li>
-                <li>After the call, a short written summary of what we discussed</li>
-                <li>A proposal only if you ask for one. No follow-up calls unless you want them</li>
+                <li>If it is useful, a one-hour detailed conversation about one specific problem, then a proposal tailored to you</li>
               </ul>
             </div>
           </div>
