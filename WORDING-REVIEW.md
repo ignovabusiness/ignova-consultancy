@@ -666,6 +666,7 @@ Text: Our IT service management blog: articles on processes, platforms, automati
 Text (for screen readers only): Search articles
 Box hint: Search articles
 Button: Search
+Note (JavaScript off): The search needs JavaScript, which is switched off in this browser. Browse a category instead.
 Bullet: All
 Bullet: ITSM consultancy
 Bullet: Automation and productivity
