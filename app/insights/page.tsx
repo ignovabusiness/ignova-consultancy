@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { Close } from "~/components/close";
 import { ArticleCard, CardGrid } from "~/components/insights/article-card";
@@ -6,13 +7,13 @@ import { InsightsSearch } from "~/components/insights/insights-search";
 import { CategoryChips, EmptyState, JsonLd } from "~/components/insights/parts";
 import { categories } from "~/lib/categories";
 import { articles, closeFor, FEED_PATH, featuredArticle, INSIGHTS_PATH, ogImagePath, OG_SIZE, SEARCH_INDEX_PATH } from "~/lib/insights";
-import { blogLd, entryFor, INSIGHTS_DESCRIPTION, INSIGHTS_TITLE } from "~/lib/insights-pages";
+import { blogLd, entryFor, INSIGHTS_TITLE } from "~/lib/insights-pages";
 
+const seo = seoMetadata(INSIGHTS_PATH);
 export const metadata: Metadata = {
-  title: INSIGHTS_TITLE,
-  description: INSIGHTS_DESCRIPTION,
+  ...seo,
   alternates: { canonical: INSIGHTS_PATH, types: { "application/rss+xml": [{ url: FEED_PATH, title: INSIGHTS_TITLE }] } },
-  openGraph: { title: INSIGHTS_TITLE, description: INSIGHTS_DESCRIPTION, url: INSIGHTS_PATH, images: [{ url: ogImagePath("insights"), alt: INSIGHTS_TITLE, ...OG_SIZE }] },
+  openGraph: { ...seo.openGraph, images: [{ url: ogImagePath("insights"), alt: INSIGHTS_TITLE, ...OG_SIZE }] },
 };
 
 /** The Insights list (round 5): the featured article, then every other, newest first; the search; the categories. */
@@ -40,7 +41,7 @@ export default function Insights() {
           <p className="eyebrow">{INSIGHTS_TITLE}</p>
           <h1>Plain advice on IT service management, written to be used</h1>
           <p className="lede">
-            Articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the
+            Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the
             Founder.
           </p>
         </div>

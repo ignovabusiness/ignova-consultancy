@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { Close } from "~/components/close";
 import { AREAS, areaHref } from "~/lib/services";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Advice and guidance on IT service management, automation and strategy, with a specialism in joiners, movers, leavers and equipment returns.",
-  alternates: { canonical: "/services/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/services/");
 
 /** The one-line headline of each area on the hub (the mock-up's words). */
 const HEADLINES: Record<string, string> = {

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { categorySeo } from "~/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Close } from "~/components/close";
 import { CardGrid } from "~/components/insights/article-card";
 import { CategoryChips, Crumbs, EmptyState, JsonLd } from "~/components/insights/parts";
-import { categories, categoryHref } from "~/lib/categories";
+import { categories } from "~/lib/categories";
 import { articles, closeFor, inCategory, INSIGHTS_PATH, inSentence, ogImagePath, OG_SIZE } from "~/lib/insights";
 import { categoryLd, entryFor, INSIGHTS_TITLE } from "~/lib/insights-pages";
 
@@ -17,14 +18,8 @@ const find = (slug: string) => categories().find((c) => c.slug === slug);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = find((await params).slug);
   if (!c) return {};
-  const title = `${c.name}: ${INSIGHTS_TITLE}`;
-  const description = c.description || `Ignova Insights articles on ${inSentence(c.name)}.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: categoryHref(c) },
-    openGraph: { title, description, url: categoryHref(c), images: [{ url: ogImagePath(`category-${c.slug}`), alt: title, ...OG_SIZE }] },
-  };
+  const seo = categorySeo(c);
+  return { ...seo, openGraph: { ...seo.openGraph, images: [{ url: ogImagePath(`category-${c.slug}`), alt: `${c.name}: ${INSIGHTS_TITLE}`, ...OG_SIZE }] } };
 }
 
 /** A category's page (round 5): its articles, newest first, or a plain empty state. */

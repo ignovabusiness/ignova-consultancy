@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleTitle, TITLE_MAX } from "~/lib/seo";
 import { notFound } from "next/navigation";
 import { Close } from "~/components/close";
 import { CardGrid } from "~/components/insights/article-card";
@@ -20,6 +21,8 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = articleBySlug((await params).slug);
   if (!a) return { title: "Not found", robots: { index: false, follow: false } };
+  // DEC-392 item 7: the Founder's title stands; one over the limit is reported at build time, never refused.
+  if (articleTitle(a.title).tooLong) console.warn(`Search engine title: "${articleTitle(a.title).full}" is longer than ${TITLE_MAX} characters (${a.slug}).`);
   const image = articleImage(a);
   return {
     title: a.title,

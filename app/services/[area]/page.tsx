@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Close } from "~/components/close";
@@ -14,7 +15,8 @@ type Props = { params: Promise<{ area: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const content = areaContent((await params).area);
   if (!content) return {};
-  return { title: content.title, description: content.description, alternates: { canonical: `/services/${content.slug}/` }, openGraph: { title: content.title, description: content.description } };
+  // The search engine title and description: lib/seo.ts (DEC-392 item 7); content.title stays the page's label.
+  return seoMetadata(`/services/${content.slug}/`);
 }
 
 /**

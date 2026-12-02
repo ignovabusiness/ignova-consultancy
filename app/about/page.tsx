@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { founder, isPlaceholder } from "~/lib/authors";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Ignova is an IT Service Management consultancy run from the United Kingdom, with a specialism in joiners, movers, leavers and equipment returns.",
-  alternates: { canonical: "/about/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/about/");
 
 /**
  * About: what Ignova is, the Founder's profile and the approach. The profile (name, photograph, bio) comes from

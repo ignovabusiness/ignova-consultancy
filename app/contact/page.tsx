@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Talk to Ignova: book a free, remote consultation, or email hello@ignova.co.uk.",
-  alternates: { canonical: "/contact/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/contact/");
 
 /** Contact: the consultation first, then the email addresses (DEC-390 item 5). No form (DEC-207). */
 export default function Contact() {

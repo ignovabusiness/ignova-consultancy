@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: { absolute: "Ignova: IT Service Management consultancy" },
-  alternates: { canonical: "/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/");
 
 /**
  * Home, as the Founder approved it (round 5, option (b) hero; the Founder's own copy, with the Founder's contractions

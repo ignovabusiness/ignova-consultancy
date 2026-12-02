@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
 
-export const metadata: Metadata = {
-  title: "Company details",
-  description: "The registered name, number and address of the company behind Ignova.",
-  alternates: { canonical: "/company/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/company/");
 
 /**
  * The details a UK company must show on its website. The company's registered details are not known yet: they are

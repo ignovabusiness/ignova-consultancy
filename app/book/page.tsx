@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { BOOKING_URL, HELLO_EMAIL } from "~/lib/site";
 
-export const metadata: Metadata = {
-  title: "Book a free consultation",
-  description: "A free, remote 30-minute call about one of your IT services or processes: how it runs today, where it breaks, and whether Ignova can help.",
-  alternates: { canonical: "/book/" },
-};
+// The search engine title and description: lib/seo.ts (DEC-392 item 7).
+export const metadata: Metadata = seoMetadata("/book/");
 
 /**
  * Book: the free consultation, booked on Microsoft Bookings by a link (DEC-388; never embedded, so this site sets no
