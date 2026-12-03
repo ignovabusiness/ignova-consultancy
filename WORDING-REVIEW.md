@@ -1,6 +1,6 @@
 # Consultancy Website: wording review pack
 
-Every sentence a visitor sees, page by page and in page order, taken from the built site (main ec122abc). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
+Every sentence a visitor sees, page by page and in page order, taken from the built site (main ec122abc). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, "shown in capitals" text typed in sentence case that the page shows in capitals, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
 
 The legal pages are not included: the lawyer reviews those. Their titles are listed at the end.
 
@@ -103,31 +103,31 @@ Address: /
 Browser tab title: IT service management consultancy UK | Ignova
 Search engine description: Independent IT service management consultancy for UK businesses: better processes, automation and leadership in the tools you use. Book a free consultation.
 
-Label: Ignova IT Service Management Consultancy
+Label (shown in capitals): Ignova IT Service Management Consultancy
 H1: We help SMEs take control of their IT services.
 Text: Ignova helps businesses identify and solve inefficiencies in their IT services and processes. We help you design better ways of working and make the improvements stick. From onboarding and equipment returns to service management strategy and automation, we work with the tools you already have or help you choose the right ones if needed.
 Button: Book a free consultation
 Button: Explore our services
 Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
-Label: What we do
+Label (shown in capitals): What we do
 H2: More control. Less administration.
 Text: IT Service Management isn't about introducing more controls or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved.
 Text: We help businesses understand how their IT services operate, identify opportunities for improvement and develop practical strategies to make things work better. We want you to get the most out of your existing capabilities without introducing new ones. We believe in simple solutions that work, and help you reduce waste and operational overheads.
-Label: DESIGN
+Label (shown in capitals): Design
 H3: IT Strategy and Service Design
 Text: Understand how your services operate today and identify where they can work better. We design practical processes, service models, governance and responsibilities aligned with ITIL best practice.
-Label: SERVICE MANAGEMENT
+Label (shown in capitals): Service management
 H3: ITSM Tools, Service Desk and Operations
 Text: Get more from your existing service management tools or make informed decisions about new platforms. We provide independent advice on platform selection, service desk models, operational structures, service catalogues, reporting and service improvement.
-Label: AUTOMATION
+Label (shown in capitals): Automation
 H3: Process Improvement and Automation
 Text: Identify repetitive manual activities and opportunities to automate. From request fulfilment and employee lifecycle management to equipment returns and incident, problem and change management, we help design efficient processes and define how technology can support them.
-Label: LEADERSHIP
+Label (shown in capitals): Leadership
 H3: Coaching Managers and Assessing Culture
 Text: The best tech and processes in the world do not fix unmotivated or disparate teams. We help organisations assess culture and find out where improvements can be made. We operate with the belief that a happy organisation is a successful one. We help identify barriers to success, challenge assumptions, coach managers and help find a way to improve workforce productivity.
-Label: JML
-H2 (for screen readers only): Joiners, movers and leavers
-H3: Joiners, New Hires and Employee Onboarding
+Label (shown in capitals): JML
+H2: JML processes that work
+H3: Joiners
 Text: Your joiners process gives a new hire their first impression of a company. A new hire without kit or the access they need on day one can create unnecessary stress and give the wrong first impression. A complex or uncoordinated joiners process increases the likelihood of this happening.
 Text: A new subscription platform isn't always the answer. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them.
 H3: Movers
@@ -135,37 +135,38 @@ Text: One of the most forgotten processes for SMEs is the movers process. Typica
 H3: Leavers
 Text: The leavers process is the most important process for an organisation's security posture. Getting it wrong creates a risk of unauthorised access, and unreturned equipment creates operational waste which negatively impacts budget. Organisations that operate at one site with everyone in the office have a simple leavers process. The employee provides all equipment to their manager or IT on their last day and their access is disabled. But what about complex organisations that operate at multiple sites and employ remote workers? We know that most organisations have challenges with their leavers processes, which is why we specifically help companies work out a process that is best for them using their existing tools and capabilities.
 H2: How we work with you
-Label: ENGAGE
+H3 (shown in capitals): Engage
 Text: We offer a free 30-minute introductory call to get to know you. We're happy to offer advice, and there is no obligation to proceed further if your question is answered, or you don't feel we are the right fit for your business.
-Label: DISCOVER
+H3 (shown in capitals): Discover
 Text: If you feel we're the right fit, we will book in a free 60-minute discovery call to discuss a specific problem, need or project in depth. We will come back to you with a high-level Statement of Work within 5 working days with no obligation to proceed. We will work with you until you are happy with the proposal.
-Label: DELIVERY
+H3 (shown in capitals): Delivery
 Text: We will engage with your stakeholders and deliver the work that was identified through discovery. We will work on this until you are happy, as long as it remains in the scope of the proposal.
-Label: IMPROVEMENT
+H3 (shown in capitals): Improvement
 Text: Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.
-Label: HOURLY CONSULTANCY
+Label (shown in capitals): Hourly consultancy
 Text: We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.
 H2: How we do it
-Label: DESIGN
+H3 (shown in capitals): Design
 Text: We assess existing processes and design practical improvements aligned with ITIL best practice. This may include new workflows, service models, governance, roles and responsibilities, platform recommendations and opportunities for automation.
 Text: The focus is on creating processes that work for the business and the people who use them. We are completely platform agnostic and will not limit your options based on your current platforms.
-Label: ADVISE
+H3 (shown in capitals): Advise
 Text: We provide independent, practical advice on how to move forward, explaining what needs to change, why it matters and how best to approach it.
 Text: This can include prioritised recommendations, technology and platform selection, implementation roadmaps, timescales, costs and business cases to support investment decisions.
-Label: EMPOWER
+H3 (shown in capitals): Empower
 Text: Successful change needs people to understand it, support it and embrace it.
 Text: We help communicate and showcase proposed improvements, engage stakeholders and demonstrate how new processes will work and the benefits they bring.
 Text: Through knowledge sharing, guidance and practical recommendations, we help your teams build the confidence and understanding to take ownership of the changes and make them part of everyday operations.
-Text: We believe that technology enables change, but people make it happen.
-H2: Why Ignova
+Text: “We believe that technology enables change, but people make it happen.”
+H2: Why choose Ignova
 Text: We offer practical expertise, straightforward advice and meaningful improvement. We focus on delivering realistic improvements rather than promises of perfection.
-Label: INDEPENDENT ADVICE
+Label (shown in capitals): Independent advice
 H3: Your business. Your tools. Your decisions.
 Text: We don't push a particular platform or vendor. We work with the tools you already have and help you make informed decisions when something different is needed. We will only discuss platform options if you want to, or if it is absolutely necessary.
-Label: PEOPLE-FOCUSED
+Label (shown in capitals): People-focused
 H3: Technology and processes are only part of the answer.
 Text: We recognise that successful change depends on people. We help engage stakeholders, communicate improvements and give teams the understanding and confidence to embrace new ways of working.
-Label: LESS ADMINISTRATION, MORE CONTROL
+Label (shown in capitals): Less administration, more control
+H3: Results you can see.
 Text: We measure success by the improvements businesses achieve. Less manual effort, fewer missed activities, better visibility and processes that people can rely on.
 H2: What could your business do with fewer manual processes?
 Text: You probably already know which processes take too much time, rely on too many people or never seem to run quite as smoothly as they should.
@@ -174,6 +175,8 @@ Text: A free, remote 30-minute consultation. No obligation. No sales push. Just 
 Button: Book a free consultation
 Button: Contact us
 Text: Remote consultations offered throughout the United Kingdom.
+
+Note (DEC-400): Home as redesigned and built from main db4ea7a1. Labels and some headings are typed in sentence case and shown in capitals, so screen readers read them as words; they are listed as typed. The step numbers 1 to 4 and the picture placeholder are decoration, hidden from screen readers.
 
 ## Services
 

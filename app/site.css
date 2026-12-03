@@ -152,22 +152,9 @@ section[id] { scroll-margin-top: 1rem; }
 .hero .copy .lede + .lede { margin-top: -0.5rem; }
 .hero .note { font-size: 0.875rem; font-weight: 500; color: var(--site-text); }
 .hero h1 .line { display: block; }
-.hero.home h1 { font-size: 2.25rem; }
-@media (min-width: 640px) { .hero.home h1 { font-size: 2.75rem; } }
-@media (min-width: 1024px) { .hero.home h1 { font-size: 3rem; } }
-.hero.home .copy { max-width: 44rem; }
-/* The Founder asked for bigger hero buttons (DEC-394). */
-.hero .actions.large .btn { min-height: 3.25rem; padding: 0 1.75rem; font-size: 1.0625rem; }
-/* Hourly consultancy: one card under the four steps. */
-.card.hourly { margin-top: 1rem; }
 .hero .visual { position: relative; min-width: 0; }
 .hero .visual img, .hero .visual svg { display: block; width: 100%; height: auto; }
-@media (min-width: 1024px) {
-  .hero.home { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
-  .hero.home .visual { margin-top: 2.95rem; }
-}
-@media (min-width: 1024px) and (max-width: 1279px) { .hero.home { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } .hero.home .lede { font-size: 1.0625rem; } }
-@media (max-width: 1023px) { .hero .visual { max-width: 36rem; margin-top: 0.5rem; } .hero.home .visual img { max-height: 18rem; width: auto; max-width: 100%; } }
+@media (max-width: 1023px) { .hero .visual { max-width: 36rem; margin-top: 0.5rem; } }
 .hero.aside { align-items: start; }
 @media (min-width: 1024px) { .hero.aside { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .hero.area-visual { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; } }
 .hero.area h1 { font-size: clamp(2.25rem, 4vw, 3rem); }
@@ -188,13 +175,6 @@ section[id] { scroll-margin-top: 1rem; }
 .step::before { content: counter(s, decimal-leading-zero); font-size: 0.75rem; font-weight: 700; color: var(--ember-700); }
 .step h3 { font-size: 1rem; }
 .step p { font-size: 0.9375rem; color: var(--site-text); }
-.steps.four .step { gap: 0.625rem; }
-.steps.four .step::before { content: none; }
-.steps.four .step .n { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ember-700); margin: 0; }
-.steps.four .step h3 { font-size: 1.0625rem; }
-@media (min-width: 768px) { .steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.strap { margin-top: 1.5rem; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; }
 .split { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 1024px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .split .copy { display: grid; gap: 1rem; max-width: 32rem; align-content: start; }
