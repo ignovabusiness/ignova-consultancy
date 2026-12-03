@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { Close } from "~/components/close";
 import { CardGrid } from "~/components/insights/article-card";
 import { Avatar, Crumbs, JsonLd, ShareOnLinkedIn } from "~/components/insights/parts";
+import { PageMotion } from "~/components/motion";
+import { Opener, Plate } from "~/components/plates";
+import { ReadingBand } from "~/components/reading-band";
+import { ReadingGrid } from "~/components/reading-grid";
 import { isPlaceholder } from "~/lib/authors";
 import { categoryHref } from "~/lib/categories";
 import { articleBySlug, articleHref, articles, closeFor, INSIGHTS_PATH, inSentence, NO_ARTICLES, lastChanged, longDate, relatedArticles } from "~/lib/insights";
@@ -43,7 +47,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** An article (round 5): the title and summary, the byline, the picture, the text, the author, related articles. */
+/**
+ * An article (DEC-402 batch 3, design ff533423), a reading page as the legal pages are: the reading band (the
+ * breadcrumb, the title, the summary and the byline, with Share on LinkedIn on a phone); then on white the reading grid,
+ * the text at 38rem a line with the author card and Share on LinkedIn beside it from 1024px (one share link shows at a
+ * time); the picture only when the article has one of its own; then "Related articles" on grey, and the close.
+ */
 export default async function ArticlePage({ params }: Props) {
   const list = articles();
   const a = articleBySlug((await params).slug, list);
@@ -54,12 +63,13 @@ export default async function ArticlePage({ params }: Props) {
   const bio = [a.author.experience, a.author.bio].filter((s) => s && !isPlaceholder(s)).join(" ");
   return (
     <main id="main">
+      <PageMotion />
       <JsonLd data={articleLd(a)} />
-      <article className="wrap article">
-        <header className="article-head">
-          <Crumbs trail={[{ href: INSIGHTS_PATH, label: INSIGHTS_TITLE }, { href: categoryHref(a.category), label: a.category.name }]} />
-          <h1>{a.title}</h1>
-          <p className="lede">{a.summary}</p>
+      <ReadingBand
+        label={<Crumbs trail={[{ href: INSIGHTS_PATH, label: INSIGHTS_TITLE }, { href: categoryHref(a.category), label: a.category.name }]} />}
+        title={a.title}
+        lede={a.summary}
+        meta={
           <div className="byline">
             <Avatar author={a.author} />
             <p className="small">
@@ -77,34 +87,44 @@ export default async function ArticlePage({ params }: Props) {
             </p>
             <ShareOnLinkedIn path={articleHref(a)} />
           </div>
-        </header>
-        {a.image && (
-          // eslint-disable-next-line @next/next/no-img-element -- a static export serves the picture as it is
-          <img className="article-img" src={a.image} alt={a.imageAlt} width={1200} height={627} fetchPriority="high" />
-        )}
-        <div className="prose article-body" dangerouslySetInnerHTML={{ __html: a.html }} />
-        <aside className="card author-card" aria-label="About the author">
-          <Avatar author={a.author} size="large" />
-          <div>
-            <p className="name">{a.author.name}</p>
-            {a.author.role && <p className="small muted">{a.author.role}</p>}
-            {bio && <p className="small muted">{bio}</p>}
-          </div>
-        </aside>
-        <ShareOnLinkedIn path={articleHref(a)} />
-      </article>
+        }
+      />
+      <Plate theme="white" className="read" id="article">
+        <div className="wrap">
+          <ReadingGrid
+            side={
+              <>
+                <aside className="author-card" aria-label="About the author">
+                  <Avatar author={a.author} size="large" />
+                  <div>
+                    <p className="name">{a.author.name}</p>
+                    {a.author.role && <p className="small muted">{a.author.role}</p>}
+                    {bio && <p className="small muted">{bio}</p>}
+                  </div>
+                </aside>
+                <ShareOnLinkedIn path={articleHref(a)} />
+              </>
+            }
+          >
+            <article className="article">
+              {a.image && (
+                // eslint-disable-next-line @next/next/no-img-element -- a static export serves the picture as it is
+                <img className="article-img" src={a.image} alt={a.imageAlt} width={1200} height={627} fetchPriority="high" />
+              )}
+              <div className="prose article-body" dangerouslySetInnerHTML={{ __html: a.html }} />
+            </article>
+          </ReadingGrid>
+        </div>
+      </Plate>
       {related.length > 0 && (
-        <section className="band grey" aria-labelledby="related">
+        <Plate theme="grey" id="related">
           <div className="wrap">
-            <div className="band-head">
-              <p className="eyebrow">Related articles</p>
-              <h2 id="related">{sameCategory ? `More on ${inSentence(a.category.name)}` : "More from Ignova Insights"}</h2>
-            </div>
+            <Opener label="Related articles" heading={sameCategory ? `More on ${inSentence(a.category.name)}` : "More from Ignova Insights"} />
             <CardGrid entries={related.map(entryFor)} />
           </div>
-        </section>
+        </Plate>
       )}
-      <Close title={close.title} text={close.text} writeToUs={false} />
+      <Close title={close.title} text={close.text} contactUs={false} />
     </main>
   );
 }

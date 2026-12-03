@@ -4,7 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Close } from "~/components/close";
 import { CardGrid } from "~/components/insights/article-card";
+import { HeroPanel } from "~/components/hero-panel";
 import { CategoryChips, Crumbs, EmptyState, JsonLd } from "~/components/insights/parts";
+import { PageMotion } from "~/components/motion";
+import { PageHero } from "~/components/page-hero";
+import { Plate } from "~/components/plates";
 import { categories } from "~/lib/categories";
 import { articles, closeFor, inCategory, INSIGHTS_PATH, inSentence, ogImagePath, OG_SIZE } from "~/lib/insights";
 import { categoryLd, entryFor, INSIGHTS_TITLE } from "~/lib/insights-pages";
@@ -22,7 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...seo, openGraph: { ...seo.openGraph, images: [{ url: ogImagePath(`category-${c.slug}`), alt: `${c.name}: ${INSIGHTS_TITLE}`, ...OG_SIZE }] } };
 }
 
-/** A category's page (round 5): its articles, newest first, or a plain empty state. */
+/**
+ * A category's page (DEC-402 batch 3, design ff533423): the dark hero with the breadcrumb, the category's name and its
+ * description, and the categories in the hero's panel (the current one marked); its articles, newest first, on grey,
+ * or a plain empty state; then the close, with the consultation only.
+ */
 export default async function CategoryPage({ params }: Props) {
   const all = categories();
   const { slug } = await params;
@@ -32,21 +40,25 @@ export default async function CategoryPage({ params }: Props) {
   const close = closeFor();
   return (
     <main id="main">
+      <PageMotion />
       <JsonLd data={categoryLd(c, list)} />
-      <section className="wrap hero insights-hero">
-        <div className="copy">
-          <Crumbs trail={[{ href: INSIGHTS_PATH, label: INSIGHTS_TITLE }, { label: "Category" }]} />
-          <h1>{c.name}</h1>
-          {c.description && <p className="lede">{c.description}</p>}
-        </div>
-      </section>
-      <div className="wrap search-head">
-        <CategoryChips list={all} current={c.slug} />
-      </div>
-      <section className="band grey">
+      <PageHero
+        label={<Crumbs trail={[{ href: INSIGHTS_PATH, label: INSIGHTS_TITLE }, { label: "Category" }]} />}
+        title={c.name}
+        lede={c.description}
+        buttons={false}
+        note={false}
+        aside={
+          <HeroPanel title="Categories" className="find">
+            <CategoryChips list={all} current={c.slug} />
+          </HeroPanel>
+        }
+      />
+      <Plate theme="grey" id="articles">
         <div className="wrap insights-list">
           {list.length ? (
             <>
+              <h2 className="visually-hidden">Articles</h2>
               <CardGrid entries={list.map(entryFor)} />
               <p className="small muted">{list.length === 1 ? "1 article in this category." : `${list.length} articles in this category.`}</p>
             </>
@@ -64,8 +76,8 @@ export default async function CategoryPage({ params }: Props) {
             </EmptyState>
           )}
         </div>
-      </section>
-      <Close title={close.title} text={close.text} writeToUs={false} />
+      </Plate>
+      <Close title={close.title} text={close.text} contactUs={false} />
     </main>
   );
 }

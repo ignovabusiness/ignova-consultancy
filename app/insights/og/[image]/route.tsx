@@ -1,12 +1,10 @@
 import { categories } from "~/lib/categories";
 import { articles } from "~/lib/insights";
 import { INSIGHTS_TITLE } from "~/lib/insights-pages";
-import { plainImage, previewImage } from "~/lib/insights-og";
+import { previewImage } from "~/lib/insights-og";
 
-const CARD_IMAGE = "card.png";
-
-// Written once at build time (static export): /insights/og/<key>.png for the list, each category and each article,
-// and card.png, the plain picture for an article card with none of its own.
+// Written once at build time (static export): /insights/og/<key>.png for the list, each category and each article.
+// A card without a picture of its own is text only (DEC-402 batch 3), so there is no plain card picture.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -18,11 +16,10 @@ function previews() {
   ]);
 }
 
-export const generateStaticParams = () => [...previews().keys(), CARD_IMAGE].map((image) => ({ image }));
+export const generateStaticParams = () => [...previews().keys()].map((image) => ({ image }));
 
 export async function GET(_request: Request, { params }: { params: Promise<{ image: string }> }) {
   const { image } = await params;
-  if (image === CARD_IMAGE) return plainImage();
   const preview = previews().get(image);
   if (!preview) return new Response("Not found", { status: 404 });
   return previewImage(preview);

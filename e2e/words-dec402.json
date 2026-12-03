@@ -1,5 +1,5 @@
 {
- "about": "DEC-402 batches 1 and 2: every visitor text in main 516ebdff's sources for the Services hub, the four area pages, Book, About (with content/authors/founder.md), Contact, Company details, the five legal pages and the 404 page, after the Product Manager's tier 1 substitutions (site_words.SUBS) and without the hub's three replaced steps (HUB_STEPS_REPLACED), extracted as the Designer's check_words.py does (design 4e3d1101, project/design/consultancy-home/site/), with one fix: its comment stripping ran a // comment to the end of the file, so the page sources' own texts are included here. Each text must appear on at least one of its pages. onlyWhen: shown only in another state of the page (a launch build with a Microsoft Bookings link; a named Founder without a photograph), checked by the unit tests instead. removed: texts the batch 2 review took off the page on purpose, kept here as the record.",
+ "about": "DEC-402 batches 1 to 3: every visitor text in main 516ebdff's sources for the Services hub, the four area pages, Book, About (with content/authors/founder.md), Contact, Company details, the five legal pages, the 404 page and Ignova Insights (its list, categories and article pages, from the design ff533423 checker's sources, without lib/insights.ts's build error messages), after the Product Manager's tier 1 substitutions (site_words.SUBS) and without the hub's three replaced steps (HUB_STEPS_REPLACED), extracted as the Designer's check_words.py does (design 4e3d1101, project/design/consultancy-home/site/), with one fix: its comment stripping ran a // comment to the end of the file, so the page sources' own texts are included here. Each text must appear on at least one of its pages. onlyWhen: shown only in another state of the page (a launch build with a Microsoft Bookings link; a named Founder without a photograph), checked by the unit tests instead. removed: texts the batch 2 review took off the page on purpose, kept here as the record. pages: a path on the real build, or \"sample:\" and a path on the throwaway copy with test articles (e2e/sites.mjs), for what only shows with articles; \"real:\" is the same as no prefix.",
  "texts": [
   {
    "source": "app/services/page.tsx",
@@ -2544,6 +2544,215 @@
     "/about/"
    ],
    "note": "a JSX text node the extraction misses (it ends at an expression); added by hand"
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "Explore our services",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "No articles yet",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "Plain advice on IT service management, written to be used",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "There are no articles yet. They will appear here when they are published. In the meantime, a free consultation is the quickest way to an answer.",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/page.tsx",
+   "text": "the Ignova Insights feed",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "app/insights/category/[slug]/page.tsx",
+   "text": "1 article in this category.",
+   "pages": [
+    "real:/insights/category/it-strategy-and-leadership/",
+    "sample:/insights/category/joiners-movers-leavers/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "app/insights/category/[slug]/page.tsx",
+   "text": "All articles",
+   "pages": [
+    "real:/insights/category/it-strategy-and-leadership/",
+    "sample:/insights/category/joiners-movers-leavers/"
+   ]
+  },
+  {
+   "source": "app/insights/category/[slug]/page.tsx",
+   "text": "No articles in this category yet",
+   "pages": [
+    "real:/insights/category/it-strategy-and-leadership/",
+    "sample:/insights/category/joiners-movers-leavers/"
+   ]
+  },
+  {
+   "source": "app/insights/[slug]/page.tsx",
+   "text": "About the author",
+   "pages": [
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "app/insights/[slug]/page.tsx",
+   "text": "More from Ignova Insights",
+   "pages": [
+    "sample:/insights/test-leavers/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "app/insights/[slug]/page.tsx",
+   "text": "Related articles",
+   "pages": [
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "components/insights/parts.tsx",
+   "text": "Share on LinkedIn",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/",
+    "real:/insights/category/it-strategy-and-leadership/",
+    "sample:/insights/category/joiners-movers-leavers/",
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "components/insights/insights-search.tsx",
+   "text": "1 article matches",
+   "pages": [
+    "sample:/insights/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "components/insights/insights-search.tsx",
+   "text": "Clear the search",
+   "pages": [
+    "sample:/insights/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "components/insights/insights-search.tsx",
+   "text": "Search articles",
+   "pages": [
+    "sample:/insights/"
+   ]
+  },
+  {
+   "source": "components/insights/insights-search.tsx",
+   "text": "The search could not load. Please try again, or browse a category.",
+   "pages": [
+    "sample:/insights/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "components/insights/insights-search.tsx",
+   "text": "The search needs JavaScript, which is switched off in this browser. Browse a category instead.",
+   "pages": [
+    "sample:/insights/"
+   ],
+   "onlyWhen": "a search state (no match, results, failure, no JavaScript)"
+  },
+  {
+   "source": "lib/insights.ts",
+   "text": "A free, 30-minute consultation over Teams about how it runs in your organisation today. No obligation, no hard sell.",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/",
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "lib/insights.ts",
+   "text": "A free, 30-minute consultation over Teams about the process you have in mind.",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/",
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "lib/insights.ts",
+   "text": "Is this your leaver process?",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/",
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "lib/insights.ts",
+   "text": "Rather talk it through?",
+   "pages": [
+    "real:/insights/",
+    "sample:/insights/",
+    "sample:/insights/test-leavers/"
+   ]
+  },
+  {
+   "source": "content/categories/itsm-consultancy.md",
+   "text": "ITSM consultancy",
+   "pages": [
+    "real:/insights/category/itsm-consultancy/"
+   ]
+  },
+  {
+   "source": "content/categories/automation-and-productivity.md",
+   "text": "Automation and productivity",
+   "pages": [
+    "real:/insights/category/automation-and-productivity/"
+   ]
+  },
+  {
+   "source": "content/categories/it-strategy-and-leadership.md",
+   "text": "IT strategy and leadership",
+   "pages": [
+    "real:/insights/category/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "content/categories/joiners-movers-leavers.md",
+   "text": "Joiners, movers, leavers and returns",
+   "pages": [
+    "real:/insights/category/joiners-movers-leavers/"
+   ]
   }
  ],
  "removed": [

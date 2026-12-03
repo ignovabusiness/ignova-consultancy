@@ -31,10 +31,11 @@ describe("the Insights structured data and previews", () => {
     expect((articleLd(namedAuthor)["@graph"][0] as { author: unknown }).author).toEqual({ "@type": "Person", name: "Test Writer", jobTitle: "Consultant" });
   });
 
-  it("use an article's own picture as its preview, or else its generated one", () => {
+  it("use an article's own picture as its preview, or else its generated one; a card has a picture only of its own", () => {
     expect(articleImage(namedAuthor)).toEqual({ url: "/insights/b.png", alt: "A desk", width: 1200, height: 627 });
     expect(articleImage(placeholderAuthor)).toEqual({ url: "/insights/og/a.png", alt: "Test article", width: 1200, height: 627 });
-    expect(entryFor(placeholderAuthor)).toMatchObject({ image: "/insights/og/card.png", dateText: "1 November 2026" });
+    expect(entryFor(placeholderAuthor)).toMatchObject({ image: "", dateText: "1 November 2026" });
+    expect(entryFor(namedAuthor)).toMatchObject({ image: "/insights/b.png", imageAlt: "A desk" });
   });
 
   it("list the posts on the blog and on a category page", () => {

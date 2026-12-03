@@ -12,7 +12,7 @@ export const INSIGHTS_DESCRIPTION =
   "Articles on IT service management processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns.";
 
 /** A card's picture: the article's own, or the plain Ignova picture (the generated preview repeats the title). */
-export const entryFor = (a: Article): SearchEntry => searchEntry(a, ogImagePath("card"), longDate(a.date));
+export const entryFor = (a: Article): SearchEntry => searchEntry(a, longDate(a.date));
 
 /** The preview picture of an article: its own featured picture, or the generated one. */
 export const articleImage = (a: Article) => (a.image ? { url: a.image, alt: a.imageAlt, ...OG_SIZE } : { url: ogImagePath(a.slug), alt: a.title, ...OG_SIZE });

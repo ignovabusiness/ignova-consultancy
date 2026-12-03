@@ -1,17 +1,23 @@
 import { expect, test } from "@playwright/test";
-import { watch } from "./helpers";
+import { expectNoOverflow, watch } from "./helpers";
 import { REAL, SAMPLE } from "./urls";
 
 test.describe("Insights as it ships: no articles yet", () => {
-  test("the list says so plainly, with no search box and no invented article", async ({ page }) => {
+  test("the list says so plainly, right under the hero, with no panel, no search box, no chips and no invented article", async ({ page }) => {
     const problems = await watch(page);
     await page.goto(`${REAL}/insights/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plain advice on IT service management, written to be used");
     await expect(page.getByRole("status")).toContainText("No articles yet");
     await expect(page.getByRole("status")).toContainText("There are no articles yet.");
     await expect(page.getByRole("searchbox")).toHaveCount(0);
-    await expect(page.locator("article.card.art")).toHaveCount(0);
-    await expect(page.getByRole("navigation", { name: "Categories" }).getByRole("link")).toHaveCount(5);
+    await expect(page.locator("article.art-card")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Categories" })).toHaveCount(0);
+    await expect(page.locator(".page-hero aside")).toHaveCount(0);
+    // One left-aligned card with its button inside (DEC-402 batch 3).
+    await expect(page.getByRole("status").getByRole("link", { name: "Explore our services" })).toHaveAttribute("href", "/services/");
+    expect(await page.locator("main > section").evaluateAll((els) => els.map((e) => e.className))).toEqual(["page-hero dark dark-hero", "plate grey", "plate dark end page-close"]);
+    await expect(page.locator(".page-close .btn")).toHaveText(["Book a free consultation"]);
+    await expect(page.locator(".page-close .lede")).toHaveText("A free, 30-minute consultation over Teams about the process you have in mind.");
     expect(await problems()).toEqual([]);
   });
 
@@ -20,6 +26,11 @@ test.describe("Insights as it ships: no articles yet", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("IT strategy and leadership");
     await expect(page.getByRole("status")).toContainText("No articles in this category yet");
     await expect(page.getByRole("status")).toContainText("Articles on IT strategy and leadership will appear here.");
+    // The category keeps its chips in the hero's panel, the current one marked; the breadcrumb is in the hero.
+    const chips = page.locator(".page-hero aside").getByRole("navigation", { name: "Categories" });
+    await expect(chips.getByRole("link")).toHaveCount(5);
+    await expect(chips.locator('[aria-current="page"]')).toHaveText("IT strategy and leadership");
+    await expect(page.locator(".page-hero").getByRole("navigation", { name: "Breadcrumb" })).toContainText("Ignova Insights");
     await page.getByRole("link", { name: "All articles" }).first().click();
     await expect(page).toHaveURL(`${REAL}/insights/`);
   });
@@ -38,9 +49,16 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
   test("the list leads with the featured article and leaves the draft out", async ({ page }) => {
     const problems = await watch(page);
     await page.goto(`${SAMPLE}/insights/`);
-    await expect(page.locator("article.card.art.featured")).toContainText("[Test] Why leaver processes fail quietly");
-    await expect(page.locator("article.card.art")).toHaveCount(4);
+    await expect(page.locator("article.art-card.featured")).toContainText("[Test] Why leaver processes fail quietly");
+    await expect(page.locator("article.art-card")).toHaveCount(4);
     await expect(page.getByText("[Test] A draft nobody sees")).toHaveCount(0);
+    // The search and the chips in the hero's panel; one h2 over the list ("Articles"), every card an h3, featured too.
+    await expect(page.locator(".page-hero aside").getByRole("searchbox", { name: "Search articles" })).toBeVisible();
+    await expect(page.locator(".page-hero aside").getByRole("navigation", { name: "Categories" }).getByRole("link")).toHaveCount(5);
+    expect(await page.locator("#articles h2").allTextContents()).toEqual(["Articles"]);
+    await expect(page.locator("article.art-card h3")).toHaveCount(4);
+    // The test articles have no pictures of their own: text-only cards.
+    await expect(page.locator("article.art-card img")).toHaveCount(0);
     expect(await problems()).toEqual([]);
   });
 
@@ -51,18 +69,18 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     await box.fill("catalogue");
     await page.getByRole("button", { name: "Search" }).click();
     await expect(page.getByText("1 article matches “catalogue”.")).toBeVisible();
-    await expect(page.locator("article.card.art")).toHaveCount(1);
-    await expect(page.locator("article.card.art")).toContainText("[Test] What a service catalogue is for");
+    await expect(page.locator("article.art-card")).toHaveCount(1);
+    await expect(page.locator("article.art-card")).toContainText("[Test] What a service catalogue is for");
     await expect(page).toHaveURL(`${SAMPLE}/insights/?q=catalogue`);
     await box.fill("leavers returns");
     await box.press("Enter");
-    await expect(page.locator("article.card.art")).toHaveCount(2);
+    await expect(page.locator("article.art-card")).toHaveCount(2);
     await box.fill("onboarding spreadsheets");
     await box.press("Enter");
     await expect(page.getByRole("heading", { name: "No articles match “onboarding spreadsheets”" })).toBeVisible();
     await page.getByRole("button", { name: "Clear the search" }).click();
     await expect(page).toHaveURL(`${SAMPLE}/insights/`);
-    await expect(page.locator("article.card.art")).toHaveCount(4);
+    await expect(page.locator("article.art-card")).toHaveCount(4);
     await expect(box).toBeFocused();
     expect(await problems()).toEqual([]);
   });
@@ -83,7 +101,7 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
       expect(response.status()).toBe(200);
       await expect(page).toHaveURL(`${SAMPLE}/insights/?q=catalogue`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plain advice on IT service management, written to be used");
-      await expect(page.locator("article.card.art")).toHaveCount(4);
+      await expect(page.locator("article.art-card")).toHaveCount(4);
       // Playwright switches scripts off without the browser showing <noscript> (a browser with JavaScript off does),
       // so the note is checked in the page's HTML, straight after the form.
       expect(await page.locator("form[role=search] + noscript").textContent()).toContain("The search needs JavaScript, which is switched off in this browser. Browse a category instead.");
@@ -94,8 +112,8 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
   test("a search in the address (?q=) runs when the page loads", async ({ page }) => {
     await page.goto(`${SAMPLE}/insights/?q=offboarding`);
     await expect(page.getByRole("searchbox", { name: "Search articles" })).toHaveValue("offboarding");
-    await expect(page.locator("article.card.art")).toHaveCount(1);
-    await expect(page.locator("article.card.art")).toContainText("[Test] Why leaver processes fail quietly");
+    await expect(page.locator("article.art-card")).toHaveCount(1);
+    await expect(page.locator("article.art-card")).toContainText("[Test] Why leaver processes fail quietly");
   });
 
   test("an article shows its byline, body (raw HTML as text), share link, related articles and the closing question", async ({ page }) => {
@@ -106,10 +124,17 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     await expect(page.locator(".article-body blockquote")).toHaveText("A pull quote for the test.");
     await expect(page.locator(".article-body")).toContainText("Some <b>raw HTML</b>, shown as text.");
     await expect(page.locator(".article-body b")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Share on LinkedIn" }).first()).toHaveAttribute("href", /^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=/);
+    // One share link at a time (the side column's at this width), in a new tab, which it says.
+    const share = page.getByRole("link", { name: "Share on LinkedIn (opens in a new tab)" });
+    await expect(share).toHaveCount(1);
+    await expect(share).toHaveAttribute("href", /^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=/);
+    await expect(share).toHaveAttribute("target", "_blank");
+    await expect(page.locator(".read-side").getByRole("link", { name: /Share on LinkedIn/ })).toBeVisible();
+    await expect(page.locator(".read-side").getByRole("complementary", { name: "About the author" })).toBeVisible();
+    await expect(page.locator(".article-img")).toHaveCount(0);
     // One other leaver article, then the newest of the rest: a mixed list, so the general heading.
     await expect(page.getByRole("heading", { name: "More from Ignova Insights" })).toBeVisible();
-    await expect(page.locator(".band.grey article.card.art").first()).toContainText("[Test] Equipment returns, nothing left behind");
+    await expect(page.locator("#related article.art-card").first()).toContainText("[Test] Equipment returns, nothing left behind");
     await expect(page.getByRole("heading", { name: "Is this your leaver process?" })).toBeVisible();
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/insights\/og\/test-leavers\.png$/);
     expect((await page.request.get(`${SAMPLE}/insights/og/test-leavers.png`)).headers()["content-type"]).toBe("image/png");
@@ -118,9 +143,44 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
 
   test("a category with articles lists them, and one without says so", async ({ page }) => {
     await page.goto(`${SAMPLE}/insights/category/joiners-movers-leavers/`);
-    await expect(page.locator("article.card.art")).toHaveCount(2);
+    await expect(page.locator("article.art-card")).toHaveCount(2);
     await expect(page.getByText("2 articles in this category.")).toBeVisible();
     await page.goto(`${SAMPLE}/insights/category/it-strategy-and-leadership/`);
     await expect(page.getByRole("status")).toContainText("No articles in this category yet");
   });
 });
+
+test.describe("an article on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("shows the band's share link, not the side column's, and the author card after the text", async ({ page }) => {
+    await page.goto(`${SAMPLE}/insights/test-leavers/`);
+    const share = page.getByRole("link", { name: "Share on LinkedIn (opens in a new tab)" });
+    await expect(share).toHaveCount(1);
+    await expect(page.locator(".read-head").getByRole("link", { name: /Share on LinkedIn/ })).toBeVisible();
+    const text = (await page.locator(".article-body").boundingBox())!;
+    const card = (await page.locator(".author-card").boundingBox())!;
+    expect(card.y).toBeGreaterThan(text.y + text.height - 1);
+  });
+});
+
+// DEC-402 batch 3 at desktop, laptop and phone widths: nothing scrolls sideways, every button, chip and the search field
+// is 44px tall, and the policy blocks nothing; on the list with articles and on an article, as on the empty list.
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+]) {
+  test.describe(`Insights at ${viewport.width}px wide`, () => {
+    test.use({ viewport, reducedMotion: "reduce" });
+    for (const url of [`${REAL}/insights/`, `${REAL}/insights/category/itsm-consultancy/`, `${SAMPLE}/insights/`, `${SAMPLE}/insights/test-leavers/`]) {
+      test(`${url.replace(/^http:\/\/[^/]+/, url.startsWith(SAMPLE) ? "sample" : "")}: fits, with 44px targets`, async ({ page }) => {
+        const problems = await watch(page);
+        await page.goto(url, { waitUntil: "networkidle" });
+        await expectNoOverflow(page, url);
+        const heights = await page.locator("main :is(.btn, .chip, input[type=search])").evaluateAll((els) => els.filter((e) => e.getClientRects().length).map((e) => [e.textContent, e.getBoundingClientRect().height] as const));
+        for (const [name, h] of heights) expect(h, name ?? "").toBeGreaterThanOrEqual(44);
+        expect(await problems()).toEqual([]);
+      });
+    }
+  });
+}

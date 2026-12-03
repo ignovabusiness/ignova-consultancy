@@ -10,20 +10,6 @@ import { SITE_URL } from "./site";
  */
 const read = (...p: string[]) => readFileSync(path.join(process.cwd(), ...p));
 
-/** The plain picture for an article card with none of its own: the logo on the site's glow, no words to repeat the card's. */
-export function plainImage() {
-  const logo = `data:image/png;base64,${read("public", "brand", "ignova-logo-web.png").toString("base64")}`;
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "radial-gradient(ellipse 70% 80% at 50% 0%, rgba(255,109,55,0.22), #f6f7f8 72%)" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- drawn into the picture, not shown on a page */}
-        <img src={logo} width={370} height={100} alt="" />
-      </div>
-    ),
-    { ...OG_SIZE },
-  );
-}
-
 export function previewImage({ eyebrow, title }: { eyebrow: string; title: string }) {
   const logo = `data:image/png;base64,${read("public", "brand", "ignova-logo-web.png").toString("base64")}`;
   const size = title.length > 80 ? 52 : title.length > 50 ? 60 : 68;

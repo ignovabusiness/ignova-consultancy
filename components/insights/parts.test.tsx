@@ -14,7 +14,7 @@ const ENTRY: SearchEntry = {
   date: "2026-11-01",
   dateText: "1 November 2026",
   minutes: 4,
-  image: "/insights/og/a.png",
+  image: "",
   imageAlt: "",
   tags: [],
 };
@@ -22,15 +22,20 @@ const ENTRY: SearchEntry = {
 // Outside a build, next/link drops the trailing "/" that next.config's trailingSlash puts back; the built pages are
 // checked with it in place (npm run build).
 describe("the Insights parts", () => {
-  it("draw a card with its picture, category, linked title, date and reading time", () => {
+  it("draw a text-only card with its category, linked title (an h3), date and reading time; a picture only of its own", () => {
     const html = renderToStaticMarkup(<ArticleCard entry={ENTRY} />);
-    expect(html).toContain('<img class="art-img" src="/insights/og/a.png" alt=""');
+    expect(html).toMatch(/^<article class="art-card">/);
+    expect(html).not.toContain("<img");
+    const pictured = renderToStaticMarkup(<ArticleCard entry={{ ...ENTRY, image: "/insights/a.png", imageAlt: "A desk" }} />);
+    expect(pictured).toMatch(/^<article class="art-card has-img"><img class="art-img" src="\/insights\/a.png" alt="A desk"/);
     expect(html).toContain("ITSM consultancy");
     expect(html).toContain('<h3 class="art-title"><a href="/insights/a">A title</a></h3>');
     expect(html).toContain('<time dateTime="2026-11-01">1 November 2026</time> · 4 min read');
     expect(html).not.toContain("A summary");
     const featured = renderToStaticMarkup(<ArticleCard entry={ENTRY} featured byline="[Founder's name]" />);
-    expect(featured).toContain("<h2");
+    expect(featured).toMatch(/^<article class="art-card featured">/);
+    expect(featured).toContain('<h3 class="art-title">');
+    expect(featured).not.toContain("<h2");
     expect(featured).toContain("A summary");
     expect(renderToStaticMarkup(<CardGrid entries={[ENTRY, { ...ENTRY, href: "/insights/b/" }]} />).match(/<li>/g)).toHaveLength(2);
   });
@@ -43,10 +48,13 @@ describe("the Insights parts", () => {
     expect(one).toContain('<a class="chip" href="/insights">All</a>');
   });
 
-  it("say plainly when there is nothing yet", () => {
-    const html = renderToStaticMarkup(<EmptyState title="No articles yet">Nothing here.</EmptyState>);
-    expect(html).toContain('role="status"');
-    expect(html).toContain("<h2>No articles yet</h2>");
+  it("say plainly when there is nothing yet, in one card with its button inside", () => {
+    const html = renderToStaticMarkup(
+      <EmptyState title="No articles yet" action={<a className="btn secondary" href="#services">Explore our services</a>}>
+        Nothing here.
+      </EmptyState>,
+    );
+    expect(html).toBe('<div class="empty-state"><div class="empty-box" role="status"><h2>No articles yet</h2><p class="muted">Nothing here.</p><a class="btn secondary" href="#services">Explore our services</a></div></div>');
   });
 
   it("show initials, or '?' for a placeholder name, when there is no photo", () => {
@@ -57,7 +65,8 @@ describe("the Insights parts", () => {
 
   it("share on LinkedIn by a plain link to LinkedIn's share page, with the address encoded", () => {
     const html = renderToStaticMarkup(<ShareOnLinkedIn path="/insights/a/" />);
-    expect(html).toMatch(/href="https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2F[^"]+%2Finsights%2Fa%2F" rel="noreferrer"/);
+    expect(html).toMatch(/href="https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2F[^"]+%2Finsights%2Fa%2F" target="_blank" rel="noreferrer"/);
+    expect(html).toContain('Share on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>');
     expect(html).not.toContain("<script");
   });
 
