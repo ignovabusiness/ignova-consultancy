@@ -2,6 +2,7 @@
  * The site's public settings (DEC-390). Everything here is public: no secret ever belongs in this folder's code.
  * The address and the booking link are read at build time, so each host sets them without a code change.
  */
+import { COMPANY } from "./company";
 export const SITE_NAME = "Ignova";
 /** The site's own address, for canonical links, the sitemap and previews. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ignova.co.uk").replace(/\/$/, "");
@@ -45,9 +46,18 @@ export const organizationJsonLd = () => ({
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#organization`,
   name: "Ignova",
+  legalName: COMPANY.name,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/brand/ignova-logo-web.png`,
   email: HELLO_EMAIL,
   description: "An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns.",
   areaServed: { "@type": "Country", name: "United Kingdom" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.office.street,
+    addressLocality: COMPANY.office.locality,
+    addressRegion: COMPANY.office.region,
+    postalCode: COMPANY.office.postcode,
+    addressCountry: "GB",
+  },
 });

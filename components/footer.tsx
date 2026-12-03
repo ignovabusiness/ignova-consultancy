@@ -1,8 +1,9 @@
+import { COMPANY, companyNumber, officeLine } from "~/lib/company";
 import Link from "next/link";
 import { categories, categoryHref } from "~/lib/categories";
 import { AREAS, areaHref } from "~/lib/services";
 
-/** The footer on every page: what Ignova is, the services, Insights, the company and the legal pages. */
+/** The footer on every page: the logo and tagline, the services, Insights, the company and the legal pages. */
 export function Footer() {
   const columns: { title: string; links: { href: string; label: string }[] }[] = [
     { title: "Services", links: [...AREAS.map((a) => ({ href: areaHref(a), label: a.name })), { href: "/services/", label: "All services" }] },
@@ -35,10 +36,6 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves the logo as it is */}
             <img src="/brand/ignova-logo-light.png" alt="Ignova" width={1580} height={426} />
             <p className="tagline">ITSM. Reignited.</p>
-            <p>
-              An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and
-              equipment returns. Run from the United Kingdom.
-            </p>
           </div>
           {columns.map((col) => (
             <div className="col" key={col.title}>
@@ -54,7 +51,9 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <p className="legal">© {new Date().getFullYear()} Ignova. Company name, number and registered address as on Company details.</p>
+        <p className="legal">
+          © {new Date().getFullYear()} {COMPANY.name}. Registered office: {officeLine()}. Company number: {companyNumber().toLowerCase()}.
+        </p>
       </div>
     </footer>
   );

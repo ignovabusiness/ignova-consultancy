@@ -21,6 +21,10 @@ describe("the static pages list", () => {
     expect(org["@type"]).toBe("ProfessionalService");
     expect(org.email).toBe("hello@ignova.co.uk");
     expect(Object.keys(org)).not.toContain("telephone");
-    expect(Object.keys(org)).not.toContain("address");
+    // The registered office is the Founder's (DEC-396); no company number or VAT number until they exist.
+    expect(org.legalName).toBe("Ignova Limited");
+    expect(org.address).toMatchObject({ streetAddress: "Suite A, 82 James Carter Road", postalCode: "IP28 7DE", addressCountry: "GB" });
+    expect(Object.keys(org)).not.toContain("vatID");
+    expect(Object.keys(org)).not.toContain("taxID");
   });
 });

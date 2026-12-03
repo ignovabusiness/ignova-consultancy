@@ -82,7 +82,6 @@ Note: the header's links appear twice above: once in the desktop menu (with a on
 
 Picture description: Ignova
 Text: ITSM. Reignited.
-Text: An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns. Run from the United Kingdom.
 H2: Services
 Bullet: ITSM consultancy
 Bullet: Automation and productivity
@@ -107,7 +106,7 @@ Bullet: Cookies
 Bullet: Website terms of use
 Bullet: Accessibility statement
 Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
-Text: © 2026 Ignova. Company name, number and registered address as on Company details.
+Text: © 2026 Ignova Limited. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, United Kingdom, IP28 7DE. Company number: pending registration.
 
 ## Home
 
@@ -593,11 +592,11 @@ Label: Company
 H1: Company details
 Text: The legal details of the company behind Ignova.
 Term: Company name
-Value: [To be added before launch]
+Value: Ignova Limited
 Term: Company number
-Value: [To be added before launch]
+Value: Pending registration
 Term: Registered office
-Value: [To be added before launch]
+Value: Suite A, 82 James Carter Road, Mildenhall, Suffolk, United Kingdom, IP28 7DE
 Term: Contact
 Value: hello@ignova.co.uk · privacy@ignova.co.uk
 
