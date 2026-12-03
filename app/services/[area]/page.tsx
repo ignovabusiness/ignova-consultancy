@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "~/lib/seo";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChipSet } from "~/components/chip-set";
 import { Close } from "~/components/close";
-import { Lifecycle } from "~/components/lifecycle";
+import { EngagementSteps } from "~/components/engagement-steps";
+import { HeroPanel } from "~/components/hero-panel";
+import { PageMotion } from "~/components/motion";
+import { NumberedOpener } from "~/components/numbered-opener";
+import { PageContents, sectionNumber } from "~/components/page-contents";
+import { PageHero } from "~/components/page-hero";
+import { Opener, Plate } from "~/components/plates";
+import { StatementList } from "~/components/statement-list";
+import { WidePlaceholder } from "~/components/wide-placeholder";
 import { AREA_CONTENT, areaContent } from "~/lib/area-content";
 import { areaBySlug } from "~/lib/services";
 
@@ -20,8 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * An area page (one template for the three areas and the specialism): a hero with "On this page" links to the sections,
- * a section per offering with its two cards, any extra bands, and the close.
+ * An area page (one template for the three areas and the specialism), in Home's design (DEC-402, design b76197b1): the
+ * dark hero with "On this page" as a panel of numbered links to the sections; a plate per offering, white and grey in
+ * turn, each a numbered opener with the lede and the two blocks as statement lists (and the processes as chips); any
+ * bands on chalk (the specialism's with a wide picture placeholder and three step cards); and the dark close.
  */
 export default async function AreaPage({ params }: Props) {
   const { area: slug } = await params;
@@ -31,98 +41,55 @@ export default async function AreaPage({ params }: Props) {
   const name = (id: string) => area.offerings.find((o) => o.id === id)!.name;
   return (
     <main id="main">
-      <section className={`wrap hero area ${content.visual ? "area-visual" : "aside"}`}>
-        <div className="copy">
-          <p className="eyebrow">{content.title}</p>
-          <h1>{content.h1}</h1>
-          <p className="lede">{content.lede}</p>
-          <div className="actions">
-            <Link className="btn primary" href="/book/" data-forward>
-              Book a free consultation
-            </Link>
-          </div>
-          <nav aria-labelledby="on-this-page">
-            <p className="small muted" id="on-this-page" style={{ marginBottom: "0.5rem" }}>
-              On this page
-            </p>
-            <div className="chips">
-              {content.sections.map((s) => (
-                <a className="chip" key={s.id} href={`#${s.id}`}>
-                  {name(s.id)}
-                </a>
-              ))}
-            </div>
-          </nav>
-        </div>
-        {content.visual === "lifecycle" && (
-          <div className="visual">
-            <Lifecycle />
-          </div>
-        )}
-      </section>
+      <PageMotion />
+      <PageHero
+        label={content.title}
+        title={content.h1}
+        lede={content.lede}
+        aside={
+          <HeroPanel title="On this page">
+            <PageContents sections={content.sections.map((s) => ({ id: s.id, name: name(s.id) }))} />
+          </HeroPanel>
+        }
+      />
 
       {content.sections.map((s, i) => (
-        <section className={`band${i % 2 === 0 ? " grey" : ""}`} id={s.id} key={s.id}>
-          <div className="wrap split">
-            <div className="copy">
-              <p className="eyebrow">{content.title}</p>
-              <h2>{name(s.id)}</h2>
-              <p className="lede">{s.lede}</p>
-              {s.chips && (
-                <>
-                  <h3 className="small" style={{ fontWeight: 600, marginTop: "0.5rem" }}>
-                    {s.chips.label}
-                  </h3>
-                  <ul className="chips" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                    {s.chips.items.map((c) => (
-                      <li className="chip static" key={c}>
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-            <div className="cards two">
-              {s.cards.map((c) => (
-                <div className="card" key={c.title}>
-                  <h3>{c.title}</h3>
-                  <ul>
-                    {c.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
+        <Plate theme={i % 2 === 0 ? "white" : "grey"} id={s.id} key={s.id}>
+          <div className="wrap">
+            <NumberedOpener number={sectionNumber(i)} heading={name(s.id)} ledes={<p className="lede">{s.lede}</p>} />
+            {s.chips && <ChipSet label={s.chips.label} items={s.chips.items} />}
+            <div className="stmts two">
+              {s.cards.map((c, j) => (
+                <StatementList key={c.title} label={c.title} points={c.points} delayMs={j * 110} />
               ))}
             </div>
           </div>
-        </section>
+        </Plate>
       ))}
 
       {content.bands?.map((b) => (
-        <section className="band" id={b.id} key={b.id}>
+        <Plate theme="chalk" id={b.id} key={b.id}>
           <div className="wrap">
-            <div className="band-head" style={b.steps ? undefined : { marginBottom: 0 }}>
-              <p className="eyebrow">{b.eyebrow}</p>
-              <h2>{b.title}</h2>
-              {b.ledes.map((l) => (
+            <Opener
+              label={b.eyebrow}
+              labelSquare={false}
+              heading={b.title}
+              ledes={b.ledes.map((l) => (
                 <p className="lede" key={l}>
                   {l}
                 </p>
               ))}
-            </div>
+            />
             {b.steps && (
-              <div className="steps">
-                {b.steps.map((st) => (
-                  <div className="step" key={st.title}>
-                    <h3>{st.title}</h3>
-                    <p>{st.text}</p>
-                  </div>
-                ))}
-              </div>
+              <>
+                <WidePlaceholder />
+                <div className="steps-three">
+                  <EngagementSteps steps={b.steps.map((st) => ({ label: st.title, text: st.text }))} />
+                </div>
+              </>
             )}
           </div>
-        </section>
+        </Plate>
       ))}
 
       <Close title={content.close.title} text={content.close.text} />

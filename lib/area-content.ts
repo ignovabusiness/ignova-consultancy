@@ -11,13 +11,12 @@ export type AreaContent = {
   description: string;
   h1: string;
   lede: string;
-  visual?: "lifecycle";
   sections: Section[];
   bands?: Band[];
   close: { title: string; text: string };
 };
 
-const DEFAULT_CLOSE = { title: "Not sure where to start?", text: "A free, remote 30-minute consultation. We will tell you plainly whether we can help." };
+const DEFAULT_CLOSE = { title: "Not sure where to start?", text: "A free, 30-minute consultation over Teams. We will tell you plainly whether we can help." };
 
 export const AREA_CONTENT: AreaContent[] = [
   {
@@ -145,7 +144,6 @@ export const AREA_CONTENT: AreaContent[] = [
     description: "Our specialism: joiner, mover and leaver processes and equipment returns, understood, redesigned and automated, with nothing left behind.",
     h1: "One process from the first day of employment to the return of the last piece of equipment",
     lede: "Our specialism: the joiners, movers and leavers process. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.",
-    visual: "lifecycle",
     sections: [
       {
         id: "joiners",
@@ -197,7 +195,7 @@ export const AREA_CONTENT: AreaContent[] = [
     ],
     close: {
       title: "Start with the process everyone complains about.",
-      text: "Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, remote 30-minute consultation is the place to work it out.",
+      text: "Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, 30-minute consultation over Teams is the place to work it out.",
     },
   },
 ];

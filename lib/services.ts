@@ -4,12 +4,14 @@
  * so its address is the area page plus the section id; ids are fixed here, so links survive rewording.
  */
 export type Offering = { id: string; name: string; summary: string };
-export type Area = { slug: string; name: string; offerings: Offering[] };
+/** headline: the area's one line on the Services hub. */
+export type Area = { slug: string; name: string; headline: string; offerings: Offering[] };
 
 export const AREAS: Area[] = [
   {
     slug: "itsm-consultancy",
     name: "ITSM consultancy",
+    headline: "Practical advice on processes, platform and service desk",
     offerings: [
       { id: "health-checks", name: "Health checks and assessments", summary: "How your IT services run today, and what to change first" },
       { id: "process-design", name: "Process design and improvement", summary: "Incident, problem, change, request, knowledge, catalogue, transition" },
@@ -20,6 +22,7 @@ export const AREAS: Area[] = [
   {
     slug: "automation-and-productivity",
     name: "Automation and productivity",
+    headline: "Automation that starts from the process, not the tool",
     offerings: [
       { id: "itsm-automation", name: "ITSM automation", summary: "The routine run by your platform; only the exceptions to people" },
       { id: "workflow-approvals", name: "Workflow and approval automation", summary: "Approvals that reach the right person, on time, on the record" },
@@ -29,6 +32,7 @@ export const AREAS: Area[] = [
   {
     slug: "it-strategy-and-leadership",
     name: "IT strategy and leadership",
+    headline: "Clear direction for IT, and someone to help carry it",
     offerings: [
       { id: "operating-model", name: "Operating model and governance", summary: "Who decides, who delivers, who is accountable" },
       { id: "fractional-leadership", name: "Fractional IT leadership", summary: "Senior service management leadership, part-time or interim" },
@@ -38,6 +42,7 @@ export const AREAS: Area[] = [
   {
     slug: "joiners-movers-leavers",
     name: "Joiners, movers, leavers and returns",
+    headline: "Joiners, movers, leavers and equipment returns",
     offerings: [
       { id: "joiners", name: "Joiners: ready from day one", summary: "Accounts, equipment and access through one structured process" },
       { id: "movers", name: "Movers: every change accounted for", summary: "Role, team and access changes coordinated and recorded" },
