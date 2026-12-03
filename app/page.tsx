@@ -159,7 +159,7 @@ export default function Home() {
           </div>
           <div className="card hourly">
             <p className="n">HOURLY CONSULTANCY</p>
-            <p className="muted">We also offer consultancy at an hourly rate, which may suit clients better who need advice or small pieces of work.</p>
+            <p className="muted">We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.</p>
           </div>
         </div>
       </section>

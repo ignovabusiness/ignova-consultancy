@@ -159,7 +159,7 @@ Text: We will engage with your stakeholders and deliver the work that was identi
 Label: IMPROVEMENT
 Text: Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.
 Label: HOURLY CONSULTANCY
-Text: We also offer consultancy at an hourly rate, which may suit clients better who need advice or small pieces of work.
+Text: We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.
 H2: How we do it
 Label: DESIGN
 Text: We assess existing processes and design practical improvements aligned with ITIL best practice. This may include new workflows, service models, governance, roles and responsibilities, platform recommendations and opportunities for automation.
