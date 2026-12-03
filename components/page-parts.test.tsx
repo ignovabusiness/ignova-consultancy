@@ -1,8 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { ChipSet } from "./chip-set";
 import { HeroPanel } from "./hero-panel";
 import { KeyValueList } from "./key-value-list";
+import { NumberedOpener } from "./numbered-opener";
+import { PageContents, sectionNumber } from "./page-contents";
 import { HERO_NOTE, PageHero } from "./page-hero";
+import { StatementList } from "./statement-list";
+import { WidePlaceholder } from "./wide-placeholder";
 
 describe("the hero panel", () => {
   it("is an aside named by its h2", () => {
@@ -47,5 +52,52 @@ describe("the inner page hero", () => {
     const html = renderToStaticMarkup(<PageHero label="Book" title="t" lede="l" buttons={false} aside={<aside>panel</aside>} />);
     expect(html).not.toContain('class="actions"');
     expect(html).toContain("<aside>panel</aside>");
+  });
+});
+
+describe("the statement list", () => {
+  it("is a labelled h3 over a list, and keeps a bold lead-in", () => {
+    const html = renderToStaticMarkup(<StatementList label="How we help" points={["One", <><b>Length:</b> 30 minutes</>]} />);
+    expect(html).toContain('<h3 class="label-caps sq-label sq">How we help</h3>');
+    expect(html).toContain("<ul><li>One</li><li><b>Length:</b> 30 minutes</li></ul>");
+  });
+});
+
+describe("the chip set", () => {
+  it("is a label and a plain list, with no buttons or links", () => {
+    const html = renderToStaticMarkup(<ChipSet label="The processes" items={["Incident", "Problem"]} />);
+    expect(html).toBe('<div class="chipset"><p>The processes</p><ul class="chips"><li class="chip">Incident</li><li class="chip">Problem</li></ul></div>');
+  });
+});
+
+describe("the page contents", () => {
+  it("is a navigation named On this page, numbered links to the sections, the numbers hidden from screen readers", () => {
+    const html = renderToStaticMarkup(
+      <PageContents
+        sections={[
+          { id: "a", name: "First" },
+          { id: "b", name: "Second" },
+        ]}
+      />,
+    );
+    expect(html).toMatch(/^<nav aria-label="On this page"><ol class="toc">/);
+    expect(html).toContain('<a href="#a"><span class="num" aria-hidden="true">01</span>First</a>');
+    expect(html).toContain('<a href="#b"><span class="num" aria-hidden="true">02</span>Second</a>');
+    expect(sectionNumber(9)).toBe("10");
+  });
+});
+
+describe("the numbered opener", () => {
+  it("shows the number to sight only, then the heading and the ledes", () => {
+    const html = renderToStaticMarkup(<NumberedOpener number="03" heading="Leavers" ledes={<p className="lede">x</p>} />);
+    expect(html).toContain('<p class="numeral" aria-hidden="true">03</p>');
+    expect(html).toContain('<h2 data-wipe=""><span class="w">Leavers</span></h2>');
+    expect(html).toContain('class="opener has-ledes"');
+  });
+});
+
+describe("the wide placeholder", () => {
+  it("is decoration, hidden from screen readers", () => {
+    expect(renderToStaticMarkup(<WidePlaceholder />)).toMatch(/^<div class="ph-wide" aria-hidden="true">/);
   });
 });
