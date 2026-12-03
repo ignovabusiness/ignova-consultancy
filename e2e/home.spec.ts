@@ -28,7 +28,9 @@ const hiddenParts = (page: Page) =>
     Array.from(document.querySelectorAll("[data-reveal],[data-wipe] > .w"))
       .filter((el) => {
         const s = getComputedStyle(el);
-        return s.opacity !== "1" || (s.clipPath !== "none" && s.clipPath !== "inset(0px)");
+        // A finished wipe cuts nothing: no clip, or an inset with no positive side (it reaches past the box, BUG-296).
+        const cuts = s.clipPath !== "none" && (!s.clipPath.startsWith("inset(") || (s.clipPath.match(/-?[\d.]+(?:px|%)/g) ?? []).some((v) => parseFloat(v) > 0));
+        return s.opacity !== "1" || cuts;
       })
       .map((el) => (el.textContent ?? "").slice(0, 40)),
   );
