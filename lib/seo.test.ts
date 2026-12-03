@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { categories, categoryHref } from "./categories";
-import { articleTitle, carries, categorySeo, DESCRIPTION_MAX, DESCRIPTION_MIN, phraseWords, SEO, seoFor, seoMetadata, SUFFIX, TITLE_MAX } from "./seo";
+import { articleTitle, carries, categorySeo, DESCRIPTION_MAX, DESCRIPTION_MIN, NOT_FOUND_TITLE, notFoundMetadata, phraseWords, SEO, seoFor, seoMetadata, SUFFIX, TITLE_MAX } from "./seo";
 import { STATIC_PAGES } from "./site";
 
 const full = (t: string) => `${t}${SUFFIX}`;
@@ -44,6 +44,14 @@ describe("the search engine titles and descriptions (DEC-392 item 7)", () => {
       openGraph: { siteName: "Ignova", locale: "en_GB", type: "website", title: "Free ITSM consultation: 30 minutes, remote | Ignova", description: seoFor("/book/").description, url: "/book/" },
     });
     expect(() => seoFor("/nowhere/")).toThrow("has no search engine title");
+  });
+});
+
+describe("the 404 page's title (WCAG 2.4.2)", () => {
+  it("says what the page is, ends with the suffix and is no other page's title", () => {
+    expect(NOT_FOUND_TITLE).toBe("Page not found | Ignova");
+    expect(notFoundMetadata).toEqual({ title: { absolute: "Page not found | Ignova" } });
+    expect(SEO.map((p) => full(p.title))).not.toContain(NOT_FOUND_TITLE);
   });
 });
 
