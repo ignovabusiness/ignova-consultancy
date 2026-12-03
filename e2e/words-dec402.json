@@ -1,0 +1,1764 @@
+{
+ "about": "DEC-402 batch 1: every visitor text in main 516ebdff's sources for the Services hub, the four area pages and Book (consultancy/app/services/page.tsx, lib/services.ts, lib/area-content.ts, app/book/page.tsx), after the Product Manager's tier 1 substitutions (site_words.SUBS) and without the hub's three replaced steps (HUB_STEPS_REPLACED), extracted as the Designer's check_words.py does (design b76197b1, project/design/consultancy-home/site/), here for all four area pages. Each text must appear in at least one of its pages. bookingOnly: shown only when the build has a Microsoft Bookings link.",
+ "texts": [
+  {
+   "source": "app/services/page.tsx",
+   "text": "A free consultation over Teams",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Advice and guidance on IT service management, automation and strategy",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Advice and guidance; your team owns the change",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Automation that starts from the process, not the tool",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Book a free consultation",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Clear direction for IT, and someone to help carry it",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "How it works",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "ITSM · Automation · Strategy and leadership",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Joiners, movers, leavers and equipment returns",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Joiners, movers, leavers, returns",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Not sure where to start?",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "One process that everyone complains about is often the best place to start. The consultation is the place to work out which.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "Practical advice on processes, platform and service desk",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "See the page →",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "app/services/page.tsx",
+   "text": "The service areas",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Automation and productivity",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Business cases and roadmaps",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Equipment returns: nothing left behind",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Fractional IT leadership",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Health checks and assessments",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "IT strategy and leadership",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "ITSM automation",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "ITSM consultancy",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Joiners, movers, leavers and returns",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Joiners: ready from day one",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Leavers: securely closed out",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Movers: every change accounted for",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "On this page",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Operating model and governance",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Platform optimisation",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Process design and improvement",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Reducing manual administration",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Service desk and operations improvement",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Workflow and approval automation",
+   "pages": [
+    "/services/",
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A business case the executive can approve, not a slide deck to decode",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A change programme needs an experienced owner for a while",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A check that the exceptions still reach a named person",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A defined number of days, clear decisions, a written handover",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A free, 30-minute consultation over Teams. We will tell you plainly whether we can help.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A growing organisation needs direction before it needs a department",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A leadership role is vacant and the work cannot wait",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A new starter who finds everything ready, and a record of what was given",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A plain account of what your team no longer has to do",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A plain-spoken assessment of how your IT services run today, from the people who run them, with what to change first.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A platform health check with findings in order of value",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A prioritised automation plan, by value and by effort",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A prioritised list your team can act on without us",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A prioritised roadmap with timescales and dependencies",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A record an auditor can read",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A service catalogue your organisation recognises",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A short, structured review: conversations, a look at the data, a walk through the tools",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A support model and service levels designed for your organisation",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A support model that fits your size, first line that resolves what it should, and reporting senior people read and act on.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "A written picture in plain words, with the quick wins and the structural fixes separated",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Access gone on the day, from the leave date in the directory",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Access removal, outstanding responsibilities and equipment recovery properly coordinated, with a clear record of what was done, by whom and when.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Access that is taken away, not left behind",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Account, equipment and access with owners and timings",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Admin mapped and measured, honestly, before anything changes",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Advice and guidance to the team you have, so capability stays when we leave",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Advice on configuration your team can make, with us alongside",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Advice on the controls an auditor will ask about",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Advice on the limits: what should never be automatic",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Advice on tracking, evidence and write-offs",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "An operating model designed to ITIL good practice and your size",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Approval chains designed to be short, timed and recorded",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Approvals that are really just notifications",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Automate and hand over",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Automation and productivity",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Automation that starts from the process, not the tool",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Chasing: who chases whom, and what happens when nobody does",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Clear direction for IT, and someone to help carry it",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Decision rights, escalation and accountability",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Equipment reassigned on the record",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Equipment tracked, return requests triggered and outstanding assets followed up until everything is accounted for.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Escalation that reaches the manager, then the manager's manager",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Fewer manual hand-offs. Fewer missed tasks. Better visibility. More control.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Forms, categories and workflows that have grown by accident",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Get more from the service management platform you already have: configuration that matches your processes, fewer unused features, cleaner data.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Governance kept light enough to survive contact with real work",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Governance that is followed, and governance that is only written",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance for your team as the new way of working beds in",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance for your team as they configure it, with us alongside",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance on automating reminders, escalation and the record",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance on automating the chasing in your own platform",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance on automating the routine in your own platform",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance on running the routine in your own platform, and a handover your team keeps running without us.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Guidance through the approval, and honesty about the risks",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Hand-offs between teams that rely on email",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "How joiners, movers, leavers and returns are handled today, from the people who handle them: where the time goes, and where the records stop.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "How new and changed services move into operations",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "How requests, incidents and changes actually flow, not how the document says they flow",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "IT strategy and leadership",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "ITSM consultancy",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "ITSM-led automation: the routine run by your service management platform, approvals that reach the right person on time, and less manual administration for the people who keep IT running. We advise on what to automate, in what order, and how to keep it honest.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Independent ITSM consultancy for UK organisations, on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Independent of any vendor: no product is sold here",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Independent: no vendor to sell, no team to grow",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Jira Service Management, Zendesk and Freshservice. We work with whichever service management platform you already have, and advise independently when you are choosing one.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Joiners, movers, leavers and equipment returns",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, 30-minute consultation over Teams is the place to work it out.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Major incident",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Not sure where to start?",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "One accountable process for each, with owners, timings, escalation and records, designed to ITIL good practice and your size.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "One process from the first day of employment to the return of the last piece of equipment",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "One request that starts everything, from the directory record",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "One way of asking, reminding and escalating, on a schedule",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Operating model and governance advice, fractional IT leadership while a role is vacant or a change is under way, and business cases and roadmaps written for the people who approve spending.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Our specialism: the joiners, movers and leavers process. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Owners, timings and escalation agreed before any tool is touched",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Performance reporting designed for the people who read it",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Platforms we have hands-on experience with",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Practical IT service management advice, from how it runs today to how it should",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Processes redesigned with the people who run them, not handed down",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Records kept twice, in two places, by hand",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Reporting nobody reads",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Request fulfilment",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Requests that find their approver, approvals that do not sit in an inbox, and a record of who agreed what, when.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Role, team and access changes coordinated across the business, ensuring permissions are updated and no longer required access is removed.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Roles, hand-offs and records agreed before any tool is touched",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Roles, hand-offs and timings redesigned and agreed",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Senior IT service management leadership on a part-time or interim basis: direction, decisions and a steady hand, without a full-time hire.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Service catalogue",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Service transition",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Service transition guidance so new services land properly",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Someone knows who holds what, today",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Start with the process everyone complains about.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The ITSM processes designed to ITIL good practice and to the size of your organisation, written for the people who use them.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The case for change, with benefits, costs and return set out for executive buy-in, and a roadmap that says what happens first and why.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The exceptions named: who decides when a step cannot run",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The joiner process mapped from the people who run it today",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The leaver process from the leave date to the last item back",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The move as one process: what moves, what is removed, who confirms",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The mover process designed with the people who approve and deliver it",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The options considered, and the one recommended",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The processes",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The returns process designed around collections, handovers and in-person returns",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The routine moved into your tools, with records kept as a by-product",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The spreadsheet that is out of date the day someone leaves, the chasing emails, the reminders: found, removed or made routine.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The support model and its tiers; what first line resolves and what it passes on",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "The three numbers that tell the board whether IT is working",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "These are the processes we know best, and where the gains are easiest to show: a starter ready on day one, a leaver closed out on the day, and the equipment back. Every engagement starts with how it runs in your organisation today.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Triggers, routing, notifications and escalation inside your service management platform, so the routine runs itself and only the exceptions reach people.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What an auditor or a new manager would be shown",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What came back, what did not, and its value, on the record",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What good looks like",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What has to be true for the benefits to arrive",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What is configured, what is unused, and what works against you",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What is recorded, and whether anyone uses it",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What the improvement is worth, in the organisation's own terms",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What we look at",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "What your platform can already do that nobody has switched on",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "When it fits",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Where a process has to be agreed before it can be automated",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Where work waits for a reply nobody is chasing",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Where your team spends its week on admin that adds nothing",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Which good practice applies to you, and what is overkill",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Which repetitive activities are worth automating, and which are not",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Which services IT provides, to whom, and how they are requested",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Who decides, who delivers and who is accountable, written down and agreed, with the service catalogue and governance that keep it true.",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Who is accountable when an approval stalls",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Who owns each process, who does each step, and where it hands over",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Why this is our specialism",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "lib/area-content.ts",
+   "text": "Workflow design your team can keep changing without us",
+   "pages": [
+    "/services/itsm-consultancy/",
+    "/services/joiners-movers-leavers/",
+    "/services/automation-and-productivity/",
+    "/services/it-strategy-and-leadership/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "A confirmation email with the call link and a calendar invitation, from Microsoft Bookings",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "A free, 30-minute ITSM consultation about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing.",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "A free, remote call about one of your services or processes",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Book a free consultation",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Choose a time",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Choose a time on Microsoft Bookings",
+   "pages": [
+    "/book/"
+   ],
+   "bookingOnly": true
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "How the service or process runs in your organisation today: a joiner, mover or leaver process, equipment returns, request fulfilment, incident, problem or change, or the service desk itself",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "If it is useful, a free 60-minute discovery call about one piece of work, then a high-level Statement of Work within 5 working days",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this.",
+   "pages": [
+    "/book/"
+   ],
+   "bookingOnly": true
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "The practical details",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "What happens after you book",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "What the call covers",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Where the time goes, and where the records stop",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Whether Ignova can help, and what the next step would be",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "Your name, work email and the time you choose are held by Microsoft Bookings, in Ignova's own Microsoft 365, and used to run the call. The",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "privacy notice",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "over Teams",
+   "pages": [
+    "/book/"
+   ]
+  },
+  {
+   "source": "app/book/page.tsx",
+   "text": "you and whoever runs the process with you; no preparation needed",
+   "pages": [
+    "/book/"
+   ]
+  }
+ ]
+}
