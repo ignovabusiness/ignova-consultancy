@@ -73,6 +73,10 @@ p { margin: 0; }
    along its bottom edge once scrolled: it grows with the page, or is a full still line for reduced motion. */
 .topbar { position: sticky; top: 0; z-index: 20; background: var(--charcoal); color: var(--white); }
 html.scrolled .topbar { box-shadow: 0 12px 32px -14px rgb(28 31 36 / 0.55); }
+/* The header keeps its full height in the page when it turns compact: the bar shrinks to 56px and the header slides
+   16px up behind the top edge (its padding takes the difference), so nothing below it moves. A section reached from a
+   contents link therefore stays where the jump put it, 72px from the top (BUG-295; the shift also caused BUG-294). */
+html.scrolled .topbar { top: calc(var(--header-height-scrolled) - var(--header-height)); padding-top: calc(var(--header-height) - var(--header-height-scrolled)); }
 .topbar .wrap { min-height: var(--header-now); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .topbar .logo { display: flex; align-items: center; min-height: 2.75rem; flex: none; }
 .topbar .logo img { height: 1.75rem; width: auto; display: block; }
@@ -95,7 +99,7 @@ html.scrolled .topbar .logo img { height: 1.5rem; }
 html.scrolled .topbar .rail { display: block; }
 @media (prefers-reduced-motion: reduce) { .topbar .rail { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .topbar { transition: box-shadow 0.25s ease; }
+  .topbar { transition: box-shadow 0.25s ease, top 0.25s ease, padding-top 0.25s ease; }
   .topbar .wrap { transition: min-height 0.25s ease; }
   .topbar .logo img { transition: height 0.25s ease; }
 }

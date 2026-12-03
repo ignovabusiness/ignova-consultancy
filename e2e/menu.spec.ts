@@ -148,9 +148,13 @@ test.describe("the sticky header (DEC-400)", () => {
       await page.mouse.wheel(0, 1200);
       await expect(page.locator("html")).toHaveClass(/scrolled/);
       await expect(header).toHaveCSS("background-color", charcoal);
+      // The bar is 56px at the top of the window; the header keeps its 72px in the page, slid 16px up behind the top
+      // edge, so the page below does not move when it shrinks (BUG-295).
+      const bar = await header.locator(":scope > .wrap").boundingBox();
+      expect(bar?.y).toBe(0);
+      expect(bar?.height).toBe(56);
       const box = await header.boundingBox();
-      expect(box?.y).toBe(0);
-      expect(box?.height).toBe(56);
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBe(56);
       const rail = header.locator(".rail");
       await expect(rail).toBeVisible();
       expect((await rail.boundingBox())?.width).toBe(viewport.width);

@@ -40,6 +40,24 @@ for (const viewport of WIDTHS) {
         expect(top, href).toBeLessThan(viewport.height / 2);
       }
     });
+
+    test("each contents link followed from the top of the page lands its heading 72px down, and nothing moves after (BUG-295)", async ({ page }) => {
+      await page.goto(`${REAL}/privacy/`);
+      const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+      for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(page.locator("html")).not.toHaveClass(/scrolled/);
+        await page.locator(`.read-side a[href="${href}"]`).click();
+        await expect(page.locator("html")).toHaveClass(/scrolled/);
+        const headerBottom = await settledHeaderBottom(page);
+        expect(headerBottom, href).toBe(56);
+        // The header keeps its 72px in the page when it turns compact, so the jump is not undone by its shrinking.
+        expect(await page.locator("header.topbar").evaluate((h) => (h as HTMLElement).offsetHeight), href).toBe(72);
+        const top = await page.locator(`h2[id="${href.slice(1)}"]`).evaluate((h) => h.getBoundingClientRect().top);
+        expect(top, href).toBeGreaterThanOrEqual(72 - 1);
+        expect(top, href).toBeLessThan(viewport.height / 2);
+      }
+    });
   });
 }
 
@@ -106,6 +124,30 @@ test.describe("The reading pages, the content", () => {
     const side = await page.locator(".read-side").boundingBox();
     const main = await page.locator(".read-main").boundingBox();
     expect(side!.y + side!.height).toBeLessThanOrEqual(main!.y);
+  });
+
+  test("from 1024px the privacy tables have a grey heading row and a line between the columns; phones keep the cards", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${REAL}/privacy/`);
+    const th = page.locator("main table th").first();
+    expect(await th.evaluate((c) => getComputedStyle(c).backgroundColor)).toBe("rgb(246, 247, 248)");
+    for (const cell of [page.locator("main table td").nth(1), page.locator("main table th").nth(1)]) {
+      const style = await cell.evaluate((c) => ({ width: getComputedStyle(c).borderLeftWidth, kind: getComputedStyle(c).borderLeftStyle }));
+      expect(style).toEqual({ width: "1px", kind: "solid" });
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.locator("main td").nth(1).evaluate((c) => getComputedStyle(c).borderLeftStyle)).toBe("none");
+  });
+
+  test("with motion on, a contents link followed from the top still lands its heading 72px down (BUG-295)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${REAL}/privacy/`);
+    await page.locator('.read-side a[href="#1-who-we-are"]').click();
+    await expect(page.locator("html")).toHaveClass(/scrolled/);
+    expect(await settledHeaderBottom(page)).toBe(56);
+    const top = await page.locator('h2[id="1-who-we-are"]').evaluate((h) => h.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(72 - 1);
   });
 
   test("up to tablet width each table row is a card, every value under its column's heading", async ({ page }) => {
