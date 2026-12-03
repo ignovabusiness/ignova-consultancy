@@ -64,6 +64,14 @@ describe("the inner page hero", () => {
     expect(bare).not.toContain('class="actions"');
     expect(bare).not.toContain('class="note"');
   });
+
+  it("renders a label that is not a string as it is, and no lede paragraph without a lede", () => {
+    const crumbs = <nav aria-label="Breadcrumb" className="crumbs">Crumbs</nav>;
+    const html = renderToStaticMarkup(<PageHero label={crumbs} title="Category" buttons={false} note={false} />);
+    expect(html).toContain('<div class="copy"><nav aria-label="Breadcrumb" class="crumbs">Crumbs</nav><h1');
+    expect(html).not.toContain('class="lede"');
+    expect(renderToStaticMarkup(<PageHero label="L" title="t" lede="" />)).not.toContain('class="lede"');
+  });
 });
 
 describe("the statement list", () => {
