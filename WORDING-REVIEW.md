@@ -106,7 +106,7 @@ Bullet: Cookies
 Bullet: Website terms of use
 Bullet: Accessibility statement
 Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
-Text: © 2026 Ignova Limited. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, United Kingdom, IP28 7DE. Company number: pending registration.
+Text: © 2026 Ignova Limited. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom. Company number: pending registration.
 
 ## Home
 
@@ -596,7 +596,7 @@ Value: Ignova Limited
 Term: Company number
 Value: Pending registration
 Term: Registered office
-Value: Suite A, 82 James Carter Road, Mildenhall, Suffolk, United Kingdom, IP28 7DE
+Value: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom
 Term: Contact
 Value: hello@ignova.co.uk · privacy@ignova.co.uk
 

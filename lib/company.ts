@@ -11,10 +11,10 @@ export const COMPANY = {
 
 export const NUMBER_PENDING = "Pending registration";
 
-/** The registered office on one line, in the order the Founder gave it. */
+/** The registered office on one line, in the usual UK order: postcode, then country. */
 export const officeLine = () => {
   const o = COMPANY.office;
-  return `${o.street}, ${o.locality}, ${o.region}, ${o.country}, ${o.postcode}`;
+  return `${o.street}, ${o.locality}, ${o.region}, ${o.postcode}, ${o.country}`;
 };
 
 export const companyNumber = () => COMPANY.number || NUMBER_PENDING;
