@@ -11,7 +11,6 @@ import { PageContents, sectionNumber } from "~/components/page-contents";
 import { PageHero } from "~/components/page-hero";
 import { Opener, Plate } from "~/components/plates";
 import { StatementList } from "~/components/statement-list";
-import { WidePlaceholder } from "~/components/wide-placeholder";
 import { AREA_CONTENT, areaContent } from "~/lib/area-content";
 import { areaBySlug } from "~/lib/services";
 
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * An area page (one template for the three areas and the specialism), in Home's design (DEC-402, design b76197b1): the
  * dark hero with "On this page" as a panel of numbered links to the sections; a plate per offering, white and grey in
  * turn, each a numbered opener with the lede and the two blocks as statement lists (and the processes as chips); any
- * bands on chalk (the specialism's with a wide picture placeholder and three step cards); and the dark close.
+ * bands on chalk (the specialism's with three step cards); and the dark close.
  */
 export default async function AreaPage({ params }: Props) {
   const { area: slug } = await params;
@@ -80,13 +79,11 @@ export default async function AreaPage({ params }: Props) {
                 </p>
               ))}
             />
+            {/* No picture placeholder until the Founder chooses a picture (the UX Consultant, batch 1). */}
             {b.steps && (
-              <>
-                <WidePlaceholder />
-                <div className="steps-three">
-                  <EngagementSteps steps={b.steps.map((st) => ({ label: st.title, text: st.text }))} />
-                </div>
-              </>
+              <div className="steps-three">
+                <EngagementSteps steps={b.steps.map((st) => ({ label: st.title, text: st.text }))} />
+              </div>
             )}
           </div>
         </Plate>

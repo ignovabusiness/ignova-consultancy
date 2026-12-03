@@ -190,7 +190,9 @@ export function Header() {
           ))}
         </nav>
         <div className="right">
-          <Link className="btn primary" href="/book/">
+          {/* On /book/ the header's button is the current page and outlined, so the page's own Bookings button is its one
+              orange action (the UX Consultant, batch 1). */}
+          <Link className={current("/book/") ? "btn secondary" : "btn primary"} href="/book/" aria-current={current("/book/")}>
             Book a free consultation
           </Link>
           {live ? (

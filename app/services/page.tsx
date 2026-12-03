@@ -2,103 +2,80 @@ import type { Metadata } from "next";
 import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
 import { Close } from "~/components/close";
+import { HowWeWork } from "~/components/engagement-steps";
+import { HeroPanel } from "~/components/hero-panel";
+import { KeyValueList } from "~/components/key-value-list";
+import { PageMotion } from "~/components/motion";
+import { PageHero } from "~/components/page-hero";
+import { Label, Opener, Plate, reveal } from "~/components/plates";
 import { AREAS, areaHref } from "~/lib/services";
 
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/services/");
 
-/** The one-line headline of each area on the hub (the mock-up's words). */
-const HEADLINES: Record<string, string> = {
-  "itsm-consultancy": "Practical advice on processes, platform and service desk",
-  "automation-and-productivity": "Automation that starts from the process, not the tool",
-  "it-strategy-and-leadership": "Clear direction for IT, and someone to help carry it",
-  "joiners-movers-leavers": "Joiners, movers, leavers and equipment returns",
-};
+/** The delay between the rows as they arrive (motion only). */
+const STAGGER = 110;
 
-/** How services are bought (DEC-390 item 8, DEC-392): three light steps, no prices on the site, no other promises. */
-const HOW_IT_WORKS = [
-  { title: "A free 30-minute consultation", text: "A remote call about the service or process you want to improve: how it runs today, and whether Ignova can help." },
-  { title: "A free one-hour deep dive", text: "A closer look at one piece of work, with the people who know it best." },
-  { title: "A high-level proposal, with its cost", text: "What we recommend for the work, how we would help, and what it would cost." },
-];
+const IN_SHORT = [
+  ["Areas", "ITSM · Automation · Strategy and leadership"],
+  ["Specialism", "Joiners, movers, leavers, returns"],
+  ["How", "Advice and guidance; your team owns the change"],
+  ["Starts with", "A free consultation over Teams"],
+] as const;
 
+/**
+ * The Services hub (DEC-402 batch 1): the inner hero with "In short" beside it, the four areas as Home's rows, the
+ * shared "How we work with you" steps and the dark close.
+ */
 export default function Services() {
   return (
     <main id="main">
-      <section className="wrap hero area aside">
-        <div className="copy">
-          <p className="eyebrow">Services</p>
-          <h1>Advice and guidance on IT service management, automation and strategy</h1>
-          <p className="lede">
-            Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
-          </p>
-          <div className="actions">
-            <Link className="btn primary" href="/book/" data-forward>
-              Book a free consultation
-            </Link>
-          </div>
-        </div>
-        <div className="card in-short">
-          <h2>In short</h2>
-          <dl>
-            <div>
-              <dt>Areas</dt>
-              <dd>ITSM · Automation · Strategy and leadership</dd>
-            </div>
-            <div>
-              <dt>Specialism</dt>
-              <dd>Joiners, movers, leavers, returns</dd>
-            </div>
-            <div>
-              <dt>How</dt>
-              <dd>Advice and guidance; your team owns the change</dd>
-            </div>
-            <div>
-              <dt>Starts with</dt>
-              <dd>A free, remote consultation</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+      <PageMotion />
+      <PageHero
+        label="Services"
+        title="Advice and guidance on IT service management, automation and strategy"
+        lede="Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change."
+        aside={
+          <HeroPanel title="In short">
+            <KeyValueList items={IN_SHORT} />
+          </HeroPanel>
+        }
+      />
 
-      <section className="band grey" id="areas">
+      <Plate theme="white" id="areas">
         <div className="wrap">
-          <h2 className="visually-hidden">The service areas</h2>
-          <div className="cards two">
-            {AREAS.map((area) => (
-              <Link className="card hub" href={areaHref(area)} key={area.slug}>
-                <p className="n">{area.name.toUpperCase()}</p>
-                <h3>{HEADLINES[area.slug]}</h3>
-                <ul>
-                  {area.offerings.map((o) => (
-                    <li key={o.id}>{o.name}</li>
-                  ))}
-                </ul>
-                <span className="link">See the page →</span>
-              </Link>
+          <Opener heading="The service areas" />
+          <div className="rows">
+            {AREAS.map((area, i) => (
+              <div className="row" key={area.slug} {...reveal(i * STAGGER)}>
+                <div className="t">
+                  <Label square={false} className="small-label">
+                    {area.name}
+                  </Label>
+                  <h3>
+                    <Link href={areaHref(area)}>{area.headline}</Link>
+                  </h3>
+                </div>
+                <div className="x">
+                  <ul className="plain">
+                    {area.offerings.map((o) => (
+                      <li key={o.id}>{o.name}</li>
+                    ))}
+                  </ul>
+                  {/* The area name for screen readers, so the four links do not all read "See the page" (the UX Consultant, batch 1). */}
+                  <Link className="more" href={areaHref(area)}>
+                    See the page<span className="visually-hidden"> on {area.name}</span> →
+                  </Link>
+                </div>
+              </div>
             ))}
           </div>
         </div>
-      </section>
+      </Plate>
 
-      <section className="band" id="how-it-works">
-        <div className="wrap">
-          <div className="band-head">
-            <p className="eyebrow">How it works</p>
-            <h2>From a first conversation to a proposal</h2>
-          </div>
-          <ol className="steps" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {HOW_IT_WORKS.map((s) => (
-              <li className="step" key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HowWeWork id="how-it-works" label="How it works" />
 
-      <Close title="Not sure where to start?" text="One process that everyone complains about is often the best place to start. The consultation is the place to work out which." writeToUs={false} />
+      <Close title="Not sure where to start?" text="One process that everyone complains about is often the best place to start. The consultation is the place to work out which." />
     </main>
   );
 }

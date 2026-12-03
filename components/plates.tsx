@@ -28,7 +28,7 @@ export function Plate({ theme, id, className, children }: { theme: PlateTheme; i
  * A label above a heading: typed in sentence case and shown in capitals (.label-caps), so a screen reader reads the
  * words rather than spelling them out. "square" adds the small ember square before it.
  */
-export function Label({ children, square = true, as: Tag = "p", className }: { children: ReactNode; square?: boolean; as?: "p" | "h3"; className?: string }) {
+export function Label({ children, square = true, as: Tag = "p", className }: { children: ReactNode; square?: boolean; as?: "p" | "h2" | "h3"; className?: string }) {
   return <Tag className={["label-caps", "sq-label", square ? "sq" : "", className].filter(Boolean).join(" ")}>{children}</Tag>;
 }
 

@@ -1,6 +1,6 @@
 # Consultancy Website: wording review pack
 
-Every sentence a visitor sees, page by page and in page order, taken from the built site (main ec122abc). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, "shown in capitals" text typed in sentence case that the page shows in capitals, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
+Every sentence a visitor sees, page by page and in page order, taken from the built site (main ec122abc; Services and the four area pages retaken from the DEC-402 batch 1 build). Plain text, so the Founder can copy it and edit it. Each line starts with what it is (H1 is the page's main heading, H2 and H3 the headings under it, Label the small coloured line above a heading, "shown in capitals" text typed in sentence case that the page shows in capitals, Button a button or a link styled as one, Bullet a point in a list, Text a paragraph). Contractions: the Founder's own words on Home keep them (DEC-386); the other pages use none, as written.
 
 The legal pages are not included: the lawyer reviews those. Their titles are listed at the end.
 
@@ -184,11 +184,13 @@ Address: /services/
 Browser tab title: ITSM consulting services: process and automation | Ignova
 Search engine description: ITSM consulting services for process design, automation, strategy and joiners, movers and leavers, with your team owning the change. Book a free consultation.
 
-Label: Services
+Label (shown in capitals): Services
 H1: Advice and guidance on IT service management, automation and strategy
 Text: Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change.
 Button: Book a free consultation
-H2: In short
+Button: Contact us
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
+Label (shown in capitals): In short
 Term: Areas
 Value: ITSM · Automation · Strategy and leadership
 Term: Specialism
@@ -196,45 +198,50 @@ Value: Joiners, movers, leavers, returns
 Term: How
 Value: Advice and guidance; your team owns the change
 Term: Starts with
-Value: A free, remote consultation
-H2 (for screen readers only): The service areas
-Label: ITSM CONSULTANCY
+Value: A free consultation over Teams
+H2: The service areas
+Label (shown in capitals): ITSM consultancy
 H3: Practical advice on processes, platform and service desk
 Bullet: Health checks and assessments
 Bullet: Process design and improvement
 Bullet: Platform optimisation
 Bullet: Service desk and operations improvement
-Link text: See the page →
-Label: AUTOMATION AND PRODUCTIVITY
+Link text: See the page → (screen readers also hear "on ITSM consultancy")
+Label (shown in capitals): Automation and productivity
 H3: Automation that starts from the process, not the tool
 Bullet: ITSM automation
 Bullet: Workflow and approval automation
 Bullet: Reducing manual administration
-Link text: See the page →
-Label: IT STRATEGY AND LEADERSHIP
+Link text: See the page → (screen readers also hear "on Automation and productivity")
+Label (shown in capitals): IT strategy and leadership
 H3: Clear direction for IT, and someone to help carry it
 Bullet: Operating model and governance
 Bullet: Fractional IT leadership
 Bullet: Business cases and roadmaps
-Link text: See the page →
-Label: JOINERS, MOVERS, LEAVERS AND RETURNS
+Link text: See the page → (screen readers also hear "on IT strategy and leadership")
+Label (shown in capitals): Joiners, movers, leavers and returns
 H3: Joiners, movers, leavers and equipment returns
 Bullet: Joiners: ready from day one
 Bullet: Movers: every change accounted for
 Bullet: Leavers: securely closed out
 Bullet: Equipment returns: nothing left behind
-Link text: See the page →
-Label: How it works
-H2: From a first conversation to a proposal
-H3: A free 30-minute consultation
-Text: A remote call about the service or process you want to improve: how it runs today, and whether Ignova can help.
-H3: A free one-hour deep dive
-Text: A closer look at one piece of work, with the people who know it best.
-H3: A high-level proposal, with its cost
-Text: What we recommend for the work, how we would help, and what it would cost.
+Link text: See the page → (screen readers also hear "on Joiners, movers, leavers and returns")
+Label (shown in capitals): How it works
+H2: How we work with you
+Label (shown in capitals): Engage
+Text: We offer a free 30-minute introductory call to get to know you. We're happy to offer advice, and there is no obligation to proceed further if your question is answered, or you don't feel we are the right fit for your business.
+Label (shown in capitals): Discover
+Text: If you feel we're the right fit, we will book in a free 60-minute discovery call to discuss a specific problem, need or project in depth. We will come back to you with a high-level Statement of Work within 5 working days with no obligation to proceed. We will work with you until you are happy with the proposal.
+Label (shown in capitals): Delivery
+Text: We will engage with your stakeholders and deliver the work that was identified through discovery. We will work on this until you are happy, as long as it remains in the scope of the proposal.
+Label (shown in capitals): Improvement
+Text: Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.
+Label (shown in capitals): Hourly consultancy
+Text: We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.
 H2: Not sure where to start?
 Text: One process that everyone complains about is often the best place to start. The consultation is the place to work out which.
 Button: Book a free consultation
+Button: Contact us
 
 ## ITSM consultancy
 
@@ -242,75 +249,73 @@ Address: /services/itsm-consultancy/
 Browser tab title: ITSM consultancy UK: health checks, process design | Ignova
 Search engine description: ITSM consultancy for UK teams: IT service management health checks, process design to ITIL good practice and service desk improvement. Book a free consultation.
 
-Label: ITSM consultancy
+Label (shown in capitals): ITSM consultancy
 H1: Practical IT service management advice, from how it runs today to how it should
 Text: Independent ITSM consultancy for UK organisations, on the processes, platform and service desk behind your IT services: what to assess, what to change first, and how to make the change stick. We guide; your team keeps ownership.
 Button: Book a free consultation
-Text: On this page
-Chip: Health checks and assessments
-Chip: Process design and improvement
-Chip: Platform optimisation
-Chip: Service desk and operations improvement
-Label: ITSM consultancy
+Button: Contact us
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
+Label (shown in capitals): On this page
+Bullet: Health checks and assessments
+Bullet: Process design and improvement
+Bullet: Platform optimisation
+Bullet: Service desk and operations improvement
 H2: Health checks and assessments
 Text: A plain-spoken assessment of how your IT services run today, from the people who run them, with what to change first.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: How requests, incidents and changes actually flow, not how the document says they flow
 Bullet: Where work waits for a reply nobody is chasing
 Bullet: What an auditor or a new manager would be shown
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A short, structured review: conversations, a look at the data, a walk through the tools
 Bullet: A written picture in plain words, with the quick wins and the structural fixes separated
 Bullet: A prioritised list your team can act on without us
-Label: ITSM consultancy
 H2: Process design and improvement
 Text: The ITSM processes designed to ITIL good practice and to the size of your organisation, written for the people who use them.
-H3: The processes
-Bullet: Incident
-Bullet: Major incident
-Bullet: Problem
-Bullet: Change
-Bullet: Request fulfilment
-Bullet: Knowledge
-Bullet: Service catalogue
-Bullet: Service transition
-H3: What we look at
+Text: The processes
+Chip: Incident
+Chip: Major incident
+Chip: Problem
+Chip: Change
+Chip: Request fulfilment
+Chip: Knowledge
+Chip: Service catalogue
+Chip: Service transition
+Label (shown in capitals): What we look at
 Bullet: Who owns each process, who does each step, and where it hands over
 Bullet: What is recorded, and whether anyone uses it
 Bullet: Which good practice applies to you, and what is overkill
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: Processes redesigned with the people who run them, not handed down
 Bullet: Roles, hand-offs and records agreed before any tool is touched
 Bullet: Guidance for your team as the new way of working beds in
-Label: ITSM consultancy
 H2: Platform optimisation
 Text: Get more from the service management platform you already have: configuration that matches your processes, fewer unused features, cleaner data.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: What is configured, what is unused, and what works against you
 Bullet: Forms, categories and workflows that have grown by accident
 Bullet: Reporting nobody reads
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A platform health check with findings in order of value
 Bullet: Advice on configuration your team can make, with us alongside
 Bullet: Independent of any vendor: no product is sold here
-Label: ITSM consultancy
 H2: Service desk and operations improvement
 Text: A support model that fits your size, first line that resolves what it should, and reporting senior people read and act on.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: The support model and its tiers; what first line resolves and what it passes on
 Bullet: How new and changed services move into operations
 Bullet: The three numbers that tell the board whether IT is working
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A support model and service levels designed for your organisation
 Bullet: Service transition guidance so new services land properly
 Bullet: Performance reporting designed for the people who read it
-Label: Platforms
+Label (shown in capitals): Platforms
 H2: Platforms we have hands-on experience with
 Text: Jira Service Management, Zendesk and Freshservice. We work with whichever service management platform you already have, and advise independently when you are choosing one.
 H2: Not sure where to start?
-Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Text: A free, 30-minute consultation over Teams. We will tell you plainly whether we can help.
 Button: Book a free consultation
-Button: Write to us
+Button: Contact us
 
 ## Automation and productivity
 
@@ -318,51 +323,50 @@ Address: /services/automation-and-productivity/
 Browser tab title: ITSM automation and workflow approval automation | Ignova
 Search engine description: ITSM automation that starts from the process: routine work run by your platform, approvals on time and less manual work for IT teams. Book a free consultation.
 
-Label: Automation and productivity
+Label (shown in capitals): Automation and productivity
 H1: Automation that starts from the process, not the tool
 Text: ITSM-led automation: the routine run by your service management platform, approvals that reach the right person on time, and less manual administration for the people who keep IT running. We advise on what to automate, in what order, and how to keep it honest.
 Button: Book a free consultation
-Text: On this page
-Chip: ITSM automation
-Chip: Workflow and approval automation
-Chip: Reducing manual administration
-Label: Automation and productivity
+Button: Contact us
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
+Label (shown in capitals): On this page
+Bullet: ITSM automation
+Bullet: Workflow and approval automation
+Bullet: Reducing manual administration
 H2: ITSM automation
 Text: Triggers, routing, notifications and escalation inside your service management platform, so the routine runs itself and only the exceptions reach people.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: Which repetitive activities are worth automating, and which are not
 Bullet: Where a process has to be agreed before it can be automated
 Bullet: What your platform can already do that nobody has switched on
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A prioritised automation plan, by value and by effort
 Bullet: Guidance for your team as they configure it, with us alongside
 Bullet: A check that the exceptions still reach a named person
-Label: Automation and productivity
 H2: Workflow and approval automation
 Text: Requests that find their approver, approvals that do not sit in an inbox, and a record of who agreed what, when.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: Approvals that are really just notifications
 Bullet: Hand-offs between teams that rely on email
 Bullet: Who is accountable when an approval stalls
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: Approval chains designed to be short, timed and recorded
 Bullet: Workflow design your team can keep changing without us
 Bullet: Advice on the limits: what should never be automatic
-Label: Automation and productivity
 H2: Reducing manual administration
 Text: The spreadsheet that is out of date the day someone leaves, the chasing emails, the reminders: found, removed or made routine.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: Where your team spends its week on admin that adds nothing
 Bullet: Records kept twice, in two places, by hand
 Bullet: Chasing: who chases whom, and what happens when nobody does
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: Admin mapped and measured, honestly, before anything changes
 Bullet: The routine moved into your tools, with records kept as a by-product
 Bullet: A plain account of what your team no longer has to do
 H2: Not sure where to start?
-Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Text: A free, 30-minute consultation over Teams. We will tell you plainly whether we can help.
 Button: Book a free consultation
-Button: Write to us
+Button: Contact us
 
 ## IT strategy and leadership
 
@@ -370,51 +374,50 @@ Address: /services/it-strategy-and-leadership/
 Browser tab title: Fractional IT leadership, IT strategy, governance | Ignova
 Search engine description: Fractional IT leadership while a role is vacant or a change is under way, plus operating models, governance and business cases. Book a free consultation today.
 
-Label: IT strategy and leadership
+Label (shown in capitals): IT strategy and leadership
 H1: Clear direction for IT, and someone to help carry it
 Text: Operating model and governance advice, fractional IT leadership while a role is vacant or a change is under way, and business cases and roadmaps written for the people who approve spending.
 Button: Book a free consultation
-Text: On this page
-Chip: Operating model and governance
-Chip: Fractional IT leadership
-Chip: Business cases and roadmaps
-Label: IT strategy and leadership
+Button: Contact us
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
+Label (shown in capitals): On this page
+Bullet: Operating model and governance
+Bullet: Fractional IT leadership
+Bullet: Business cases and roadmaps
 H2: Operating model and governance
 Text: Who decides, who delivers and who is accountable, written down and agreed, with the service catalogue and governance that keep it true.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: Which services IT provides, to whom, and how they are requested
 Bullet: Decision rights, escalation and accountability
 Bullet: Governance that is followed, and governance that is only written
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: An operating model designed to ITIL good practice and your size
 Bullet: A service catalogue your organisation recognises
 Bullet: Governance kept light enough to survive contact with real work
-Label: IT strategy and leadership
 H2: Fractional IT leadership
 Text: Senior IT service management leadership on a part-time or interim basis: direction, decisions and a steady hand, without a full-time hire.
-H3: When it fits
+Label (shown in capitals): When it fits
 Bullet: A leadership role is vacant and the work cannot wait
 Bullet: A change programme needs an experienced owner for a while
 Bullet: A growing organisation needs direction before it needs a department
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A defined number of days, clear decisions, a written handover
 Bullet: Advice and guidance to the team you have, so capability stays when we leave
 Bullet: Independent: no vendor to sell, no team to grow
-Label: IT strategy and leadership
 H2: Business cases and roadmaps
 Text: The case for change, with benefits, costs and return set out for executive buy-in, and a roadmap that says what happens first and why.
-H3: What we look at
+Label (shown in capitals): What we look at
 Bullet: What the improvement is worth, in the organisation's own terms
 Bullet: The options considered, and the one recommended
 Bullet: What has to be true for the benefits to arrive
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: A business case the executive can approve, not a slide deck to decode
 Bullet: A prioritised roadmap with timescales and dependencies
 Bullet: Guidance through the approval, and honesty about the risks
 H2: Not sure where to start?
-Text: A free, remote 30-minute consultation. We will tell you plainly whether we can help.
+Text: A free, 30-minute consultation over Teams. We will tell you plainly whether we can help.
 Button: Book a free consultation
-Button: Write to us
+Button: Contact us
 
 ## Joiners, movers, leavers and returns (the specialism)
 
@@ -422,78 +425,70 @@ Address: /services/joiners-movers-leavers/
 Browser tab title: Joiners, movers, leavers process and returns | Ignova
 Search engine description: A joiners, movers and leavers process without the chasing: accounts ready on day one, access removed and equipment returned. Book a free consultation today.
 
-Label: Joiners, movers, leavers and equipment returns
+Label (shown in capitals): Joiners, movers, leavers and equipment returns
 H1: One process from the first day of employment to the return of the last piece of equipment
 Text: Our specialism: the joiners, movers and leavers process. Employee lifecycle management creates a surprising amount of work for IT teams, and too often it runs on emails, spreadsheets and people chasing other people. We help businesses understand, redesign and automate it: consistent, accountable, and with nothing left behind.
 Button: Book a free consultation
-Text: On this page
-Chip: Joiners: ready from day one
-Chip: Movers: every change accounted for
-Chip: Leavers: securely closed out
-Chip: Equipment returns: nothing left behind
-Picture description: The employee lifecycle as a loop: join, move, leave, return
-Picture words: Join; ready from day one
-Picture words: Move; every change accounted for
-Picture words: Leave; securely closed out
-Picture words: Return; nothing left behind
-Picture words: One process, start to finish
-Label: Joiners, movers, leavers and equipment returns
+Button: Contact us
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
+Label (shown in capitals): On this page
+Bullet: Joiners: ready from day one
+Bullet: Movers: every change accounted for
+Bullet: Leavers: securely closed out
+Bullet: Equipment returns: nothing left behind
 H2: Joiners: ready from day one
 Text: Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.
-H3: What good looks like
+Label (shown in capitals): What good looks like
 Bullet: One request that starts everything, from the directory record
 Bullet: Account, equipment and access with owners and timings
 Bullet: A new starter who finds everything ready, and a record of what was given
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: The joiner process mapped from the people who run it today
 Bullet: Roles, hand-offs and timings redesigned and agreed
 Bullet: Guidance on automating the routine in your own platform
-Label: Joiners, movers, leavers and equipment returns
 H2: Movers: every change accounted for
 Text: Role, team and access changes coordinated across the business, ensuring permissions are updated and no longer required access is removed.
-H3: What good looks like
+Label (shown in capitals): What good looks like
 Bullet: The move as one process: what moves, what is removed, who confirms
 Bullet: Access that is taken away, not left behind
 Bullet: Equipment reassigned on the record
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: The mover process designed with the people who approve and deliver it
 Bullet: The exceptions named: who decides when a step cannot run
 Bullet: Advice on the controls an auditor will ask about
-Label: Joiners, movers, leavers and equipment returns
 H2: Leavers: securely closed out
 Text: Access removal, outstanding responsibilities and equipment recovery properly coordinated, with a clear record of what was done, by whom and when.
-H3: What good looks like
+Label (shown in capitals): What good looks like
 Bullet: Access gone on the day, from the leave date in the directory
 Bullet: Escalation that reaches the manager, then the manager's manager
 Bullet: A record an auditor can read
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: The leaver process from the leave date to the last item back
 Bullet: Owners, timings and escalation agreed before any tool is touched
 Bullet: Guidance on automating reminders, escalation and the record
-Label: Joiners, movers, leavers and equipment returns
 H2: Equipment returns: nothing left behind
 Text: Equipment tracked, return requests triggered and outstanding assets followed up until everything is accounted for.
-H3: What good looks like
+Label (shown in capitals): What good looks like
 Bullet: Someone knows who holds what, today
 Bullet: One way of asking, reminding and escalating, on a schedule
 Bullet: What came back, what did not, and its value, on the record
-H3: How we help
+Label (shown in capitals): How we help
 Bullet: The returns process designed around collections, handovers and in-person returns
 Bullet: Advice on tracking, evidence and write-offs
 Bullet: Guidance on automating the chasing in your own platform
-Label: Why this is our specialism
+Label (shown in capitals): Why this is our specialism
 H2: Fewer manual hand-offs. Fewer missed tasks. Better visibility. More control.
 Text: These are the processes we know best, and where the gains are easiest to show: a starter ready on day one, a leaver closed out on the day, and the equipment back. Every engagement starts with how it runs in your organisation today.
-H3: Understand
+Label (shown in capitals): Understand
 Text: How joiners, movers, leavers and returns are handled today, from the people who handle them: where the time goes, and where the records stop.
-H3: Redesign
+Label (shown in capitals): Redesign
 Text: One accountable process for each, with owners, timings, escalation and records, designed to ITIL good practice and your size.
-H3: Automate and hand over
+Label (shown in capitals): Automate and hand over
 Text: Guidance on running the routine in your own platform, and a handover your team keeps running without us.
 H2: Start with the process everyone complains about.
-Text: Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, remote 30-minute consultation is the place to work it out.
+Text: Leavers and returns are often the best place to start, because that is where the gaps and the evidence are. A free, 30-minute consultation over Teams is the place to work it out.
 Button: Book a free consultation
-Button: Write to us
+Button: Contact us
 
 ## About
 
