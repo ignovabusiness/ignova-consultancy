@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EngagementSteps } from "~/components/engagement-steps";
+import { HowWeWork } from "~/components/engagement-steps";
 import { PageMotion } from "~/components/motion";
 import { HandQuote, HeroPlaceholder, Label, Opener, Plate, reveal } from "~/components/plates";
 import { seoMetadata } from "~/lib/seo";
@@ -115,16 +115,7 @@ export default function Home() {
         </div>
       </Plate>
 
-      <Plate theme="chalk" id="work">
-        <div className="wrap">
-          <Opener heading="How we work with you" />
-          <EngagementSteps steps={STEPS} />
-          <div className="hourly" {...reveal()}>
-            <Label>Hourly consultancy</Label>
-            <p className="muted">We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.</p>
-          </div>
-        </div>
-      </Plate>
+      <HowWeWork id="work" />
 
       <Plate theme="white" id="do">
         <div className="wrap">
@@ -239,26 +230,6 @@ const WHAT = [
     label: "Leadership",
     heading: "Coaching Managers and Assessing Culture",
     text: "The best tech and processes in the world do not fix unmotivated or disparate teams. We help organisations assess culture and find out where improvements can be made. We operate with the belief that a happy organisation is a successful one. We help identify barriers to success, challenge assumptions, coach managers and help find a way to improve workforce productivity.",
-  },
-];
-
-/** How we work with you: the four stages, in order. */
-const STEPS = [
-  {
-    label: "Engage",
-    text: "We offer a free 30-minute introductory call to get to know you. We're happy to offer advice, and there is no obligation to proceed further if your question is answered, or you don't feel we are the right fit for your business.",
-  },
-  {
-    label: "Discover",
-    text: "If you feel we're the right fit, we will book in a free 60-minute discovery call to discuss a specific problem, need or project in depth. We will come back to you with a high-level Statement of Work within 5 working days with no obligation to proceed. We will work with you until you are happy with the proposal.",
-  },
-  {
-    label: "Delivery",
-    text: "We will engage with your stakeholders and deliver the work that was identified through discovery. We will work on this until you are happy, as long as it remains in the scope of the proposal.",
-  },
-  {
-    label: "Improvement",
-    text: "Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.",
   },
 ];
 
