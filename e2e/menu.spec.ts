@@ -174,10 +174,14 @@ test.describe("the sticky header (DEC-400)", () => {
     await page.goto(`${REAL}/company/`);
     // Scroll ranges of 40px (between the old line at 32px and 32 + 16, as QA found on Company details) and 60px.
     for (const range of [40, 60]) {
+      // Set the page's length by setting the main content's height, whatever the page holds.
       await page.evaluate((r) => {
-        document.body.style.paddingBottom = "0px";
-        document.body.style.paddingBottom = `${r - (document.documentElement.scrollHeight - window.innerHeight)}px`;
         window.scrollTo(0, 0);
+        const main = document.querySelector("main")!;
+        main.style.height = "";
+        main.style.overflow = "hidden";
+        const now = document.documentElement.scrollHeight - window.innerHeight;
+        main.style.height = `${main.getBoundingClientRect().height + (r - now)}px`;
       }, range);
       expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBe(range);
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -222,7 +226,15 @@ test.describe("the footer (DEC-400)", () => {
     await expect(nav.locator(".grp > h2 + ul")).toHaveCount(3);
     await expect(nav.getByRole("link")).toHaveText(["Company details", "Contact", "Privacy notice", "Cookies", "Website terms of use", "Accessibility statement", "Security reporting policy"]);
     await expect(footer.locator(".lockup.on-dark .tagline")).toHaveText("ITSM. Reignited.");
-    await expect(footer.locator(".legal")).toContainText("Ignova Limited. Registered office:");
+    await expect(footer.locator(".legal")).toContainText("Ignova Limited. Registered in England and Wales, company number 17618398. Registered office:");
+  });
+
+  test("Company details shows the company number and where the company is registered, and nothing says pending", async ({ page }) => {
+    await page.goto(`${REAL}/company/`);
+    const facts = page.locator("dl.facts");
+    await expect(facts.locator("div", { hasText: "Company number" }).locator("dd")).toHaveText("17618398");
+    await expect(facts.locator("div", { hasText: "Registered in" }).locator("dd")).toHaveText("England and Wales");
+    await expect(page.locator("body")).not.toContainText(/pending/i);
   });
 
   test("on a phone every footer link is a 44px target", async ({ page }) => {

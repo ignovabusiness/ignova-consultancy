@@ -24,6 +24,7 @@ describe("the static pages list", () => {
     // The registered office is the Founder's (DEC-396); no company number or VAT number until they exist.
     expect(org.legalName).toBe("Ignova Limited");
     expect(org.address).toMatchObject({ streetAddress: "Suite A, 82 James Carter Road", postalCode: "IP28 7DE", addressCountry: "GB" });
+    expect(org.identifier).toEqual({ "@type": "PropertyValue", propertyID: "Companies House company number", value: "17618398" });
     expect(Object.keys(org)).not.toContain("vatID");
     expect(Object.keys(org)).not.toContain("taxID");
   });

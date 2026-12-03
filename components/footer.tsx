@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Lockup } from "~/components/lockup";
-import { COMPANY, companyNumber, officeLine } from "~/lib/company";
+import { legalLine } from "~/lib/company";
 
 /** The footer's three groups of company, privacy and legal links (DEC-400). */
 export const FOOTER_GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
@@ -53,9 +53,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <p className="legal">
-          © {new Date().getFullYear()} {COMPANY.name}. Registered office: {officeLine()}. Company number: {companyNumber().toLowerCase()}.
-        </p>
+        <p className="legal">{legalLine(new Date().getFullYear())}</p>
         <p className="legal-note">This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.</p>
       </div>
     </footer>

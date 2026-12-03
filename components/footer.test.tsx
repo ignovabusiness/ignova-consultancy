@@ -21,7 +21,8 @@ describe("the footer (DEC-400)", () => {
   });
 
   it("keeps the legal line from the company details and the cookie note", () => {
-    expect(html).toMatch(/© \d{4} Ignova Limited\. Registered office: .+, IP28 7DE, United Kingdom\. Company number: pending registration\./);
+    expect(html).toMatch(/© \d{4} Ignova Limited\. Registered in England and Wales, company number 17618398\. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom\./);
+    expect(html.toLowerCase()).not.toContain("pending");
     expect(html).toContain("This site sets no cookies for visitors");
   });
 

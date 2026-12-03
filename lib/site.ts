@@ -47,6 +47,8 @@ export const organizationJsonLd = () => ({
   "@id": `${SITE_URL}/#organization`,
   name: "Ignova",
   legalName: COMPANY.name,
+  // The Companies House number, as schema.org's general identifier (it has no property of its own for it).
+  identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: COMPANY.number },
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/brand/ignova-logo-web.png`,
   email: HELLO_EMAIL,

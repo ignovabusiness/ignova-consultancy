@@ -92,7 +92,7 @@ H2: Legal
 Bullet: Website terms of use
 Bullet: Accessibility statement
 Bullet: Security reporting policy
-Text: © 2026 Ignova Limited. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom. Company number: pending registration.
+Text: © 2026 Ignova Limited. Registered in England and Wales, company number 17618398. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom.
 Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
 
 Note (DEC-400): the footer holds only the company, privacy and legal links; the site's own pages (Services, Insights, About, Book) are in the header's menu. The group names are typed as shown and appear in capitals.
@@ -586,7 +586,9 @@ Text: The legal details of the company behind Ignova.
 Term: Company name
 Value: Ignova Limited
 Term: Company number
-Value: Pending registration
+Value: 17618398
+Term: Registered in
+Value: England and Wales
 Term: Registered office
 Value: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom
 Term: Contact
