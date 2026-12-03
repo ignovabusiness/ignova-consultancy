@@ -53,6 +53,15 @@ describe("the inner page hero", () => {
     expect(html).not.toContain('class="actions"');
     expect(html).toContain("<aside>panel</aside>");
   });
+
+  it("takes the page's own buttons in place of the pair, and a line after them before the note", () => {
+    const html = renderToStaticMarkup(<PageHero label="Contact" title="t" lede="l" actions={<a href="/">Home</a>} extra={<p className="x">Line</p>} />);
+    expect(html).toContain('<div class="actions"><a href="/">Home</a></div><p class="x">Line</p><p class="note">');
+    expect(html).not.toContain(">Contact us</a>");
+    const bare = renderToStaticMarkup(<PageHero label="404" title="t" lede="l" buttons={false} actions={<a href="/">Home</a>} note={false} />);
+    expect(bare).not.toContain('class="actions"');
+    expect(bare).not.toContain('class="note"');
+  });
 });
 
 describe("the statement list", () => {
