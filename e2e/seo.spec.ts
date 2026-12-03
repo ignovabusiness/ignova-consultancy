@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { carries, SEO, SUFFIX } from "../lib/seo";
+import { carries, NOT_FOUND_TITLE, SEO, SUFFIX } from "../lib/seo";
 import { SITE_URL } from "../lib/site";
 import { REAL } from "./urls";
 
@@ -18,5 +18,14 @@ for (const p of SEO) {
         ? await page.locator("main h1").locator("xpath=preceding-sibling::p[contains(@class,'eyebrow') or contains(@class,'label-caps')][1]").innerText()
         : await page.locator("main h1").locator("xpath=following::p[1]").innerText();
     expect(carries(text, p.phrase), `"${text}" carries "${p.phrase}"`).toBe(true);
+  });
+}
+
+// WCAG 2.4.2: an address that does not exist, and the Insights stand-in that is never listed (a built file, so the
+// static server gives it 200), say so in their title.
+for (const path of ["/no-such-page/", "/insights/no-articles-yet/"]) {
+  test(`${path}: the title is "Page not found | Ignova"`, async ({ page }) => {
+    await page.goto(`${REAL}${path}`);
+    await expect(page).toHaveTitle(NOT_FOUND_TITLE);
   });
 }

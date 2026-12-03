@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMotion } from "~/components/motion";
 import { PageHero } from "~/components/page-hero";
+import { notFoundMetadata } from "~/lib/seo";
+
+// "Page not found | Ignova" (WCAG 2.4.2): lib/seo.ts.
+export const metadata: Metadata = notFoundMetadata;
 
 /**
  * The page for an address that does not exist (out/404.html). Design 4e3d1101 (DEC-402 batch 2): the dark hero with

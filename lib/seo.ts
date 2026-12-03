@@ -169,6 +169,13 @@ export const SEO: PageSeo[] = [
   ),
 ];
 
+/**
+ * The 404 page's title (WCAG 2.4.2, the PM, DEC-402 batch 3): it says what the page is, so it follows no search phrase
+ * and has no description of its own; it is not in the sitemap, and Next marks it noindex.
+ */
+export const NOT_FOUND_TITLE = `Page not found${SUFFIX}`;
+export const notFoundMetadata: Metadata = { title: { absolute: NOT_FOUND_TITLE } };
+
 /** A page's entry; a page missing from the list stops the build, so no page ships without its title. */
 export function seoFor(path: string): PageSeo {
   const entry = SEO.find((p) => p.path === path);
