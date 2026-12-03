@@ -1,59 +1,62 @@
-import { COMPANY, companyNumber, officeLine } from "~/lib/company";
 import Link from "next/link";
-import { categories, categoryHref } from "~/lib/categories";
-import { AREAS, areaHref } from "~/lib/services";
+import { Lockup } from "~/components/lockup";
+import { COMPANY, companyNumber, officeLine } from "~/lib/company";
 
-/** The footer on every page: the logo and tagline, the services, Insights, the company and the legal pages. */
+/** The footer's three groups of company, privacy and legal links (DEC-400). */
+export const FOOTER_GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Company",
+    links: [
+      { href: "/company/", label: "Company details" },
+      { href: "/contact/", label: "Contact" },
+    ],
+  },
+  {
+    title: "Privacy",
+    links: [
+      { href: "/privacy/", label: "Privacy notice" },
+      { href: "/cookies/", label: "Cookies" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/terms/", label: "Website terms of use" },
+      { href: "/accessibility/", label: "Accessibility statement" },
+      { href: "/security/", label: "Security reporting policy" },
+    ],
+  },
+];
+
+/**
+ * The footer on every page (DEC-400): the header's solid charcoal under a hairline; the lockup; one navigation of three
+ * groups, each a heading and a list; the legal line and the cookie note. The site's own navigation is in the header.
+ */
 export function Footer() {
-  const columns: { title: string; links: { href: string; label: string }[] }[] = [
-    { title: "Services", links: [...AREAS.map((a) => ({ href: areaHref(a), label: a.name })), { href: "/services/", label: "All services" }] },
-    { title: "Insights", links: [{ href: "/insights/", label: "All articles" }, ...categories().map((c) => ({ href: categoryHref(c), label: c.name }))] },
-    {
-      title: "Company",
-      links: [
-        { href: "/about/", label: "About" },
-        { href: "/contact/", label: "Contact" },
-        { href: "/book/", label: "Book a free consultation" },
-        { href: "/company/", label: "Company details" },
-        { href: "/security/", label: "Security reporting policy" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { href: "/privacy/", label: "Privacy notice" },
-        { href: "/cookies/", label: "Cookies" },
-        { href: "/terms/", label: "Website terms of use" },
-        { href: "/accessibility/", label: "Accessibility statement" },
-      ],
-    },
-  ];
   return (
     <footer className="site" id="site-footer">
       <div className="wrap">
-        <div className="cols">
-          <div className="brand">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves the logo as it is */}
-            <img src="/brand/ignova-logo-light.png" alt="Ignova" width={1580} height={426} />
-            <p className="tagline">ITSM. Reignited.</p>
-          </div>
-          {columns.map((col) => (
-            <div className="col" key={col.title}>
-              <h2>{col.title}</h2>
-              <ul>
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-              {col.title === "Legal" && <span className="legal-note">This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.</span>}
-            </div>
-          ))}
+        <div className="foot-top">
+          <Lockup tone="dark" />
+          <nav className="foot-groups" aria-label="Company, privacy and legal">
+            {FOOTER_GROUPS.map((group) => (
+              <div className="grp" key={group.title}>
+                <h2>{group.title}</h2>
+                <ul>
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
         <p className="legal">
           © {new Date().getFullYear()} {COMPANY.name}. Registered office: {officeLine()}. Company number: {companyNumber().toLowerCase()}.
         </p>
+        <p className="legal-note">This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.</p>
       </div>
     </footer>
   );

@@ -8,11 +8,11 @@ export function Close({ title, text, writeToUs = true }: { title: string; text: 
         <h2>{title}</h2>
         <p className="lede">{text}</p>
         <div className="actions">
-          <Link className="btn primary" href="/book/" data-forward>
+          <Link className="btn primary big" href="/book/" data-forward>
             Book a free consultation
           </Link>
           {writeToUs && (
-            <Link className="btn secondary on-dark" href="/contact/">
+            <Link className="btn secondary big on-dark" href="/contact/">
               Write to us
             </Link>
           )}

@@ -113,12 +113,91 @@ test.describe("without JavaScript (BUG-289)", () => {
   test.describe("on a phone", () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
-    test("Menu is a link to the footer, which has every page", async ({ page }) => {
+    test("Menu opens the full navigation through its address, so Services, Insights and About stay in reach", async ({ page }) => {
       await page.goto(`${REAL}/`);
       await expect(page.getByRole("button", { name: "Menu" })).toHaveCount(0);
+      const sheet = page.locator("#site-menu");
+      await expect(sheet).toBeHidden();
       await page.getByRole("link", { name: "Menu" }).click();
-      await expect(page).toHaveURL(`${REAL}/#site-footer`);
-      await expect(page.locator("footer#site-footer").getByRole("link", { name: "All services" })).toBeInViewport();
+      await expect(page).toHaveURL(`${REAL}/#site-menu`);
+      await expect(sheet).toBeVisible();
+      await sheet.getByText("Services", { exact: true }).click();
+      await expect(sheet.getByRole("link", { name: "All services" })).toBeVisible();
+      for (const name of ["Insights", "About", "Contact"]) await expect(sheet.getByRole("link", { name, exact: true })).toBeVisible();
+      await sheet.getByRole("link", { name: "About", exact: true }).click();
+      await expect(page).toHaveURL(`${REAL}/about/`);
     });
+  });
+});
+
+test.describe("the sticky header (DEC-400)", () => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`at ${viewport.width}px it stays charcoal, shrinks to 56px with the reading line, and the menus hang from it`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${REAL}/services/`);
+      const header = page.locator("header.topbar");
+      const charcoal = "rgb(28, 31, 36)";
+      await expect(header).toHaveCSS("background-color", charcoal);
+      expect((await header.boundingBox())?.height).toBe(72);
+      await expect(header.locator(".rail")).toBeHidden();
+
+      await page.mouse.wheel(0, 1200);
+      await expect(page.locator("html")).toHaveClass(/scrolled/);
+      await expect(header).toHaveCSS("background-color", charcoal);
+      const box = await header.boundingBox();
+      expect(box?.y).toBe(0);
+      expect(box?.height).toBe(56);
+      const rail = header.locator(".rail");
+      await expect(rail).toBeVisible();
+      expect((await rail.boundingBox())?.width).toBe(viewport.width);
+      await expect(page.getByRole("link", { name: "Book a free consultation" }).first()).toBeInViewport();
+
+      if (viewport.width >= 1024) await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
+      else await page.getByRole("button", { name: "Menu" }).click();
+      const menu = page.locator(viewport.width >= 1024 ? "#services-menu" : "#site-menu");
+      expect(Math.round((await menu.boundingBox())?.y ?? -1)).toBe(56);
+
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+      await page.mouse.wheel(0, -5000);
+      await expect(page.locator("html")).not.toHaveClass(/scrolled/);
+    });
+  }
+
+  test("an in-page link or Tab never lands under the header", async ({ page }) => {
+    await page.goto(`${REAL}/privacy/`);
+    await page.mouse.wheel(0, 600);
+    await expect(page.locator("html")).toHaveClass(/scrolled/);
+    const target = page.locator("main h2").nth(3);
+    await target.evaluate((el) => {
+      el.id ||= "scroll-target";
+      location.hash = el.id;
+    });
+    const top = (await target.boundingBox())?.y ?? 0;
+    expect(top).toBeGreaterThanOrEqual(56);
+  });
+});
+
+test.describe("the footer (DEC-400)", () => {
+  test("one navigation of three groups, each a heading over a list, with the lockup and the legal line", async ({ page }) => {
+    await page.goto(`${REAL}/`);
+    const footer = page.locator("footer#site-footer");
+    await expect(footer.getByRole("navigation")).toHaveCount(1);
+    const nav = footer.getByRole("navigation", { name: "Company, privacy and legal" });
+    await expect(nav.getByRole("heading", { level: 2 })).toHaveText(["Company", "Privacy", "Legal"]);
+    await expect(nav.locator(".grp > h2 + ul")).toHaveCount(3);
+    await expect(nav.getByRole("link")).toHaveText(["Company details", "Contact", "Privacy notice", "Cookies", "Website terms of use", "Accessibility statement", "Security reporting policy"]);
+    await expect(footer.locator(".lockup.on-dark .tagline")).toHaveText("ITSM. Reignited.");
+    await expect(footer.locator(".legal")).toContainText("Ignova Limited. Registered office:");
+  });
+
+  test("on a phone every footer link is a 44px target", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${REAL}/`);
+    for (const link of await page.locator("footer#site-footer nav a").all()) expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   });
 });

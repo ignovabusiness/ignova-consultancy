@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { pageProgress, SCROLLED_AT } from "~/lib/scroll";
 import { AREAS, areaHref, offeringHref } from "~/lib/services";
 
 const NAV = [
@@ -26,12 +27,15 @@ const MenuIcon = ({ open }: { open: boolean }) => (
 const noSubscribe = () => () => {};
 
 /**
- * The header on every page: the logo; Services (a disclosure that opens the mega menu, never on hover alone), Insights,
- * About and Contact; the outlined "Book a free consultation". Below 1024px a menu button opens a full-width sheet with
- * Services as an accordion. The menu's links are in the page's HTML even while closed, so search engines see them.
- * The Services menu comes straight after its button in the page, so the next Tab goes into it (BUG-288). Until the
- * page's script runs (or with JavaScript off), Services is a link to /services/ and Menu a link to the footer, so
- * neither is a button that does nothing (BUG-289).
+ * The header on every page (DEC-400): sticky and dark charcoal, full height at the top of the page and compact once
+ * the page has scrolled (html.scrolled), with the ember reading line along its bottom edge. The logo; Services (a
+ * disclosure that opens the mega menu, never on hover alone), Insights, About and Contact; the solid "Book a free
+ * consultation". Below 1024px a menu button opens a full-width sheet with the full navigation, Services as an
+ * accordion. Both menus hang from the header's bottom edge, so they follow its height. The menus' links are in the
+ * page's HTML even while closed, so search engines see them. The Services menu comes straight after its button, so
+ * the next Tab goes into it (BUG-288). Until the page's script runs (or with JavaScript off), Services is a link to
+ * /services/ and Menu a link that opens the same sheet through its address (#site-menu), so neither is a button that
+ * does nothing (BUG-289) and Services, Insights and About stay in reach.
  */
 export function Header() {
   const pathname = usePathname() ?? "/";
@@ -51,7 +55,32 @@ export function Header() {
   const megaButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const current = (href: string) => (pathname === href || (href !== "/" && pathname.startsWith(href)) ? "page" : undefined);
+
+  // The compact state and the reading line follow the scroll. The line grows with the page; for a reader who asked
+  // for reduced motion it is a full, still line (the CSS ignores --p).
+  useEffect(() => {
+    const root = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      root.classList.toggle("scrolled", root.scrollTop > SCROLLED_AT);
+      rail.current?.style.setProperty("--p", pageProgress(root.scrollTop, root.scrollHeight, window.innerHeight).toFixed(4));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      root.classList.remove("scrolled");
+    };
+  }, []);
 
   // While the phone sheet is open, the page behind it does not scroll.
   useEffect(() => {
@@ -102,7 +131,7 @@ export function Header() {
       <div className="wrap">
         <Link className="logo" href="/" aria-label="Ignova home">
           {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves the logo as it is */}
-          <img src="/brand/ignova-logo-web.png" alt="Ignova" width={1580} height={426} />
+          <img src="/brand/ignova-logo-light.png" alt="Ignova" width={1580} height={426} />
         </Link>
         <nav className="main" aria-label="Main">
           {live ? (
@@ -161,7 +190,7 @@ export function Header() {
           ))}
         </nav>
         <div className="right">
-          <Link className="btn secondary" href="/book/">
+          <Link className="btn primary" href="/book/">
             Book a free consultation
           </Link>
           {live ? (
@@ -169,14 +198,16 @@ export function Header() {
               <MenuIcon open={sheet} />
             </button>
           ) : (
-            <a className="menu" href="#site-footer" aria-label="Menu">
+            <a className="menu" href="#site-menu" aria-label="Menu">
               <MenuIcon open={false} />
             </a>
           )}
         </div>
+        <div className="rail" ref={rail} aria-hidden="true" />
       </div>
 
-      <nav className="sheet-menu" id="site-menu" aria-label="Menu" hidden={!sheet}>
+      {/* Without the script the sheet has no hidden attribute and opens through its address (CSS :target). */}
+      <nav className={live ? "sheet-menu" : "sheet-menu no-script"} id="site-menu" aria-label="Menu" hidden={live ? !sheet : undefined}>
         <details>
           <summary>
             Services

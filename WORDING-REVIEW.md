@@ -82,31 +82,20 @@ Note: the header's links appear twice above: once in the desktop menu (with a on
 
 Picture description: Ignova
 Text: ITSM. Reignited.
-H2: Services
-Bullet: ITSM consultancy
-Bullet: Automation and productivity
-Bullet: IT strategy and leadership
-Bullet: Joiners, movers, leavers and returns
-Bullet: All services
-H2: Insights
-Bullet: All articles
-Bullet: ITSM consultancy
-Bullet: Automation and productivity
-Bullet: IT strategy and leadership
-Bullet: Joiners, movers, leavers and returns
 H2: Company
-Bullet: About
-Bullet: Contact
-Bullet: Book a free consultation
 Bullet: Company details
-Bullet: Security reporting policy
-H2: Legal
+Bullet: Contact
+H2: Privacy
 Bullet: Privacy notice
 Bullet: Cookies
+H2: Legal
 Bullet: Website terms of use
 Bullet: Accessibility statement
-Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
+Bullet: Security reporting policy
 Text: © 2026 Ignova Limited. Registered office: Suite A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom. Company number: pending registration.
+Text: This site sets no cookies for visitors and shows no consent banner. Its visitor statistics are cookie-free.
+
+Note (DEC-400): the footer holds only the company, privacy and legal links; the site's own pages (Services, Insights, About, Book) are in the header's menu. The group names are typed as shown and appear in capitals.
 
 ## Home
 
