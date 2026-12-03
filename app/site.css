@@ -169,7 +169,7 @@ a.chip:hover { border-color: var(--charcoal); }
 @media (max-width: 499px) { main a.chip { min-height: 2.75rem; } }
 
 /* The close */
-.close { text-align: center; display: grid; gap: 1.25rem; justify-items: center; padding: 4rem 0; }
+.close { text-align: center; display: grid; gap: 1.25rem; justify-items: center; padding-block: 4rem; }
 .close h2 { font-size: 2.25rem; }
 @media (min-width: 640px) { .close h2 { font-size: 2.75rem; } }
 .close .lede { color: var(--grey-300); max-width: 44rem; }
