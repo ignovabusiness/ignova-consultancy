@@ -201,3 +201,52 @@ test.describe("the footer (DEC-400)", () => {
     for (const link of await page.locator("footer#site-footer nav a").all()) expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   });
 });
+
+test.describe("the footer's lockup (the Founder's tweak on e7)", () => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`at ${viewport.width}px the motto starts after the g and its full stop ends on the a's right edge`, async ({ browser }) => {
+      const page = await browser.newPage({ viewport, deviceScaleFactor: 4 });
+      await page.goto(`${REAL}/about/`);
+      await page.evaluate(() => document.fonts.ready);
+      const lockup = page.locator("footer .lockup");
+      const logoHeight = (await lockup.locator("img").boundingBox())!.height;
+      // At the foot of the page, so the sticky header covers none of it.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const shot = (await lockup.screenshot()).toString("base64");
+      // The ink's edges, read from the rendered pixels: the logo's letters, and the motto under them.
+      const edges = await page.evaluate(
+        async ({ shot, logoHeight }) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${shot}`;
+          await img.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d")!;
+          ctx.drawImage(img, 0, 0);
+          const d = ctx.getImageData(0, 0, img.width, img.height).data;
+          const ink = (x: number, y: number) => {
+            const i = (y * img.width + x) * 4;
+            return Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 60;
+          };
+          const span = (y0: number, y1: number, x0: number) => {
+            let left = Infinity;
+            let right = -1;
+            for (let y = y0; y < y1; y++) for (let x = x0; x < img.width; x++) if (ink(x, y)) [left, right] = [Math.min(left, x), Math.max(right, x)];
+            return { left: left / 4, right: (right + 1) / 4 };
+          };
+          const h = Math.round(logoHeight * 4);
+          return { letters: span(Math.round(h * 0.4), Math.round(h * 0.7), 0), motto: span(h + 4, img.height, Math.round(h * 1.5)) };
+        },
+        { shot, logoHeight },
+      );
+      expect(Math.abs(edges.motto.right - edges.letters.right)).toBeLessThanOrEqual(0.5);
+      expect(edges.motto.left).toBeGreaterThanOrEqual(logoHeight * 1.552);
+      expect(edges.motto.left).toBeLessThan(logoHeight * 1.62);
+      await page.close();
+    });
+  }
+});

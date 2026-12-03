@@ -10,9 +10,9 @@
   --site-text: var(--grey-650); --band: var(--grey-50); --rule: var(--grey-200);
   --glow: radial-gradient(ellipse 50% 60% at 50% 0%, rgb(255 109 55 / 0.16), transparent 70%);
   /* DEC-400: the heading face and weight as custom properties, so the face changes in one place (with its font file and
-     the motto's --motto-k, measured per face and logo file: Schibsted Grotesk 500, 0.2783 logo heights). Caveat is for the one quotation on Home only. */
+     the motto's --motto-k, measured per face and logo file: Schibsted Grotesk 500, 0.265 logo heights). Caveat is for the one quotation on Home only. */
   --font-display: var(--font-schibsted), var(--font-manrope), sans-serif; --head-w: 800;
-  --hand: var(--font-caveat), "Segoe Print", cursive; --motto-k: 0.2783;
+  --hand: var(--font-caveat), "Segoe Print", cursive; --motto-k: 0.265; --motto-track: 0.0091;
   /* Ember and its eyebrow tint on the dark plates (7.11:1 and 9.33:1 on charcoal). */
   --ember-on-dark: #ff8a5c; --eyebrow-on-dark: #ffb08f;
   /* The sticky header: full height at the top of the page, compact once scrolled. Menus measure from --header-now. */
@@ -214,12 +214,14 @@ a.chip:hover { border-color: var(--charcoal); }
 .close .actions { justify-content: center; }
 .close .small { color: var(--grey-400); }
 
-/* The brand lockup (DEC-400, e7): the motto tucked in after the "g", from the "n" (1.552 logo heights in) to the "a"
-   (2.156 wide), its baseline just under the g's descender (lifted 0.145). Measured from the logo file for Schibsted
-   Grotesk 500; measure again if either changes. */
+/* The brand lockup (DEC-400, the Founder's tweak on e7): the motto tucked in after the "g", starting level with the "n"
+   (1.552 logo heights in), its final full stop's right edge on the "a"'s right edge (3.708). At 0.265 logo heights the
+   words are narrower than that span, so the 15 gaps between the 16 characters share the rest (--motto-track, 0.0091
+   logo heights each), set from the rendered pixels: the full stop's right edge on the a's within 0.25px. Lifted 0.095, the baseline sits about 2px
+   lower than e7's. Measured from the logo file and the font; measure again if either changes. */
 .lockup { --logo-h: 3rem; display: grid; justify-items: start; gap: 0; width: max-content; max-width: 100%; }
 .lockup img { display: block; height: var(--logo-h); width: auto; }
-.lockup .tagline { margin: calc(var(--logo-h) * -0.145) 0 0; padding-left: calc(var(--logo-h) * 1.552); font: 500 calc(var(--logo-h) * var(--motto-k)) / 1 var(--font-display); letter-spacing: 0; color: var(--charcoal); white-space: nowrap; }
+.lockup .tagline { margin: calc(var(--logo-h) * -0.095) 0 0; padding-left: calc(var(--logo-h) * 1.552); font: 500 calc(var(--logo-h) * var(--motto-k)) / 1 var(--font-display); letter-spacing: calc(var(--logo-h) * var(--motto-track)); color: var(--charcoal); white-space: nowrap; }
 .lockup .dot { color: var(--primary); }
 .lockup.on-dark .tagline { color: var(--white); }
 .lockup.on-dark .dot { color: var(--ember-on-dark); }
