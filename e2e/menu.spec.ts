@@ -232,12 +232,12 @@ test.describe("the footer (DEC-400)", () => {
   });
 });
 
-test.describe("the footer's lockup (the Founder's tweak on e7)", () => {
+test.describe("the footer's lockup (the Founder's drawing, 3 December)", () => {
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 390, height: 844 },
   ]) {
-    test(`at ${viewport.width}px the motto starts after the g and its full stop ends on the a's right edge`, async ({ browser }) => {
+    test(`at ${viewport.width}px the motto starts under the n and its full stop ends on the a's right edge`, async ({ browser }) => {
       const page = await browser.newPage({ viewport, deviceScaleFactor: 4 });
       await page.goto(`${REAL}/about/`);
       await page.evaluate(() => document.fonts.ready);
@@ -269,13 +269,13 @@ test.describe("the footer's lockup (the Founder's tweak on e7)", () => {
             return { left: left / 4, right: (right + 1) / 4 };
           };
           const h = Math.round(logoHeight * 4);
-          return { letters: span(Math.round(h * 0.4), Math.round(h * 0.7), 0), motto: span(h + 4, img.height, Math.round(h * 1.5)) };
+          return { letters: span(Math.round(h * 0.4), Math.round(h * 0.7), 0), motto: span(Math.round(h * 0.85), img.height, Math.round(h * 1.5)) };
         },
         { shot, logoHeight },
       );
       expect(Math.abs(edges.motto.right - edges.letters.right)).toBeLessThanOrEqual(0.5);
-      expect(edges.motto.left).toBeGreaterThanOrEqual(logoHeight * 1.552);
-      expect(edges.motto.left).toBeLessThan(logoHeight * 1.62);
+      // The first letter's ink under the n, at 1.920 logo heights (the Founder's drawing), within half a pixel.
+      expect(Math.abs(edges.motto.left - logoHeight * 1.92)).toBeLessThanOrEqual(0.5);
       await page.close();
     });
   }
