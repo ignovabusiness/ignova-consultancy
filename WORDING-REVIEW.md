@@ -81,6 +81,7 @@ Note: the header's links appear twice above: once in the desktop menu (with a on
 ## On every page: the footer
 
 Picture description: Ignova
+Text: ITSM. Reignited.
 Text: An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and equipment returns. Run from the United Kingdom.
 H2: Services
 Bullet: ITSM consultancy
@@ -115,86 +116,79 @@ Browser tab title: IT service management consultancy UK | Ignova
 Search engine description: Independent IT service management consultancy for UK businesses: better processes, automation and leadership in the tools you use. Book a free consultation.
 
 Label: Ignova IT Service Management Consultancy
-H1: Too much time managing processes. Not enough time improving services.
-Text: Ignova helps businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick. From onboarding and equipment returns to service management strategy and automation, we work with the tools you already have, or help you choose the right ones.
+H1: We help SMEs take control of their IT services.
+Text: Ignova helps businesses identify and solve inefficiencies in their IT services and processes. We help you design better ways of working and make the improvements stick. From onboarding and equipment returns to service management strategy and automation, we work with the tools you already have or help you choose the right ones if needed.
 Button: Book a free consultation
 Button: Explore our services
-Text: A free, remote 30-minute consultation. No obligation, no hard sell. Remote consultations throughout the United Kingdom.
+Text: A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.
 Label: What we do
-H2: Better processes. Better control. Less administration.
-Text: Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved.
-Text: We help businesses understand how their IT services operate, identify opportunities for improvement and develop practical strategies to make things work better.
+H2: More control. Less administration.
+Text: IT Service Management isn't about introducing more controls or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved.
+Text: We help businesses understand how their IT services operate, identify opportunities for improvement and develop practical strategies to make things work better. We want you to get the most out of your existing capabilities without introducing new ones. We believe in simple solutions that work, and help you reduce waste and operational overheads.
 Label: DESIGN
-H3: IT strategy and service design
+H3: IT Strategy and Service Design
 Text: Understand how your services operate today and identify where they can work better. We design practical processes, service models, governance and responsibilities aligned with ITIL best practice.
 Label: SERVICE MANAGEMENT
-H3: Platforms, service desk and operations
-Text: Get more from your existing service management tools or make informed decisions about new platforms. We provide independent advice on platform selection, service desk models, operational structures, reporting and service improvement.
+H3: ITSM Tools, Service Desk and Operations
+Text: Get more from your existing service management tools or make informed decisions about new platforms. We provide independent advice on platform selection, service desk models, operational structures, service catalogues, reporting and service improvement.
 Label: AUTOMATION
-H3: Process improvement and automation
+H3: Process Improvement and Automation
 Text: Identify repetitive manual activities and opportunities to automate. From request fulfilment and employee lifecycle management to equipment returns and incident, problem and change management, we help design efficient processes and define how technology can support them.
-Label: Where we focus
-H2: Joiners, movers, leavers and equipment returns
-Text: Employee lifecycle management creates a surprising amount of work for IT teams.
-Text: Accounts need creating. Equipment needs preparing. Access needs changing. Assets need tracking. And when someone leaves, everything needs to be recovered, removed and recorded.
-Text: Too often, these activities rely on emails, spreadsheets, reminders and people chasing other people.
-Text: Ignova helps businesses understand, improve and redesign these processes, creating a consistent and accountable approach from the first day of employment to the return of the last piece of equipment.
+Label: LEADERSHIP
+H3: Coaching Managers and Assessing Culture
+Text: The best tech and processes in the world do not fix unmotivated or disparate teams. We help organisations assess culture and find out where improvements can be made. We operate with the belief that a happy organisation is a successful one. We help identify barriers to success, challenge assumptions, coach managers and help find a way to improve workforce productivity.
+Label: JML
+H2 (for screen readers only): Joiners, movers and leavers
 Label: JOINERS
-H3: Ready from day one
-Text: Accounts, equipment and access coordinated through one structured process. Clear responsibilities, fewer delays and no missed steps.
+H3: Joiners, New Hires and Employee Onboarding
+Text: Your joiners process gives a new hire their first impression of a company. A new hire without kit or the access they need on day one can create unnecessary stress and give the wrong first impression. A complex or uncoordinated joiners process increases the likelihood of this happening.
+Text: We do not believe that subscription-based platforms are the answer to this. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them.
 Label: MOVERS
-H3: Every change accounted for
-Text: Role, team and access changes coordinated across the business, ensuring permissions are updated and no longer required access is removed.
+H3: Movers
+Text: One of the most forgotten processes for SMEs is the movers process. Typically, movers will move silently through HR processes and IT will not be made aware. The organisation's global address list then goes out of date, line management reports are no longer correct and most importantly, users retain access to resources that they may no longer need or should have access to. We help businesses understand how they can integrate this process to ensure a smooth transition without effort.
 Label: LEAVERS
-H3: Securely closed out
-Text: Access removal, outstanding responsibilities and equipment recovery properly coordinated, with a clear record of what was done, by whom and when.
-Label: RETURNS
-H3: Nothing left behind
-Text: Equipment tracked, return requests triggered and outstanding assets followed up until everything is accounted for.
-Text: Fewer manual hand-offs. Fewer missed tasks. Better visibility. More control.
-Label: How an engagement works
-H2: From understanding your challenges to making change happen.
-Text: Successful improvement isn't just about better processes and technology. It is about understanding the people involved, bringing them along on the journey and making sure everyone understands the benefits of doing things differently.
-Text: Our four-stage approach combines practical IT service management expertise with a focus on people, processes and business outcomes.
+H3: Leavers
+Text: The leavers process is the most important process for an organisation's security posture. Getting it wrong creates a risk of unauthorised access, and unreturned equipment creates operational waste which negatively impacts budget. Organisations that operate at one site with everyone in the office have a simple leavers process. The employee provides all equipment to their manager or IT on their last day and their access is disabled. But what about complex organisations that operate at multiple sites and employ remote workers? We know that most organisations have challenges with their leavers processes, which is why we specifically help companies work out a process that is best for them using their existing tools and capabilities.
+H2: How we work with you
+Label: ENGAGE
+Text: We offer a free 30-minute introductory call to get to know you. We're happy to offer advice, and there is no obligation to proceed further if your question is answered, or you don't feel we are the right fit for your business.
 Label: DISCOVER
-H3: Understand your business and its challenges
-Text: We start by talking to the people involved and understanding how your IT services and processes operate today.
-Text: What's working? What's causing frustration? Where are the bottlenecks and opportunities for improvement?
-Text: Through discussion and assessment, we build an understanding of your current situation, business priorities and what you want to achieve.
+Text: If you feel we're the right fit, we will book in a free 60-minute discovery call to discuss a specific problem, need or project in depth. We will come back to you with a high-level Statement of Work within 5 working days with no obligation to proceed. We will work with you until you are happy with the proposal.
+Label: DELIVERY
+Text: We will engage with your stakeholders and deliver the work that was identified through discovery. We will work on this until you are happy, as long as it remains in the scope of the proposal.
+Label: IMPROVEMENT
+Text: Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.
+Label: HOURLY CONSULTANCY
+Text: We also offer consultancy at an hourly rate, which may suit clients better who need advice or small pieces of work.
+H2: How we do it
 Label: DESIGN
-H3: Create a better way of working
-Text: We assess existing processes and design practical improvements aligned with ITIL best practice.
-Text: This may include new workflows, service models, governance, roles and responsibilities, platform recommendations and opportunities for automation.
-Text: The focus is on creating processes that work for the business and the people who use them.
+Text: We assess existing processes and design practical improvements aligned with ITIL best practice. This may include new workflows, service models, governance, roles and responsibilities, platform recommendations and opportunities for automation.
+Text: The focus is on creating processes that work for the business and the people who use them. We are completely platform agnostic and will not limit your options based on your current platforms.
 Label: ADVISE
-H3: Turn recommendations into a clear plan
 Text: We provide independent, practical advice on how to move forward, explaining what needs to change, why it matters and how best to approach it.
 Text: This can include prioritised recommendations, technology and platform selection, implementation roadmaps, timescales, costs and business cases to support investment decisions.
 Label: EMPOWER
-H3: Bring people on board and make change meaningful
 Text: Successful change needs people to understand it, support it and embrace it.
 Text: We help communicate and showcase proposed improvements, engage stakeholders and demonstrate how new processes will work and the benefits they bring.
 Text: Through knowledge sharing, guidance and practical recommendations, we help your teams build the confidence and understanding to take ownership of the changes and make them part of everyday operations.
-Text: Technology enables change. People make it happen.
-Label: Why Ignova
-H2: Practical expertise. Straightforward advice. Meaningful improvements.
-Text: You don't need another consultancy delivering complicated recommendations that never make it into everyday operations.
-Text: You need someone who understands how IT services actually work, knows how to make them better and can help bring your people along on the journey.
+Text: We believe that technology enables change, but people make it happen.
+H2: Why Ignova
+Text: We offer practical expertise, straightforward advice and meaningful improvement. We focus on delivering realistic improvements rather than promises of perfection.
 Label: INDEPENDENT ADVICE
 H3: Your business. Your tools. Your decisions.
-Text: We don't push a particular platform or vendor. We work with the tools you already have where possible and help you make informed decisions when something different is needed.
+Text: We don't push a particular platform or vendor. We work with the tools you already have and help you make informed decisions when something different is needed. We will only discuss platform options if you want to, or if it is absolutely necessary.
 Label: PEOPLE-FOCUSED
 H3: Technology and processes are only part of the answer.
 Text: We recognise that successful change depends on people. We help engage stakeholders, communicate improvements and give teams the understanding and confidence to embrace new ways of working.
 Label: LESS ADMINISTRATION, MORE CONTROL
-Text: We measure success by the improvements businesses achieve: less manual effort, fewer missed activities, better visibility and processes that people can rely on.
+Text: We measure success by the improvements businesses achieve. Less manual effort, fewer missed activities, better visibility and processes that people can rely on.
 H2: What could your business do with fewer manual processes?
 Text: You probably already know which processes take too much time, rely on too many people or never seem to run quite as smoothly as they should.
 Text: Let's talk about making them better.
-Text: A free, remote 30-minute consultation. No obligation. No complicated sales process. Just a straightforward conversation about your business and how Ignova could help.
+Text: A free, remote 30-minute consultation. No obligation. No sales push. Just a straightforward conversation about your business and how Ignova could help.
 Button: Book a free consultation
-Button: Write to us
-Text: Remote consultations throughout the United Kingdom.
+Button: Contact us
+Text: Remote consultations offered throughout the United Kingdom.
 
 ## Services
 

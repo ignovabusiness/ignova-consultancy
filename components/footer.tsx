@@ -34,6 +34,7 @@ export function Footer() {
           <div className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves the logo as it is */}
             <img src="/brand/ignova-logo-light.png" alt="Ignova" width={1580} height={426} />
+            <p className="tagline">ITSM. Reignited.</p>
             <p>
               An IT Service Management consultancy: advice and guidance on processes, platforms, automation and leadership, with a specialism in joiners, movers, leavers and
               equipment returns. Run from the United Kingdom.
