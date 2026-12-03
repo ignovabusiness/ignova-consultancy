@@ -9,10 +9,19 @@
   --primary: var(--ember-700); --primary-gradient: linear-gradient(90deg, #cf4519, var(--red-text));
   --site-text: var(--grey-650); --band: var(--grey-50); --rule: var(--grey-200);
   --glow: radial-gradient(ellipse 50% 60% at 50% 0%, rgb(255 109 55 / 0.16), transparent 70%);
-  --header-height: 4.5rem;
+  /* DEC-400: the heading face and weight as custom properties, so the face changes in one place (with its font file and
+     the motto's --motto-k, measured per face: Schibsted Grotesk 0.3858). Caveat is for the one quotation on Home only. */
+  --font-display: var(--font-schibsted), var(--font-manrope), sans-serif; --head-w: 800;
+  --hand: var(--font-caveat), "Segoe Print", cursive; --motto-k: 0.3858;
+  /* Ember and its eyebrow tint on the dark plates (7.11:1 and 9.33:1 on charcoal). */
+  --ember-on-dark: #ff8a5c; --eyebrow-on-dark: #ffb08f;
+  /* The sticky header: full height at the top of the page, compact once scrolled. Menus measure from --header-now. */
+  --header-height: 4.5rem; --header-height-scrolled: 3.5rem; --header-now: var(--header-height);
 }
+html.scrolled { --header-now: var(--header-height-scrolled); }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+/* The sticky header covers the top of the window: in-page links and focus land below it (WCAG 2.4.11). */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height-scrolled) + 1rem); }
 body { margin: 0; font-family: var(--font-manrope), "Segoe UI", Arial, sans-serif; color: var(--charcoal); background: var(--charcoal); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 body.menu-open { overflow: hidden; }
 .page { background: var(--white); position: relative; overflow: clip; }
@@ -27,11 +36,11 @@ a { color: inherit; }
 .link:hover { color: var(--ember-700); text-decoration-color: currentColor; }
 /* On a phone every link is a 44px target, the text itself unchanged. */
 @media (max-width: 499px) { main a.link { display: inline-flex; min-height: 2.75rem; align-items: center; } }
-h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
-h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.05; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; font-family: var(--font-display); }
+h1 { font-size: 2.5rem; font-weight: var(--head-w); line-height: 1.05; }
 @media (min-width: 640px) { h1 { font-size: 3rem; } }
 @media (min-width: 1024px) { h1 { font-size: 3.5rem; } }
-h2 { font-size: 1.75rem; font-weight: 800; }
+h2 { font-size: 1.75rem; font-weight: var(--head-w); }
 @media (min-width: 640px) { h2 { font-size: 2.25rem; } }
 h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
 p { margin: 0; }
@@ -41,13 +50,22 @@ p { margin: 0; }
 .small { font-size: 0.875rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Buttons: one filled ember button per view; the outlined one for the second action. */
+/* Buttons (DEC-400): the primary is solid ember, the ember gradient under the pointer and on keyboard focus; the outline
+   button brightens under the pointer: an ember border on light, a white border with a faint white fill on dark.
+   .big is the larger size the Founder asked for (DEC-394). */
 .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1.25rem; border-radius: 0.5rem; font-size: 0.9375rem; font-weight: 600; text-decoration: none; max-width: 100%; text-align: center; font-family: inherit; cursor: pointer; }
-.btn.primary { background: var(--primary); background-image: var(--primary-gradient); color: var(--white); border: 0; }
+.btn.primary { background: var(--primary); color: var(--white); border: 0; }
+.btn.primary:hover, .btn.primary:focus-visible { background-image: var(--primary-gradient); }
 .btn.primary[data-forward]::after { content: "→"; }
 .btn.secondary { border: 1px solid var(--grey-500); color: var(--charcoal); background: transparent; }
-.btn.secondary:hover { border-color: var(--charcoal); }
+.btn.secondary:hover { border-color: var(--ember-700); }
 .btn.on-dark { border-color: var(--grey-400); color: var(--white); }
+.btn.secondary.on-dark:hover { border-color: var(--white); background: rgb(255 255 255 / 0.1); }
+.btn.big { min-height: 3.25rem; padding: 0 1.75rem; font-size: 1.0625rem; border-radius: 0.625rem; }
+/* Labels typed in sentence case and shown in capitals, so screen readers do not spell them out. */
+.label-caps { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8125rem; font-weight: 700; }
+/* Focus rings: ember on light (5.22:1 on white), white on the dark plates and the chrome (16.5:1 on charcoal). */
+.dark :focus-visible, .topbar :focus-visible, footer.site :focus-visible { outline-color: var(--white); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* The header */
