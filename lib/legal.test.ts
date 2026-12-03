@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { legalDocs, longDate } from "./legal";
+import { CONTENTS_FROM, legalDocs, legalSections, longDate } from "./legal";
+import { markdownToHtml } from "./markdown";
 
 describe("the legal pages", () => {
   it("are the five pages the footer links to, each a draft for legal review", () => {
@@ -24,5 +25,23 @@ describe("the legal pages", () => {
 
   it("writes dates in full", () => {
     expect(longDate("2026-12-02")).toBe("2 December 2026");
+  });
+
+  it("lists a document's sections by the renderer's h2 ids, numbered as the headings are, without tags or entities", () => {
+    const html = markdownToHtml("## 1. Who we are\n\nText.\n\n### A smaller heading\n\n## 2. What *we* collect & why\n\n## Ignova's rights\n");
+    expect(legalSections(html)).toEqual([
+      { id: "1-who-we-are", name: "1. Who we are" },
+      { id: "2-what-we-collect-why", name: "2. What we collect & why" },
+      // The renderer's own id for an apostrophe, unchanged (DEC-402: the ids stay as they are).
+      { id: "ignova-39-s-rights", name: "Ignova's rights" },
+    ]);
+    expect(html).toContain('<h2 id="1-who-we-are">');
+  });
+
+  it("gives every page with two or more sections a contents list: all but the terms of use", () => {
+    const counts = Object.fromEntries(legalDocs().map((d) => [d.slug, legalSections(d.html).length]));
+    expect(CONTENTS_FROM).toBe(2);
+    for (const slug of ["privacy", "cookies", "accessibility", "security"]) expect(counts[slug], slug).toBeGreaterThanOrEqual(CONTENTS_FROM);
+    expect(counts.terms).toBeLessThan(CONTENTS_FROM);
   });
 });
