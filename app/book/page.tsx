@@ -18,7 +18,8 @@ const STAGGER = 110;
 /**
  * Book: the free consultation, booked on Microsoft Bookings by a link (DEC-388; never embedded, so this site sets no
  * cookies for it). The link is required for a launch build (scripts/check-launch.mjs, DEC-392); only a pre-launch build,
- * with no link yet, says to email instead.
+ * with no link yet, says to email instead, with an "Email us for a time" button in the Bookings button's place (the
+ * Product Manager, DEC-402 batch 2).
  *
  * The layout is design b76197b1 (DEC-402 batch 1): the dark hero with no buttons of its own, because the "Choose a time"
  * panel beside it carries the page's one action; the three statement lists on white; then Home's "How we work with you"
@@ -45,13 +46,18 @@ export default function Book() {
                 </a>
               </>
             ) : (
-              <p className="small">
-                Online booking opens soon. Until then, email{" "}
-                <a className="link" href={`mailto:${HELLO_EMAIL}`}>
-                  {HELLO_EMAIL}
-                </a>{" "}
-                and we will send you a time.
-              </p>
+              <>
+                <p className="small">
+                  Online booking opens soon. Until then, email{" "}
+                  <a className="link" href={`mailto:${HELLO_EMAIL}`}>
+                    {HELLO_EMAIL}
+                  </a>{" "}
+                  and we will send you a time.
+                </p>
+                <a className="btn primary" href={`mailto:${HELLO_EMAIL}`}>
+                  Email us for a time
+                </a>
+              </>
             )}
             <p className="small">
               Prefer to write first?{" "}

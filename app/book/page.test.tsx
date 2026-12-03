@@ -29,11 +29,13 @@ describe("Book", () => {
     expect(text(html)).toContain("The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this.");
     expect(html).toMatch(/>Choose a time on Microsoft Bookings<\/a>/);
     expect(html).not.toContain("mailto:");
+    expect(html).not.toContain("Email us for a time");
   });
 
-  it("before launch, with no Bookings link, says to email hello@ignova.co.uk and links nowhere outside the site", async () => {
+  it("before launch, with no Bookings link, says to email hello@ignova.co.uk, with a button for it, and links nowhere outside the site", async () => {
     const html = await render("");
-    expect(html).not.toMatch(/class="btn/);
+    const buttons = [...html.matchAll(/<a [^>]*class="btn [^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[0]);
+    expect(buttons).toEqual(['<a class="btn primary" href="mailto:hello@ignova.co.uk">Email us for a time</a>']);
     expect(html).not.toMatch(/href="https?:/);
     expect(html).toContain('href="mailto:hello@ignova.co.uk"');
     expect(text(html)).toContain("Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time.");

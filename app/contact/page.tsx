@@ -1,59 +1,69 @@
 import type { Metadata } from "next";
-import { seoMetadata } from "~/lib/seo";
 import Link from "next/link";
+import { HeroPanel } from "~/components/hero-panel";
+import { PageMotion } from "~/components/motion";
+import { PageHero } from "~/components/page-hero";
+import { seoMetadata } from "~/lib/seo";
 import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
+import "./contact.css";
 
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/contact/");
 
-/** Contact: the consultation first, then the email addresses (DEC-390 item 5). No form (DEC-207). */
+/**
+ * Contact: the consultation first, then the email addresses (DEC-390 item 5). No form (DEC-207).
+ *
+ * The layout is design 4e3d1101 (DEC-402 batch 2): the dark hero with the consultation only (this is the contact
+ * page, so no "Contact us" beside it), the company-details line and Home's note; the "Write to us" panel beside it,
+ * its address on a line of its own in the display face (design 3292f31c, the UX Consultant's review); then the footer. The one wording change is the Product Manager's: "a call over Teams".
+ */
 export default function Contact() {
   return (
     <main id="main">
-      <section className="wrap hero area aside">
-        <div className="copy">
-          <p className="eyebrow">Contact</p>
-          <h1>Talk to Ignova</h1>
-          <p className="lede">To contact an ITSM consultant, the quickest way is a free consultation: a remote call at a time you choose. Or write to us and we reply by email.</p>
-          <div className="actions">
-            <Link className="btn primary" href="/book/" data-forward>
-              Book a free consultation
-            </Link>
-          </div>
-          <p className="small muted">
+      <PageMotion />
+      <PageHero
+        label="Contact"
+        title="Talk to Ignova"
+        lede="To contact an ITSM consultant, the quickest way is a free consultation: a call over Teams at a time you choose. Or write to us and we reply by email."
+        actions={
+          <Link className="btn primary big" href="/book/" data-forward>
+            Book a free consultation
+          </Link>
+        }
+        extra={
+          <p className="small company-line">
             {"The company's registered name, number and address are on "}
             <Link className="link" href="/company/">
               Company details
             </Link>
             .
           </p>
-        </div>
-        <div className="card stack">
-          <h2 className="h3-size">Write to us</h2>
-          <p className="muted">
-            Email{" "}
-            <a className="link" href={`mailto:${HELLO_EMAIL}`}>
-              {HELLO_EMAIL}
-            </a>
-            .
-          </p>
-          <h3 className="small" style={{ fontWeight: 600 }}>
-            What to include
-          </h3>
-          <ul className="ticks">
-            <li>Your organisation and roughly how many people it employs</li>
-            <li>Which service or process you are asking about</li>
-            <li>Whether you would like a call: we send a booking link</li>
-          </ul>
-          <p className="small muted">
-            Questions about your data go to{" "}
-            <a className="link" href={`mailto:${PRIVACY_EMAIL}`}>
-              {PRIVACY_EMAIL}
-            </a>
-            .
-          </p>
-        </div>
-      </section>
+        }
+        aside={
+          <HeroPanel title="Write to us" className="write">
+            <p className="small">Email</p>
+            <p className="email-line">
+              <a className="email" href={`mailto:${HELLO_EMAIL}`}>
+                {HELLO_EMAIL}
+              </a>
+              .
+            </p>
+            <h3>What to include</h3>
+            <ul>
+              <li>Your organisation and roughly how many people it employs</li>
+              <li>Which service or process you are asking about</li>
+              <li>Whether you would like a call: we send a booking link</li>
+            </ul>
+            <p className="small fine">
+              Questions about your data go to{" "}
+              <a className="link" href={`mailto:${PRIVACY_EMAIL}`}>
+                {PRIVACY_EMAIL}
+              </a>
+              .
+            </p>
+          </HeroPanel>
+        }
+      />
     </main>
   );
 }

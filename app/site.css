@@ -231,28 +231,13 @@ footer.site .legal-note { margin-top: -1.25rem; font-size: 0.75rem; color: var(-
 /* Placeholders the Founder replaces (never invented content) */
 .placeholder { display: grid; place-items: center; text-align: center; gap: 0.5rem; padding: 2rem 1.25rem; border: 2px dashed var(--grey-400); border-radius: 0.75rem; background: var(--grey-50); color: var(--grey-650); font-size: 0.9375rem; }
 
-/* "In short" cards and the Services hub's cards */
-.in-short { display: grid; gap: 0.75rem; align-content: start; }
-.in-short h2 { font-size: 1rem; letter-spacing: 0; }
-.in-short dl { margin: 0; display: grid; gap: 0.75rem; font-size: 0.875rem; }
-.in-short dl div { display: flex; justify-content: space-between; gap: 1rem; }
-.in-short dt { color: var(--site-text); white-space: nowrap; }
-.in-short dd { margin: 0; font-weight: 600; text-align: right; }
+/* The Services hub's cards */
 .card.hub { text-decoration: none; color: inherit; }
 .card.hub:hover { border-color: var(--grey-400); }
 .card.hub .link { font-size: 0.875rem; }
 .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; color: var(--site-text); font-size: 0.9375rem; }
 .ticks li { display: flex; gap: 0.5rem; align-items: start; }
 .ticks li::before { content: "✓"; color: var(--success); font-weight: 700; flex: none; }
-
-/* About: the Founder's photograph, or a placeholder until the Founder adds it */
-.photo { aspect-ratio: 4 / 5; width: 100%; border-radius: 0.75rem; object-fit: cover; display: block; }
-.ph-photo { aspect-ratio: 4 / 5; border: 2px dashed var(--grey-400); border-radius: 0.75rem; background: var(--grey-50); display: grid; place-items: center; color: var(--grey-650); font-size: 0.875rem; text-align: center; padding: 1rem; }
-.profile { display: grid; gap: 0.75rem; }
-.profile .name { font-weight: 800; font-size: 1.125rem; }
-.profile .name span { font-weight: 500; font-size: 0.9375rem; color: var(--site-text); }
-.stack { display: grid; gap: 1rem; align-content: start; }
-.about-copy h2 { font-size: 1.5rem; }
 
 /* Text pages: the legal pages and long text */
 .prose { display: grid; gap: 1rem; max-width: 46rem; color: var(--grey-700); font-size: 1rem; line-height: 1.65; }
