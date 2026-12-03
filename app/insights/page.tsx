@@ -5,6 +5,9 @@ import { Close } from "~/components/close";
 import { ArticleCard, CardGrid } from "~/components/insights/article-card";
 import { InsightsSearch } from "~/components/insights/insights-search";
 import { CategoryChips, EmptyState, JsonLd } from "~/components/insights/parts";
+import { PageMotion } from "~/components/motion";
+import { PageHero } from "~/components/page-hero";
+import { Label, Plate } from "~/components/plates";
 import { categories } from "~/lib/categories";
 import { articles, closeFor, FEED_PATH, featuredArticle, INSIGHTS_PATH, ogImagePath, OG_SIZE, SEARCH_INDEX_PATH } from "~/lib/insights";
 import { blogLd, entryFor, INSIGHTS_TITLE } from "~/lib/insights-pages";
@@ -16,42 +19,31 @@ export const metadata: Metadata = {
   openGraph: { ...seo.openGraph, images: [{ url: ogImagePath("insights"), alt: INSIGHTS_TITLE, ...OG_SIZE }] },
 };
 
-/** The Insights list (round 5): the featured article, then every other, newest first; the search; the categories. */
+const HERO = {
+  label: INSIGHTS_TITLE,
+  title: "Plain advice on IT service management, written to be used",
+  lede: "Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.",
+};
+
+/**
+ * The Insights list (DEC-402 batch 3, design ff533423): the dark hero; then, on grey, the featured article and every
+ * other, newest first, with the search and the categories in the hero's panel; then the close, with the consultation
+ * only. While no article is published the hero has no panel (nothing to search or filter) and the empty state sits
+ * right under it.
+ */
 export default function Insights() {
   const list = articles();
   const lead = featuredArticle(list);
   const rest = list.filter((a) => a !== lead);
   const close = closeFor();
-  const cards = (
-    <>
-      {lead && (
-        <div className="featured-wrap">
-          <p className="eyebrow">Featured</p>
-          <ArticleCard entry={entryFor(lead)} featured byline={lead.author.name} />
-        </div>
-      )}
-      {rest.length > 0 && <CardGrid entries={rest.map(entryFor)} />}
-    </>
-  );
   return (
     <main id="main">
+      <PageMotion />
       <JsonLd data={blogLd(list)} />
-      <section className="wrap hero insights-hero">
-        <div className="copy">
-          <p className="eyebrow">{INSIGHTS_TITLE}</p>
-          <h1>Plain advice on IT service management, written to be used</h1>
-          <p className="lede">
-            Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the
-            Founder.
-          </p>
-        </div>
-      </section>
       {list.length === 0 ? (
         <>
-          <div className="wrap search-head">
-            <CategoryChips list={categories()} />
-          </div>
-          <section className="band grey">
+          <PageHero {...HERO} buttons={false} note={false} />
+          <Plate theme="grey" id="articles">
             <div className="wrap insights-list">
               <EmptyState
                 title="No articles yet"
@@ -64,11 +56,17 @@ export default function Insights() {
                 There are no articles yet. They will appear here when they are published. In the meantime, a free consultation is the quickest way to an answer.
               </EmptyState>
             </div>
-          </section>
+          </Plate>
         </>
       ) : (
-        <InsightsSearch indexPath={SEARCH_INDEX_PATH} chips={<CategoryChips list={categories()} />}>
-          {cards}
+        <InsightsSearch hero={HERO} indexPath={SEARCH_INDEX_PATH} chips={<CategoryChips list={categories()} />}>
+          {lead && (
+            <div className="featured-wrap">
+              <Label>Featured</Label>
+              <ArticleCard entry={entryFor(lead)} featured byline={lead.author.name} />
+            </div>
+          )}
+          {rest.length > 0 && <CardGrid entries={rest.map(entryFor)} />}
           <p className="small muted feed">
             New articles by RSS:{" "}
             <a className="link" href={FEED_PATH}>
@@ -78,7 +76,7 @@ export default function Insights() {
           </p>
         </InsightsSearch>
       )}
-      <Close title={close.title} text={close.text} writeToUs={false} />
+      <Close title={close.title} text={close.text} contactUs={false} />
     </main>
   );
 }

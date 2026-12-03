@@ -43,8 +43,9 @@ export function search(index: SearchEntry[], query: string): SearchEntry[] {
   });
 }
 
-/** The index entry for an article; a card with no picture of its own gets the given fallback. */
-export function searchEntry(a: Article, fallbackImage: string, dateText: string): SearchEntry {
+/** The index entry for an article. A card shows a picture only when the article has one of its own (no stand-in: DEC-402
+ * batch 3, the UX Consultant); then image is its address, otherwise empty. */
+export function searchEntry(a: Article, dateText: string): SearchEntry {
   return {
     href: `/insights/${a.slug}/`,
     title: a.title,
@@ -54,7 +55,7 @@ export function searchEntry(a: Article, fallbackImage: string, dateText: string)
     date: a.date,
     dateText,
     minutes: a.minutes,
-    image: a.image || fallbackImage,
+    image: a.image,
     imageAlt: a.image ? a.imageAlt : "",
     tags: a.tags,
   };

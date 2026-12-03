@@ -44,9 +44,9 @@ describe("the Insights search", () => {
     expect(queryWords(Array.from({ length: 20 }, (_, i) => `w${i}`).join(" "))).toHaveLength(12);
   });
 
-  it("indexes an article with its generated picture when it has none of its own", () => {
+  it("indexes an article with no picture when it has none of its own", () => {
     const a = parseArticle("a.md", article({ tags: ["x"] }), KNOWN);
-    expect(searchEntry(a, "/insights/og/a.png", "1 November 2026")).toEqual({
+    expect(searchEntry(a, "1 November 2026")).toEqual({
       href: "/insights/a/",
       title: "Test article",
       summary: "A test summary.",
@@ -55,11 +55,11 @@ describe("the Insights search", () => {
       date: "2026-11-01",
       dateText: "1 November 2026",
       minutes: 1,
-      image: "/insights/og/a.png",
+      image: "",
       imageAlt: "",
       tags: ["x"],
     });
     const b = parseArticle("b.md", article({ image: "/insights/b.png", image_alt: "B" }), KNOWN);
-    expect(searchEntry(b, "/insights/og/b.png", "")).toMatchObject({ image: "/insights/b.png", imageAlt: "B" });
+    expect(searchEntry(b, "")).toMatchObject({ image: "/insights/b.png", imageAlt: "B" });
   });
 });

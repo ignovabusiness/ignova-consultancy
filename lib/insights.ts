@@ -156,13 +156,14 @@ export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDa
 
 /**
  * The closing band under an article: the general question, or the category's own where the mock-ups give one
- * (round 5). Marketing copy, so DEC-386 allows contractions; these use none.
+ * (round 5). Marketing copy, so DEC-386 allows contractions; these use none. "Over Teams": the Product Manager's tier 1
+ * alignment with Home (DEC-402 batch 3).
  */
-const CLOSE_DEFAULT = { title: "Rather talk it through?", text: "A free, remote 30-minute consultation about the process you have in mind." };
+const CLOSE_DEFAULT = { title: "Rather talk it through?", text: "A free, 30-minute consultation over Teams about the process you have in mind." };
 const CLOSE_BY_CATEGORY: Record<string, { title: string; text: string }> = {
   "joiners-movers-leavers": {
     title: "Is this your leaver process?",
-    text: "A free, remote 30-minute consultation about how it runs in your organisation today. No obligation, no hard sell.",
+    text: "A free, 30-minute consultation over Teams about how it runs in your organisation today. No obligation, no hard sell.",
   },
 };
 export const closeFor = (category?: Pick<Category, "slug">) => (category && CLOSE_BY_CATEGORY[category.slug]) || CLOSE_DEFAULT;

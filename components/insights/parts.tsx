@@ -6,11 +6,14 @@ import { categoryHref } from "~/lib/categories";
 import { INSIGHTS_PATH } from "~/lib/insights";
 import { SITE_URL } from "~/lib/site";
 
-/** The category chips: All, then every category; the current one is filled. */
+/**
+ * The category chips: All, then every category; the current one is filled and marked as the page. Pill links (a
+ * category is a page), in the hero's panel (DEC-402 batch 3).
+ */
 export function CategoryChips({ list, current }: { list: Category[]; current?: string }) {
   return (
     <nav aria-label="Categories">
-      <ul className="chips" role="list">
+      <ul className="chips cat-chips" role="list">
         <li>
           <Link className={current ? "chip" : "chip on"} href={INSIGHTS_PATH} aria-current={current ? undefined : "page"}>
             All
@@ -41,15 +44,18 @@ export function Crumbs({ trail }: { trail: { href?: string; label: string }[] })
   );
 }
 
-/** Nothing to show yet: said plainly, never filled with made-up articles. */
+/**
+ * Nothing to show yet: said plainly, never filled with made-up articles. One left-aligned card with its button inside
+ * (DEC-402 batch 3, the UX Consultant), for the list and a category alike.
+ */
 export function EmptyState({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="empty-state">
       <div className="empty-box" role="status">
         <h2>{title}</h2>
         <p className="muted">{children}</p>
+        {action}
       </div>
-      {action}
     </div>
   );
 }
@@ -67,12 +73,16 @@ export function Avatar({ author, size = "small" }: { author: Author; size?: "sma
   );
 }
 
-/** Share on LinkedIn: a plain link to LinkedIn's own share page (no script, no tracking, DEC-388). */
+/**
+ * Share on LinkedIn: a plain link to LinkedIn's own share page (no script, no tracking, DEC-388), in a new tab, which
+ * the link says to a screen reader. An article has two (the band's and the side column's); the stylesheet shows one at a
+ * time (DEC-402 batch 3).
+ */
 export function ShareOnLinkedIn({ path }: { path: string }) {
   const href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${SITE_URL}${path}`)}`;
   return (
-    <a className="btn secondary share" href={href} rel="noreferrer">
-      Share on LinkedIn
+    <a className="btn secondary share" href={href} target="_blank" rel="noreferrer">
+      Share on LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
     </a>
   );
 }

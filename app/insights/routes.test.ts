@@ -30,7 +30,7 @@ describe("the Insights build output", () => {
   it("builds one page per category, and only the never-listed stand-in while there are no articles", () => {
     expect(categoryParams()).toEqual(categories().map((c) => ({ slug: c.slug })));
     expect(articleParams()).toEqual([{ slug: NO_ARTICLES }]);
-    expect(previewParams()).toEqual([{ image: "insights.png" }, ...categories().map((c) => ({ image: `category-${c.slug}.png` })), { image: "card.png" }]);
+    expect(previewParams()).toEqual([{ image: "insights.png" }, ...categories().map((c) => ({ image: `category-${c.slug}.png` }))]);
   });
 
   it("writes an empty search index and an empty feed", async () => {
