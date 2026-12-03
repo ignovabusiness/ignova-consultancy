@@ -8,10 +8,29 @@ export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligati
  * An inner page's hero (DEC-402): Home's dark dotted hero with the page's label, its heading (smaller than Home's
  * statement, so long titles stay to a few lines), the lede, the two buttons and Home's note, and a second column (a
  * HeroPanel, or a picture where one earns the place). A page whose panel carries its one action (Book) passes
- * buttons={false}.
+ * buttons={false}. A page with other buttons passes them as actions (404: home and services; Contact: Book only),
+ * and a line after the buttons as extra (Contact's company-details line).
  * Styles: .page-hero in app/pages.css.
  */
-export function PageHero({ label, title, lede, aside, buttons = true, note = true }: { label: string; title: string; lede: ReactNode; aside?: ReactNode; buttons?: boolean; note?: boolean }) {
+export function PageHero({
+  label,
+  title,
+  lede,
+  aside,
+  buttons = true,
+  actions,
+  extra,
+  note = true,
+}: {
+  label: string;
+  title: string;
+  lede: ReactNode;
+  aside?: ReactNode;
+  buttons?: boolean;
+  actions?: ReactNode;
+  extra?: ReactNode;
+  note?: boolean;
+}) {
   return (
     <section className="page-hero dark dark-hero">
       <div className="wrap hero-grid">
@@ -23,14 +42,19 @@ export function PageHero({ label, title, lede, aside, buttons = true, note = tru
           {typeof lede === "string" ? <p className="lede">{lede}</p> : lede}
           {buttons && (
             <div className="actions">
-              <Link className="btn primary big" href="/book/" data-forward>
-                Book a free consultation
-              </Link>
-              <Link className="btn secondary big on-dark" href="/contact/">
-                Contact us
-              </Link>
+              {actions ?? (
+                <>
+                  <Link className="btn primary big" href="/book/" data-forward>
+                    Book a free consultation
+                  </Link>
+                  <Link className="btn secondary big on-dark" href="/contact/">
+                    Contact us
+                  </Link>
+                </>
+              )}
             </div>
           )}
+          {extra}
           {note && <p className="note">{HERO_NOTE}</p>}
         </div>
         {aside}
