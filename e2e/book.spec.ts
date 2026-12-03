@@ -37,13 +37,17 @@ for (const viewport of [
   });
 }
 
-test("the hero has no buttons; before launch the panel says to email, and nothing links to a booking site", async ({ page }) => {
+test("the hero has no buttons; before launch the panel says to email, its one button too, and nothing links to a booking site", async ({ page }) => {
   await page.goto(`${REAL}/book/`);
   await expect(page.locator(".page-hero .copy .btn")).toHaveCount(0);
-  await expect(page.locator("main .btn")).toHaveCount(0);
+  const button = page.locator("main .btn");
+  await expect(button).toHaveCount(1);
+  await expect(button).toHaveText("Email us for a time");
+  await expect(button).toHaveAttribute("href", "mailto:hello@ignova.co.uk");
+  await expect(button).toHaveClass(/\bprimary\b/);
   const panel = page.locator("aside.hero-panel");
   await expect(panel).toHaveAccessibleName("Choose a time");
-  await expect(panel.locator('a[href="mailto:hello@ignova.co.uk"]')).toHaveText("hello@ignova.co.uk");
+  await expect(panel.locator('a.link[href="mailto:hello@ignova.co.uk"]')).toHaveText("hello@ignova.co.uk");
   await expect(panel.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact/");
   await expect(panel.getByRole("link", { name: "privacy notice" })).toHaveAttribute("href", "/privacy/");
   expect(await page.locator('main a[href^="http"]').count()).toBe(0);
