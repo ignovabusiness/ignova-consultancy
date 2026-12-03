@@ -15,7 +15,7 @@ for (const p of SEO) {
     if (p.check === "none") return;
     const text =
       p.check === "label"
-        ? await page.locator("main h1").locator("xpath=preceding-sibling::p[contains(@class,'eyebrow')][1]").innerText()
+        ? await page.locator("main h1").locator("xpath=preceding-sibling::p[contains(@class,'eyebrow') or contains(@class,'label-caps')][1]").innerText()
         : await page.locator("main h1").locator("xpath=following::p[1]").innerText();
     expect(carries(text, p.phrase), `"${text}" carries "${p.phrase}"`).toBe(true);
   });
