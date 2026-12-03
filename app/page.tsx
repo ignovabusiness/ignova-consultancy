@@ -97,7 +97,6 @@ export default function Home() {
           </div>
           <div className="cards three">
             <div className="card">
-              <p className="n">JOINERS</p>
               <h3>Joiners, New Hires and Employee Onboarding</h3>
               <p className="muted">
                 Your joiners process gives a new hire their first impression of a company. A new hire without kit or the access they need on day one can create unnecessary stress and give
@@ -108,14 +107,12 @@ export default function Home() {
               </p>
             </div>
             <div className="card">
-              <p className="n">MOVERS</p>
               <h3>Movers</h3>
               <p className="muted">
                 {"One of the most forgotten processes for SMEs is the movers process. Typically, movers will move silently through HR processes and IT will not be made aware. The organisation's global address list then goes out of date, line management reports are no longer correct and most importantly, users retain access to resources that they may no longer need or should have access to. We help businesses understand how they can integrate this process to ensure a smooth transition without effort."}
               </p>
             </div>
             <div className="card">
-              <p className="n">LEAVERS</p>
               <h3>Leavers</h3>
               <p className="muted">
                 {"The leavers process is the most important process for an organisation's security posture. Getting it wrong creates a risk of unauthorised access, and unreturned equipment creates operational waste which negatively impacts budget. Organisations that operate at one site with everyone in the office have a simple leavers process. The employee provides all equipment to their manager or IT on their last day and their access is disabled. But what about complex organisations that operate at multiple sites and employ remote workers? We know that most organisations have challenges with their leavers processes, which is why we specifically help companies work out a process that is best for them using their existing tools and capabilities."}
