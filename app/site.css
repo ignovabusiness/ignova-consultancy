@@ -231,14 +231,6 @@ footer.site .legal-note { margin-top: -1.25rem; font-size: 0.75rem; color: var(-
 /* Placeholders the Founder replaces (never invented content) */
 .placeholder { display: grid; place-items: center; text-align: center; gap: 0.5rem; padding: 2rem 1.25rem; border: 2px dashed var(--grey-400); border-radius: 0.75rem; background: var(--grey-50); color: var(--grey-650); font-size: 0.9375rem; }
 
-/* The Services hub's cards */
-.card.hub { text-decoration: none; color: inherit; }
-.card.hub:hover { border-color: var(--grey-400); }
-.card.hub .link { font-size: 0.875rem; }
-.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; color: var(--site-text); font-size: 0.9375rem; }
-.ticks li { display: flex; gap: 0.5rem; align-items: start; }
-.ticks li::before { content: "✓"; color: var(--success); font-weight: 700; flex: none; }
-
 /* Text pages: the legal pages and long text */
 .prose { display: grid; gap: 1rem; max-width: 46rem; color: var(--grey-700); font-size: 1rem; line-height: 1.65; }
 .prose h2 { font-size: 1.5rem; color: var(--charcoal); margin-top: 1rem; }

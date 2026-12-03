@@ -5,8 +5,7 @@ import { Plate, reveal, WipeHeading } from "./plates";
  * The dark closing plate (DEC-402, as Home's close): a question, a line, the one filled button and, if asked for,
  * "Contact us". Styles: .page-close in app/pages.css.
  */
-export function Close({ title, text, contactUs, writeToUs }: { title: string; text: string; contactUs?: boolean; /** The old name of contactUs, kept for the Insights pages until batch 3. */ writeToUs?: boolean }) {
-  const showContact = contactUs ?? writeToUs ?? true;
+export function Close({ title, text, contactUs = true }: { title: string; text: string; contactUs?: boolean }) {
   return (
     <Plate theme="dark" className="end page-close">
       <div className="wrap close">
@@ -18,7 +17,7 @@ export function Close({ title, text, contactUs, writeToUs }: { title: string; te
           <Link className="btn primary big" href="/book/" data-forward>
             Book a free consultation
           </Link>
-          {showContact && (
+          {contactUs && (
             <Link className="btn secondary big on-dark" href="/contact/">
               Contact us
             </Link>
