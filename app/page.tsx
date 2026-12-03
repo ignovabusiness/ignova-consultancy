@@ -25,7 +25,7 @@ export default function Home() {
       <section className="home-hero dark">
         <div className="wrap hero-grid">
           <div className="copy">
-            <Label>Ignova IT Service Management Consultancy</Label>
+            <Label square={false}>Ignova IT Service Management Consultancy</Label>
             <h1 data-wipe="">
               <span className="w">
                 We help SMEs <span className="ember">take control</span> of their IT services.
@@ -53,6 +53,7 @@ export default function Home() {
         <div className="wrap">
           <Opener
             label="What we do"
+            labelSquare={false}
             heading="More control. Less administration."
             ledes={
               <>

@@ -37,12 +37,12 @@
 .home .plate.chalk { background: var(--ember-50); }
 
 /* A plate's opener: the label and heading, then the ledes; two equal columns from 1024px, the heading always first in
-   the markup. Without ledes the heading keeps the left column. */
+   the markup. Without ledes the heading has the full width, as in the design. */
 .home .opener { display: grid; gap: 0.75rem; margin-bottom: 1.75rem; }
 .home .opener .t { display: grid; gap: 0.75rem; align-content: start; }
 .home .opener h2 { font-size: clamp(2rem, 3.8vw, 3rem); letter-spacing: -0.03em; line-height: 1; }
 .home .ledes { display: grid; gap: 0.75rem; }
-@media (min-width: 1024px) { .home .opener { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; } }
+@media (min-width: 1024px) { .home .opener.has-ledes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; } }
 
 /* What we do: rows under a heavy rule, the label and heading beside the text, out to the plate's edge. */
 .home .rows { display: grid; border-top: 2px solid var(--charcoal); }
