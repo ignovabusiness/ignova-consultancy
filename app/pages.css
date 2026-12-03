@@ -135,9 +135,9 @@
 .read-main .prose ul, .read-main .prose ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
 .read-main .prose li::marker { color: var(--ember-700); }
 .read-main .prose table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.5; display: table; overflow: visible; }
-.read-main .prose th, .read-main .prose td { border: 0; border-top: 1px solid var(--rule); padding: 0.75rem; text-align: left; vertical-align: top; background: none; }
-.read-main .prose th:first-child, .read-main .prose td:first-child { padding-left: 0; }
-.read-main .prose th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-700); border-top: 0; padding-top: 0; }
+/* A grey heading row and a line between the columns, as the mock-up's tables (the Product Manager, after batch 3). */
+.read-main .prose th, .read-main .prose td { border: 1px solid var(--rule); border-bottom: 0; padding: 0.75rem; text-align: left; vertical-align: top; background: none; }
+.read-main .prose th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-700); background: var(--grey-50); padding-top: 0.5rem; padding-bottom: 0.5rem; }
 .read-main .prose tr:last-child td { border-bottom: 1px solid var(--charcoal); }
 /* Up to tablet width each table row is a card, every value under its column's heading (main's BUG-291 layout). */
 @media (max-width: 767px) {
