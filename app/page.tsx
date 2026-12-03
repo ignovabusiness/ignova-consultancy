@@ -104,7 +104,7 @@ export default function Home() {
                 the wrong first impression. A complex or uncoordinated joiners process increases the likelihood of this happening.
               </p>
               <p className="muted">
-                {"We do not believe that subscription-based platforms are the answer to this. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them."}
+                {"A new subscription platform isn't always the answer. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them."}
               </p>
             </div>
             <div className="card">

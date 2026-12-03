@@ -142,7 +142,7 @@ H2 (for screen readers only): Joiners, movers and leavers
 Label: JOINERS
 H3: Joiners, New Hires and Employee Onboarding
 Text: Your joiners process gives a new hire their first impression of a company. A new hire without kit or the access they need on day one can create unnecessary stress and give the wrong first impression. A complex or uncoordinated joiners process increases the likelihood of this happening.
-Text: We do not believe that subscription-based platforms are the answer to this. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them.
+Text: A new subscription platform isn't always the answer. In our experience, the best platforms on the market are only as good as your business's internal processes. We specialise in creating seamless joiner processes that are tailored to your business before considering additional tooling. We can help arrange workshops to understand the process, recommend improvements and help implement them.
 Label: MOVERS
 H3: Movers
 Text: One of the most forgotten processes for SMEs is the movers process. Typically, movers will move silently through HR processes and IT will not be made aware. The organisation's global address list then goes out of date, line management reports are no longer correct and most importantly, users retain access to resources that they may no longer need or should have access to. We help businesses understand how they can integrate this process to ensure a smooth transition without effort.
