@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { pageProgress, SCROLLED_AT } from "~/lib/scroll";
+import { nextCompact, pageProgress } from "~/lib/scroll";
 import { AREAS, areaHref, offeringHref } from "~/lib/services";
 
 const NAV = [
@@ -65,7 +65,7 @@ export function Header() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      root.classList.toggle("scrolled", root.scrollTop > SCROLLED_AT);
+      root.classList.toggle("scrolled", nextCompact(root.classList.contains("scrolled"), root.scrollTop));
       rail.current?.style.setProperty("--p", pageProgress(root.scrollTop, root.scrollHeight, window.innerHeight).toFixed(4));
     };
     const onScroll = () => {

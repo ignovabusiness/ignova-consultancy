@@ -168,6 +168,36 @@ test.describe("the sticky header (DEC-400)", () => {
     });
   }
 
+  test("at the foot of a page that scrolls only a little, the header settles and does not flicker (BUG-294)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${REAL}/company/`);
+    // Scroll ranges of 40px (between the old line at 32px and 32 + 16, as QA found on Company details) and 60px.
+    for (const range of [40, 60]) {
+      await page.evaluate((r) => {
+        document.body.style.paddingBottom = "0px";
+        document.body.style.paddingBottom = `${r - (document.documentElement.scrollHeight - window.innerHeight)}px`;
+        window.scrollTo(0, 0);
+      }, range);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBe(range);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      const changes = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            let n = 0;
+            const watch = new MutationObserver(() => n++);
+            watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+            setTimeout(() => {
+              watch.disconnect();
+              resolve(n);
+            }, 1500);
+          }),
+      );
+      expect(changes, `scroll range ${range}px`).toBe(0);
+    }
+  });
+
   test("an in-page link or Tab never lands under the header", async ({ page }) => {
     await page.goto(`${REAL}/privacy/`);
     await page.mouse.wheel(0, 600);
