@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoOverflow, watch } from "./helpers";
+import { expectNoOverflow, settledHeaderBottom, watch } from "./helpers";
 import { REAL } from "./urls";
 
 // The Services hub and the area pages in the new design (DEC-402 batch 1 part A): the inner hero and its panel, the
@@ -32,9 +32,10 @@ for (const viewport of WIDTHS) {
       for (let i = 0; i < count; i++) {
         const href = (await links.nth(i).getAttribute("href"))!;
         await page.goto(`${REAL}/services/itsm-consultancy/${href}`);
-        const headerBottom = await page.locator("header.topbar").evaluate((h) => h.getBoundingClientRect().bottom);
+        const headerBottom = await settledHeaderBottom(page);
         const top = await page.locator(`${href} h2`).first().evaluate((h) => h.getBoundingClientRect().top);
-        expect(top, href).toBeGreaterThanOrEqual(headerBottom);
+        // 1px tolerance for sub-pixel layout.
+        expect(top, href).toBeGreaterThanOrEqual(headerBottom - 1);
         expect(top, href).toBeLessThan(viewport.height);
       }
     });

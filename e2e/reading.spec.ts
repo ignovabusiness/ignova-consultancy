@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoOverflow, watch } from "./helpers";
+import { expectNoOverflow, settledHeaderBottom, watch } from "./helpers";
 import { REAL } from "./urls";
 
 // The reading pages in the new design (DEC-402 batch 2 part A2, design 4e3d1101): Company details and the legal pages,
@@ -33,9 +33,10 @@ for (const viewport of WIDTHS) {
       expect(await links.count()).toBe(6);
       for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) {
         await page.goto(`${REAL}/privacy/${href}`);
-        const headerBottom = await page.locator("header.topbar").evaluate((h) => h.getBoundingClientRect().bottom);
+        const headerBottom = await settledHeaderBottom(page);
         const top = await page.locator(`h2[id="${href.slice(1)}"]`).evaluate((h) => h.getBoundingClientRect().top);
-        expect(top, href).toBeGreaterThanOrEqual(headerBottom);
+        // 1px tolerance for sub-pixel layout.
+        expect(top, href).toBeGreaterThanOrEqual(headerBottom - 1);
         expect(top, href).toBeLessThan(viewport.height / 2);
       }
     });
