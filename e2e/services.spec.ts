@@ -91,5 +91,19 @@ test.describe("Services, the content", () => {
     await page.goto(`${REAL}/book/`);
     await expect(button).toHaveClass(/secondary/);
     await expect(button).toHaveAttribute("aria-current", "page");
+    // Readable on the dark header: light text, not charcoal.
+    const color = await button.evaluate((b) => getComputedStyle(b).color);
+    expect(color).toBe("rgb(255, 255, 255)");
+  });
+
+  test("on a phone the header's Book button keeps one line, outlined or not", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const button = page.locator("header .right .btn");
+    for (const path of ["/services/", "/book/"]) {
+      await page.goto(`${REAL}${path}`);
+      expect(await button.evaluate((b) => getComputedStyle(b).whiteSpace), path).toBe("nowrap");
+      const height = await button.evaluate((b) => b.getBoundingClientRect().height);
+      expect(height, path).toBeLessThan(48);
+    }
   });
 });
