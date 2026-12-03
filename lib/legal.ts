@@ -31,8 +31,9 @@ export function legalDocs(dir = DIR): LegalDoc[] {
 
 export const legalDoc = (slug: string) => legalDocs().find((d) => d.slug === slug);
 
-/** How many sections a document needs before its page shows "On this page" (design 3292f31c). */
-export const CONTENTS_FROM = 2;
+/** How many sections a document needs before its page shows "On this page": four or more (the Product Manager, DEC-402
+ * batch 3, in place of the mock-up's two). */
+export const CONTENTS_FROM = 4;
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'" };
 

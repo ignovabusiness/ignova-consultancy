@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /**
  * A legal or policy page, from its Markdown file (DEC-402 batch 2): the reading band with the "Draft for legal review"
  * marker until the lawyer step and the date it was last updated, then the document in the reading grid, with "On
- * this page" in the side column when it has two or more sections (before the text on a phone).
+ * this page" in the side column when it has four or more sections (before the text on a phone).
  */
 export default async function LegalPage({ params }: Props) {
   const doc = legalDoc((await params).doc);

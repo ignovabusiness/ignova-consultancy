@@ -4,7 +4,7 @@ import { REAL } from "./urls";
 
 // The reading pages in the new design (DEC-402 batch 2 part A2, design 4e3d1101): Company details and the legal pages,
 // each with the reading band and the reading grid, and the legal pages' contents in the side column when the document
-// has two or more sections (design 3292f31c).
+// has four or more sections (design 3292f31c; the PM's four in place of its two).
 
 const WIDTHS = [
   { width: 1440, height: 900 },
@@ -12,7 +12,7 @@ const WIDTHS = [
   { width: 390, height: 844 },
 ];
 const LEGAL = ["privacy", "cookies", "accessibility", "security", "terms"];
-const WITH_CONTENTS = ["privacy", "cookies", "accessibility", "security"];
+const WITH_CONTENTS = ["privacy", "cookies", "accessibility"];
 
 for (const viewport of WIDTHS) {
   test.describe(`The reading pages at ${viewport.width}px wide`, () => {
@@ -66,7 +66,7 @@ test.describe("The reading pages, the content", () => {
     expect(card).toBeGreaterThan(wrap - 64);
   });
 
-  test("a legal page: the band with the draft marker and the date, contents in the side column from two sections", async ({ page }) => {
+  test("a legal page: the band with the draft marker and the date, contents in the side column from four sections", async ({ page }) => {
     for (const slug of LEGAL) {
       await page.goto(`${REAL}/${slug}/`);
       await expect(page.locator("h1"), slug).toHaveCount(1);

@@ -38,10 +38,10 @@ describe("the legal pages", () => {
     expect(html).toContain('<h2 id="1-who-we-are">');
   });
 
-  it("gives every page with two or more sections a contents list: all but the terms of use", () => {
+  it("gives the pages with four or more sections a contents list: not the security policy (three) or the terms (none)", () => {
     const counts = Object.fromEntries(legalDocs().map((d) => [d.slug, legalSections(d.html).length]));
-    expect(CONTENTS_FROM).toBe(2);
-    for (const slug of ["privacy", "cookies", "accessibility", "security"]) expect(counts[slug], slug).toBeGreaterThanOrEqual(CONTENTS_FROM);
-    expect(counts.terms).toBeLessThan(CONTENTS_FROM);
+    expect(CONTENTS_FROM).toBe(4);
+    for (const slug of ["privacy", "cookies", "accessibility"]) expect(counts[slug], slug).toBeGreaterThanOrEqual(CONTENTS_FROM);
+    for (const slug of ["security", "terms"]) expect(counts[slug], slug).toBeLessThan(CONTENTS_FROM);
   });
 });
