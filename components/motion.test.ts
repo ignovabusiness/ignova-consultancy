@@ -74,7 +74,7 @@ function fakeEnv({ reduce = false, observer = true, tops = [100, 2000, 3000] } =
   return { env, root, items, watched, reducedMotion, enter, fire, jump, runFrames, listeners };
 }
 
-describe("Home motion", () => {
+describe("Page motion", () => {
   it("adds motion and watches every part", () => {
     const f = fakeEnv();
     startMotion(f.env);
@@ -152,7 +152,7 @@ describe("Home motion", () => {
     expect(f.items.every((i) => i.has("in"))).toBe(true);
   });
 
-  it("leaves the page settled and stops listening when Home is left", () => {
+  it("leaves the page settled and stops listening when the page is left", () => {
     const f = fakeEnv();
     const stop = startMotion(f.env);
     stop();

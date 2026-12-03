@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * The pieces of the Home layout (DEC-400 part B, design e6: project/design/consultancy-home/2026-12-03-r7/ on the design
- * branch). Each section is a full-width plate (white, grey, chalk or dark) that opens with a label and a heading, and,
- * where the section has an introduction, the lede paragraphs beside them from 1024px. The styles are in app/home.css.
+ * The pieces of the site's page layout (DEC-400 part B, design e7; shared with every page by DEC-402). Each section is
+ * a full-width plate (white, grey, chalk or dark) that opens with a label and a heading, and, where the section has an
+ * introduction, the lede paragraphs beside them from 1024px. The styles are in app/plates.css.
  *
- * Motion (components/home/motion.tsx) reads three attributes: data-reveal (fades and rises in), data-wipe (a heading
- * wiped in from the left; its text sits in a .w span) and data-draw (the quotation's underline is drawn). Without
- * motion, or before the script runs, they do nothing: the page is its settled state.
+ * Motion (components/motion.tsx, PageMotion) reads three attributes: data-reveal (fades and rises in), data-wipe (a
+ * heading wiped in from the left; its text sits in a .w span) and data-draw (the quotation's underline is drawn).
+ * Without PageMotion on the page, or before its script runs, they do nothing: the page is its settled state.
  */
 
 /** A reveal, optionally after a delay (the cards of a row arrive one after another). */
@@ -15,7 +15,7 @@ export const reveal = (delayMs = 0) => ({ "data-reveal": "", style: delayMs ? ({
 
 export type PlateTheme = "white" | "grey" | "chalk" | "dark";
 
-/** A full-width plate. The dark ones carry the dotted texture; .dark also turns the focus rings white (site.css). */
+/** A full-width plate. The dark ones carry the dotted texture (as does a hero with .dark-hero); .dark also turns the focus rings white (site.css). */
 export function Plate({ theme, id, className, children }: { theme: PlateTheme; id?: string; className?: string; children: ReactNode }) {
   return (
     <section className={["plate", theme, className].filter(Boolean).join(" ")} id={id}>

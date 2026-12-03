@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HomeMotion } from "~/components/home/motion";
-import { HandQuote, HeroPlaceholder, Label, Opener, Plate, reveal } from "~/components/home/parts";
+import { EngagementSteps } from "~/components/engagement-steps";
+import { PageMotion } from "~/components/motion";
+import { HandQuote, HeroPlaceholder, Label, Opener, Plate, reveal } from "~/components/plates";
 import { seoMetadata } from "~/lib/seo";
 import "./home.css";
 
@@ -15,14 +16,14 @@ const STAGGER = 110;
  * Home, in the Founder's own wording of 3 December 2026 (DEC-394), with the PM's spelling and grammar corrections. The
  * Founder's contractions and capitals are kept (DEC-386). The layout is design e7 (DEC-400; round 7's page, e6, which
  * round 8 left unchanged for Home): a dark hero, then full-width plates. Labels are typed in sentence case and shown in
- * capitals by the stylesheet, so screen readers read them as words. Styles: app/home.css; pieces: components/home/.
+ * capitals by the stylesheet, so screen readers read them as words. Styles: app/plates.css (shared) and app/home.css (Home's own layout); pieces: components/plates.tsx.
  */
 export default function Home() {
   return (
     <main id="main" className="home">
-      <HomeMotion />
+      <PageMotion />
 
-      <section className="home-hero dark">
+      <section className="home-hero dark dark-hero">
         <div className="wrap hero-grid">
           <div className="copy">
             <Label square={false}>Ignova IT Service Management Consultancy</Label>
@@ -117,19 +118,7 @@ export default function Home() {
       <Plate theme="chalk" id="work">
         <div className="wrap">
           <Opener heading="How we work with you" />
-          <ol className="steps-even">
-            {STEPS.map((step, i) => (
-              <li className="step-card" key={step.label} {...reveal(i * 120)}>
-                <span className="step-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <Label as="h3" square={false} className="small-label">
-                  {step.label}
-                </Label>
-                <p className="muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <EngagementSteps steps={STEPS} />
           <div className="hourly" {...reveal()}>
             <Label>Hourly consultancy</Label>
             <p className="muted">We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.</p>

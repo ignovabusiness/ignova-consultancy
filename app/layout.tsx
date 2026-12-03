@@ -5,6 +5,7 @@ import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { INDEXABLE, organizationJsonLd, SITE_URL } from "~/lib/site";
 import "./site.css";
+import "./plates.css";
 
 /**
  * The fonts, all served from the site itself (no font service), SIL Open Font Licence (the texts are beside the files):

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** What motion animates (components/home/parts.tsx). */
+/** What motion animates (components/plates.tsx). */
 export const MOTION_TARGETS = "[data-reveal],[data-wipe],[data-draw]";
 
 /** The share of the window's foot the observer ignores (its rootMargin), so the scroll check matches it. */
@@ -25,7 +25,7 @@ export type MotionEnv = {
 };
 
 /**
- * Starts Home's motion and returns what stops it. "motion" goes on <html> only for a reader who has not asked for
+ * Starts a page's motion and returns what stops it. "motion" goes on <html> only for a reader who has not asked for
  * reduced motion and whose browser can tell when something scrolls into view; each target then gets "in" as it enters
  * the window. Asking for reduced motion while the page is open, printing it, or leaving it settles everything at once.
  *
@@ -96,12 +96,13 @@ export function startMotion(env: MotionEnv): () => void {
 }
 
 /**
- * Home's motion (DEC-400 part B, design e7): headings wipe in, cards rise in, the quotation's underline draws, each as it
- * scrolls into view. It is a class on <html>, "motion", added by this component once the page's script runs. Without it
- * (reduced motion, no JavaScript, before the script, or printing) the page is simply its settled state: nothing is
- * hidden. The header's compact state (html.scrolled) and its reading line are the header's own (components/header.tsx).
+ * A page's motion (DEC-400 part B, design e7; shared by DEC-402): headings wipe in, cards rise in, the quotation's
+ * underline draws, each as it scrolls into view. Put it once in a page that uses the plates. It is a class on <html>,
+ * "motion", added by this component once the page's script runs. Without it (reduced motion, no JavaScript, before the
+ * script, or printing) the page is simply its settled state: nothing is hidden. The header's compact state
+ * (html.scrolled) and its reading line are the header's own (components/header.tsx).
  */
-export function HomeMotion() {
+export function PageMotion() {
   useEffect(
     () =>
       startMotion({
