@@ -148,6 +148,20 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     await page.goto(`${SAMPLE}/insights/category/it-strategy-and-leadership/`);
     await expect(page.getByRole("status")).toContainText("No articles in this category yet");
   });
+
+  test("card titles are in the display face, and the breadcrumbs stay in sentence case (design ff533423)", async ({ page }) => {
+    const face = (url: string) => async () => {
+      await page.goto(url);
+      const titles = await page.locator(".art-title").evaluateAll((els) => els.map((e) => getComputedStyle(e).fontFamily));
+      expect(titles.length).toBeGreaterThan(0);
+      for (const f of titles) expect(f).toMatch(/^[^,]*schibsted/i);
+    };
+    await face(`${SAMPLE}/insights/`)();
+    await face(`${SAMPLE}/insights/test-leavers/`)();
+    expect(await page.locator(".crumbs ol").evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
+    await face(`${SAMPLE}/insights/category/joiners-movers-leavers/`)();
+    expect(await page.locator(".crumbs ol").evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
+  });
 });
 
 test.describe("an article on a phone", () => {
