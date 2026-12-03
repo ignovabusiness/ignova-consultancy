@@ -21,7 +21,7 @@
 html.scrolled { --header-now: var(--header-height-scrolled); }
 * { box-sizing: border-box; }
 /* The sticky header covers the top of the window: in-page links and focus land below it (WCAG 2.4.11). */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height-scrolled) + 1rem); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 body { margin: 0; font-family: var(--font-manrope), "Segoe UI", Arial, sans-serif; color: var(--charcoal); background: var(--charcoal); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 body.menu-open { overflow: hidden; }
 .page { background: var(--white); position: relative; overflow: clip; }
