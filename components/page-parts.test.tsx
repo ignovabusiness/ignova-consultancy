@@ -6,6 +6,8 @@ import { KeyValueList } from "./key-value-list";
 import { NumberedOpener } from "./numbered-opener";
 import { PageContents, sectionNumber } from "./page-contents";
 import { HERO_NOTE, PageHero } from "./page-hero";
+import { ReadingBand } from "./reading-band";
+import { ReadingGrid } from "./reading-grid";
 import { StatementList } from "./statement-list";
 import { WidePlaceholder } from "./wide-placeholder";
 
@@ -53,6 +55,23 @@ describe("the inner page hero", () => {
     expect(html).not.toContain('class="actions"');
     expect(html).toContain("<aside>panel</aside>");
   });
+
+  it("takes the page's own buttons in place of the pair, and a line after them before the note", () => {
+    const html = renderToStaticMarkup(<PageHero label="Contact" title="t" lede="l" actions={<span>Home</span>} extra={<p className="x">Line</p>} />);
+    expect(html).toContain('<div class="actions"><span>Home</span></div><p class="x">Line</p><p class="note">');
+    expect(html).not.toContain(">Contact us</a>");
+    const bare = renderToStaticMarkup(<PageHero label="404" title="t" lede="l" buttons={false} actions={<span>Home</span>} note={false} />);
+    expect(bare).not.toContain('class="actions"');
+    expect(bare).not.toContain('class="note"');
+  });
+
+  it("renders a label that is not a string as it is, and no lede paragraph without a lede", () => {
+    const crumbs = <nav aria-label="Breadcrumb" className="crumbs">Crumbs</nav>;
+    const html = renderToStaticMarkup(<PageHero label={crumbs} title="Category" buttons={false} note={false} />);
+    expect(html).toContain('<div class="copy"><nav aria-label="Breadcrumb" class="crumbs">Crumbs</nav><h1');
+    expect(html).not.toContain('class="lede"');
+    expect(renderToStaticMarkup(<PageHero label="L" title="t" lede="" />)).not.toContain('class="lede"');
+  });
 });
 
 describe("the statement list", () => {
@@ -99,5 +118,34 @@ describe("the numbered opener", () => {
 describe("the wide placeholder", () => {
   it("is decoration, hidden from screen readers", () => {
     expect(renderToStaticMarkup(<WidePlaceholder />)).toMatch(/^<div class="ph-wide" aria-hidden="true">/);
+  });
+});
+
+describe("the reading pages' parts", () => {
+  it("the reading band: label, one h1, lede and meta", () => {
+    const html = renderToStaticMarkup(<ReadingBand label="Legal" title="Privacy notice" lede="A lede." meta={<p>Last updated</p>} />);
+    expect(html).toContain('<section class="read-head"><div class="wrap hero-grid"><div class="copy"><p class="label-caps sq-label">Legal</p>');
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toContain('<p class="lede">A lede.</p><div class="meta"><p>Last updated</p></div>');
+  });
+
+  it("the reading grid: the text alone, or with a side column after it, or first in the markup with sideFirst", () => {
+    expect(renderToStaticMarkup(<ReadingGrid>text</ReadingGrid>)).toBe('<div class="read-grid"><div class="read-main">text</div></div>');
+    expect(renderToStaticMarkup(<ReadingGrid side="card">text</ReadingGrid>)).toBe('<div class="read-grid has-side"><div class="read-main">text</div><div class="read-side">card</div></div>');
+    expect(renderToStaticMarkup(<ReadingGrid side="contents" sideFirst>text</ReadingGrid>)).toBe(
+      '<div class="read-grid has-side side-first"><div class="read-side">contents</div><div class="read-main">text</div></div>',
+    );
+  });
+
+  it("the light panel, the facts list and contents without numbers", () => {
+    const panel = renderToStaticMarkup(
+      <HeroPanel title="On this page" light>
+        <PageContents sections={[{ id: "a", name: "A" }]} numbered={false} />
+      </HeroPanel>,
+    );
+    expect(panel).toContain('class="hero-panel light"');
+    expect(panel).not.toContain('class="num"');
+    expect(panel).toContain('href="#a"');
+    expect(renderToStaticMarkup(<KeyValueList items={[["Company number", "17618398"]]} variant="facts" />)).toBe('<dl class="facts"><div><dt>Company number</dt><dd>17618398</dd></div></dl>');
   });
 });

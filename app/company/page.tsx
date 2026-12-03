@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { seoMetadata } from "~/lib/seo";
+import { KeyValueList } from "~/components/key-value-list";
+import { PageMotion } from "~/components/motion";
+import { Plate } from "~/components/plates";
+import { ReadingBand } from "~/components/reading-band";
+import { ReadingGrid } from "~/components/reading-grid";
 import { COMPANY, officeLine } from "~/lib/company";
 import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
 
@@ -7,32 +13,41 @@ import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
 export const metadata: Metadata = seoMetadata("/company/");
 
 /**
- * The details a UK company must show on its website, from lib/company.ts (DEC-396).
+ * The details a UK company must show on its website, from lib/company.ts (DEC-396). The two addresses are mailto
+ * links, with the middle dot between them (design 3292f31c).
  */
-const DETAILS: [string, string][] = [
+const DETAILS: [string, ReactNode][] = [
   ["Company name", COMPANY.name],
   ["Company number", COMPANY.number],
   ["Registered in", COMPANY.registeredIn],
   ["Registered office", officeLine()],
-  ["Contact", `${HELLO_EMAIL} · ${PRIVACY_EMAIL}`],
+  [
+    "Contact",
+    <>
+      <a className="link" href={`mailto:${HELLO_EMAIL}`}>
+        {HELLO_EMAIL}
+      </a>
+      {" · "}
+      <a className="link" href={`mailto:${PRIVACY_EMAIL}`}>
+        {PRIVACY_EMAIL}
+      </a>
+    </>,
+  ],
 ];
 
+/** Company details (DEC-402 batch 2): the reading band, then the five facts as a card across the reading grid. */
 export default function Company() {
   return (
     <main id="main">
-      <article className="wrap text-page">
-        <p className="eyebrow">Company</p>
-        <h1>Company details</h1>
-        <p className="lede">The legal details of the company behind Ignova.</p>
-        <dl className="facts">
-          {DETAILS.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </article>
+      <PageMotion />
+      <ReadingBand label="Company" title="Company details" lede="The legal details of the company behind Ignova." />
+      <Plate theme="white" className="read" id="details">
+        <div className="wrap">
+          <ReadingGrid>
+            <KeyValueList items={DETAILS} variant="facts" />
+          </ReadingGrid>
+        </div>
+      </Plate>
     </main>
   );
 }

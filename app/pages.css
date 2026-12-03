@@ -1,6 +1,6 @@
 /* The inner pages in Home's design (DEC-402, design b76197b1, project/design/consultancy-home/site/): the inner hero
    and its panel, the key-value list, the page contents, the numbered opener, the statement lists, the chip set, the
-   wide placeholder, the hub's rows and the dark close. Imported after plates.css in layout.tsx; the plates, openers,
+   wide placeholder, the hub's rows, the dark close and the reading pages. Imported after plates.css in layout.tsx; the plates, openers,
    rows, steps and motion themselves are in plates.css. */
 
 /* The inner hero: Home's dark dotted hero, its heading one step under Home's statement and capped at 56px, so long
@@ -82,3 +82,78 @@
 .page-close .close .lede { max-width: 40rem; }
 .page-close .close .actions { margin-top: 0.5rem; }
 @media (max-width: 599px) { .page-close .close { text-align: left; justify-items: start; } .page-close .close .actions { justify-content: flex-start; } }
+
+/* The reading pages (DEC-402 batch 2, design 3292f31c): Company details and the legal pages; the article in batch 3. */
+
+/* The reading band: the calmer, lighter page head. Grey, a rule beneath, no dots and no buttons. Positioned, so it
+   covers the page's ember glow (layout.tsx) as the dark heroes do. */
+.read-head { position: relative; background: var(--grey-50); border-bottom: 1px solid var(--rule); padding: 2.5rem 0 2rem; }
+@media (min-width: 1024px) { .read-head { padding: 3.5rem 0 3rem; } }
+.read-head .copy { display: grid; gap: 1rem; max-width: 44rem; align-content: start; min-width: 0; }
+.read-head h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.025em; color: var(--charcoal); }
+.read-head .lede { font-size: 1.125rem; color: var(--grey-700); max-width: 38rem; }
+.read-head .meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+.read-head .meta p { margin: 0; }
+.read-head .muted { color: var(--grey-650); }
+
+/* The plate under the band. */
+.plate.read { padding-top: 2.5rem; padding-bottom: 4rem; }
+@media (min-width: 1024px) { .plate.read { padding-top: 3.5rem; padding-bottom: 6rem; } }
+
+/* The reading grid: the text, and from 1024px an 18rem side column that sticks under the header. Text at about 38rem a
+   line (65 to 75 characters, the UX Consultant, batch 2); tables take the whole column, so the row reaches the edge. */
+.read-grid { display: grid; gap: 2.5rem; align-items: start; }
+.read-grid > * { min-width: 0; width: 100%; }
+/* The side column is placed by grid, not by order, so it may come first in the markup (the contents) and still sit on
+   the right from 1024px. */
+@media (min-width: 1024px) {
+  .read-grid.has-side { grid-template-columns: minmax(0, 1fr) 18rem; gap: 4rem; }
+  .read-grid.has-side > .read-main { grid-column: 1; grid-row: 1; }
+  .read-grid.has-side > .read-side { grid-column: 2; grid-row: 1; }
+  .read-side { position: sticky; top: 5.5rem; display: grid; gap: 1.5rem; }
+}
+.read-side .hero-panel.light { padding: 1.25rem 1.5rem; }
+
+/* The hero panel's light variant, for the contents in the side column: a white card, the links without the decorative
+   numbers (the headings carry their own). */
+.hero-panel.light { background: var(--white); border-color: var(--rule); color: var(--charcoal); }
+.hero-panel.light > h2 { color: var(--ember-700); }
+.hero-panel.light .toc li { border-top-color: var(--rule); }
+.hero-panel.light .toc li:first-child { border-top: 0; }
+.hero-panel.light .toc a { color: var(--charcoal); min-height: 2.75rem; grid-template-columns: minmax(0, 1fr); }
+.hero-panel.light .toc a:hover { text-decoration-color: var(--ember-700); }
+
+/* A document as prose (the Markdown output) in the reading grid. Scoped to .read-main, so an Insights article keeps
+   its own styles until it moves into the grid in batch 3. site.css caps .prose at 46rem; the column decides here. */
+.read-main .prose { max-width: none; display: grid; gap: 1rem; color: var(--grey-700); font-size: 1.0625rem; line-height: 1.65; }
+.read-main .prose > p, .read-main .prose > ul, .read-main .prose > ol, .read-main .prose h2, .read-main .prose h3, .read-main .prose blockquote { max-width: 38rem; }
+.read-main .prose h2 { font-size: 1.5rem; line-height: 1.2; color: var(--charcoal); margin-top: 1.25rem; letter-spacing: -0.015em; }
+.read-main .prose h2:first-child { margin-top: 0; }
+.read-main .prose h3 { font-size: 1.125rem; color: var(--charcoal); margin-top: 0.5rem; }
+.read-main .prose p { margin: 0; }
+.read-main .prose b, .read-main .prose strong { color: var(--charcoal); }
+.read-main .prose ul, .read-main .prose ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.read-main .prose li::marker { color: var(--ember-700); }
+.read-main .prose table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.5; display: table; overflow: visible; }
+.read-main .prose th, .read-main .prose td { border: 0; border-top: 1px solid var(--rule); padding: 0.75rem; text-align: left; vertical-align: top; background: none; }
+.read-main .prose th:first-child, .read-main .prose td:first-child { padding-left: 0; }
+.read-main .prose th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-700); border-top: 0; padding-top: 0; }
+.read-main .prose tr:last-child td { border-bottom: 1px solid var(--charcoal); }
+/* Up to tablet width each table row is a card, every value under its column's heading (main's BUG-291 layout). */
+@media (max-width: 767px) {
+  .read-main .prose table, .read-main .prose tbody, .read-main .prose tr, .read-main .prose td { display: block; width: auto; }
+  .read-main .prose thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+  .read-main .prose tbody { display: grid; gap: 0.75rem; }
+  .read-main .prose tr { border: 1px solid var(--rule); border-radius: 0.5rem; padding: 0.375rem 0; }
+  .read-main .prose td, .read-main .prose td:first-child { border: 0; min-width: 0; padding: 0.5rem 0.875rem; overflow-wrap: anywhere; }
+  .read-main .prose tr:last-child td { border-bottom: 0; }
+  .read-main .prose td::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ember-700); margin-bottom: 0.125rem; }
+}
+
+/* Facts: a labelled list as a card across the reading column, each row padded (Company details). */
+.facts { margin: 0; display: grid; width: 100%; border: 1px solid var(--rule); border-radius: 0 1.25rem 0 0; background: var(--white); }
+.facts div { display: grid; gap: 0.25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--rule); }
+.facts div:first-child { border-top: 0; }
+@media (min-width: 640px) { .facts div { grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; } }
+.facts dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-700); padding-top: 0.25rem; }
+.facts dd { margin: 0; font-size: 1.0625rem; color: var(--charcoal); overflow-wrap: anywhere; }
