@@ -251,12 +251,6 @@ footer.site .legal-note { margin-top: -1.25rem; font-size: 0.75rem; color: var(-
 .text-page { padding-top: 2rem; padding-bottom: 4rem; display: grid; gap: 1.5rem; }
 @media (min-width: 1024px) { .text-page { padding-top: 3.5rem; } }
 .text-page h1 { font-size: clamp(2.25rem, 4vw, 3rem); }
-.facts { margin: 0; display: grid; border: 1px solid var(--rule); border-radius: 0.75rem; overflow: hidden; max-width: 46rem; background: var(--white); }
-.facts div { display: grid; gap: 0.25rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--rule); }
-.facts div:last-child { border-bottom: 0; }
-@media (min-width: 640px) { .facts div { grid-template-columns: 14rem 1fr; gap: 1.5rem; } }
-.facts dt { font-size: 0.875rem; font-weight: 700; }
-.facts dd { margin: 0; font-size: 0.875rem; color: var(--site-text); }
 .h3-size { font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
 /* In running text a link stays inline (WCAG 2.2 exempts links in a sentence from the target size); table words never
    break mid-word: a wide table scrolls inside itself instead. */

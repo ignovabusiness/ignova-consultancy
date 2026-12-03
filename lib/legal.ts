@@ -31,5 +31,24 @@ export function legalDocs(dir = DIR): LegalDoc[] {
 
 export const legalDoc = (slug: string) => legalDocs().find((d) => d.slug === slug);
 
+/** How many sections a document needs before its page shows "On this page" (design 3292f31c). */
+export const CONTENTS_FROM = 2;
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'" };
+
+/**
+ * A document's sections for its "On this page" links: each h2 of the rendered HTML, by the id the Markdown renderer
+ * gave it, its words without tags, numbered as the heading is ("1. Who we are").
+ */
+export function legalSections(html: string): { id: string; name: string }[] {
+  return Array.from(html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g), ([, id, inner]) => ({
+    id,
+    name: inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(#39|amp|lt|gt|quot|apos);/g, (_, e: string) => ENTITIES[e])
+      .trim(),
+  }));
+}
+
 /** A date as people read it in the UK: "2 December 2026". */
 export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

@@ -1,7 +1,12 @@
-/** Terms and their values as a definition list (DEC-402; the Services hub's "In short"). Styles: .kv in app/pages.css. */
-export function KeyValueList({ items }: { items: readonly (readonly [string, string])[] }) {
+import type { ReactNode } from "react";
+
+/**
+ * Terms and their values as a definition list (DEC-402): "kv" in a hero panel (the Services hub's "In short"), "facts"
+ * on a reading page (Company details). Styles: .kv and .facts in app/pages.css.
+ */
+export function KeyValueList({ items, variant = "kv" }: { items: readonly (readonly [string, ReactNode])[]; variant?: "kv" | "facts" }) {
   return (
-    <dl className="kv">
+    <dl className={variant}>
       {items.map(([term, value]) => (
         <div key={term}>
           <dt>{term}</dt>
