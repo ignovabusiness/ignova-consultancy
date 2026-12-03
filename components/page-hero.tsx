@@ -9,7 +9,8 @@ export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligati
  * statement, so long titles stay to a few lines), the lede, the two buttons and Home's note, and a second column (a
  * HeroPanel, or a picture where one earns the place). A page whose panel carries its one action (Book) passes
  * buttons={false}. A page with other buttons passes them as actions (404: home and services; Contact: Book only),
- * and a line after the buttons as extra (Contact's company-details line).
+ * and a line after the buttons as extra (Contact's company-details line). A label that is not a string is rendered as
+ * it is (an Insights category's breadcrumb); with no lede, or an empty one, there is no lede paragraph.
  * Styles: .page-hero in app/pages.css.
  */
 export function PageHero({
@@ -22,9 +23,9 @@ export function PageHero({
   extra,
   note = true,
 }: {
-  label: string;
+  label: ReactNode;
   title: string;
-  lede: ReactNode;
+  lede?: ReactNode;
   aside?: ReactNode;
   buttons?: boolean;
   actions?: ReactNode;
@@ -35,11 +36,11 @@ export function PageHero({
     <section className="page-hero dark dark-hero">
       <div className="wrap hero-grid">
         <div className="copy">
-          <p className="label-caps sq-label">{label}</p>
+          {typeof label === "string" ? <p className="label-caps sq-label">{label}</p> : label}
           <h1 data-wipe="">
             <span className="w">{title}</span>
           </h1>
-          {typeof lede === "string" ? <p className="lede">{lede}</p> : lede}
+          {typeof lede === "string" ? lede && <p className="lede">{lede}</p> : lede}
           {buttons && (
             <div className="actions">
               {actions ?? (
