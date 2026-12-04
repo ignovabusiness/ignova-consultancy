@@ -316,13 +316,16 @@ test.describe("the header's Book button by width (BUG-297)", () => {
         const button = page.locator("header .right .btn");
         await expect(button).toHaveAccessibleName(name);
         // What is painted: the text of the parts not hidden or clipped away.
-        const shown = await button.evaluate((b) =>
-          Array.from(b.querySelectorAll("span"))
-            .filter((s) => s.checkVisibility() && getComputedStyle(s).position !== "absolute")
-            .map((s) => Array.from(s.childNodes).filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(""))
-            .join("")
-            .trim(),
-        );
+        // Text in document order, skipping any text whose element (or an ancestor inside the button) is hidden or clipped
+        // to a visually hidden box; spans may nest ("30-minute" in its nowrap span, BUG-299).
+        const shown = await button.evaluate((b) => {
+          const painted = (el: Element | null): boolean =>
+            !el || el === b || (el.checkVisibility() && getComputedStyle(el).position !== "absolute" && painted(el.parentElement));
+          const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          let text = "";
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) if (painted(n.parentElement)) text += n.textContent;
+          return text.replace(/\s+/g, " ").trim();
+        });
         expect(shown, path).toBe(visible);
         expect(await button.evaluate((b) => b.getBoundingClientRect().height), path).toBeLessThan(48);
         if (width < 1024) {
