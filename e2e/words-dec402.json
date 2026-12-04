@@ -2960,7 +2960,7 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Design and test automations for routing requests, sending reminders and tracking approvals.",
+   "text": "Design and integrate automations for repetitive tasks.",
    "pages": [
     "/services/"
    ]
