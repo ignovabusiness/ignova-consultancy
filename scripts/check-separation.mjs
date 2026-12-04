@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP = new Set(["node_modules", ".next", "out", "coverage", "public/admin"]);
+const SKIP = new Set(["node_modules", ".next", "out", "coverage", "public/admin", ".wrangler"]);
 /** The check's own test names crossings on purpose. */
 const OWN_TEST = "scripts/check-separation.test.mjs";
 const CODE = /\.(ts|tsx|mts|mjs|js|cjs|css|json)$/;

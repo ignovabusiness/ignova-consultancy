@@ -1,4 +1,4 @@
-# Security headers for Cloudflare Pages (DEC-391). Forms may go only to the site itself (the Insights search, a GET). Every page is static. Scripts are the site's own, plus Next's
+# Security headers for Cloudflare Pages (DEC-391), and for Workers static assets under plan B (DEC-406), which read the same file. Forms may go only to the site itself (the Insights search, a GET). Every page is static. Scripts are the site's own, plus Next's
 # inline page data and, once its token is set, Cloudflare's cookie-free statistics beacon. Pages applies every rule
 # whose path matches; "! Name" removes a header an earlier rule set. scripts/headers.test.mjs checks the result.
 /*
@@ -30,6 +30,10 @@
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+# Plan B (DEC-406): the same for every *.workers.dev address (the Worker's own, and each preview or version address,
+# such as <alias>-ignova-consultancy.<account>.workers.dev).
+https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 
 # Which code this deployment was built from (DEC-404): always the current answer, never cached.

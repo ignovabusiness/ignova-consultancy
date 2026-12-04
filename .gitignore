@@ -10,3 +10,6 @@ next-env.d.ts
 .dev.vars
 # Written by the live repository's Release workflow only (DEC-404).
 /release.json
+
+# Wrangler (plan B, DEC-406): local state of `wrangler dev`.
+.wrangler/

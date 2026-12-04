@@ -1,0 +1,28 @@
+// Plan B (DEC-406): the Consultancy Website on Cloudflare Workers with static assets, for when a Pages project cannot
+// be created. The same static build (`npm run build` writes out/) and the same _headers and _redirects files; the
+// editor's two sign-in functions (functions/api/decap/, the Pages version) run here through worker/index.ts.
+// One file for both Workers: production (ignova-consultancy, from the Founder's live repository) and the preview
+// (deployed with --name ignova-consultancy-preview, from the team's repository). Production guide, plan B.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ignova-consultancy",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Next writes every page as <path>/index.html (trailingSlash): it answers at /about/, and /about redirects there.
+    "html_handling": "auto-trailing-slash",
+    // out/404.html, with a 404 status, for any address that is not a page.
+    "not_found_handling": "404-page",
+    // Only the editor's sign-in runs code; every other request is a static file, with _headers and _redirects.
+    "run_worker_first": ["/api/*"]
+  },
+  // The workers.dev address stays on (it is how the preview is reached); _headers keeps it out of search engines.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Settings come from the dashboard (GITHUB_CLIENT_ID, SITE_ORIGIN, and the secret GITHUB_CLIENT_SECRET): a deploy
+  // must never wipe them. No routes here: the Founder attaches the domain in the dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": false }
+}

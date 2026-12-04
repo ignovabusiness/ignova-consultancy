@@ -25,6 +25,11 @@ the site needs a server, except the blog editor's sign-in helper: two Cloudflare
 with their logic in `functions/_lib/decap-oauth.ts`. Their settings are `GITHUB_CLIENT_ID`, `SITE_ORIGIN` and the secret
 `GITHUB_CLIENT_SECRET` (see `.dev.vars.example`).
 
+**Plan B (DEC-406), Cloudflare Workers with static assets**, for when a Pages project cannot be created:
+`wrangler.jsonc` serves the same `out/` with the same `_headers` and `_redirects`, and `worker/index.ts` runs the
+same sign-in code for `/api/*` only. `npx wrangler dev` (after `npm run build`) serves it locally the way Cloudflare
+will. Both hosts keep every `*.pages.dev` and `*.workers.dev` address out of search engines.
+
 The site is not indexed until launch: `robots` in `app/layout.tsx` is switched on as a launch step.
 
 ## Content

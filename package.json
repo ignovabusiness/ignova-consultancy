@@ -37,7 +37,8 @@
     "eslint-config-next": "16.4.6",
     "secretlint": "^13.1.0",
     "typescript": "^5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.171.0"
   },
   "overrides": {
     "trim": "0.0.3"

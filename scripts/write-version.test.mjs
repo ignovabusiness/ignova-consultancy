@@ -13,6 +13,11 @@ describe("version.txt (DEC-404, control (c))", () => {
     expect(versionText({ CF_PAGES_COMMIT_SHA: A })).toBe(`team-commit ${A}\nbuild-commit ${A}\n`);
   });
 
+  it("on Workers Builds (plan B, DEC-406), the commit Cloudflare built comes from WORKERS_CI_COMMIT_SHA", () => {
+    expect(versionText({ WORKERS_CI_COMMIT_SHA: B }, { teamCommit: A })).toBe(`team-commit ${A}\nbuild-commit ${B}\n`);
+    expect(versionText({ WORKERS_CI_COMMIT_SHA: "x", CF_PAGES_COMMIT_SHA: "y" })).toBe("team-commit local\nbuild-commit local\n");
+  });
+
   it("says local outside Cloudflare, and ignores anything that is not a commit ID", () => {
     expect(versionText({})).toBe("team-commit local\nbuild-commit local\n");
     expect(versionText({ CF_PAGES_COMMIT_SHA: "main; rm -rf /" }, { teamCommit: "x" })).toBe("team-commit local\nbuild-commit local\n");
