@@ -56,13 +56,17 @@ export function EngagementSteps({ steps, stagger = 120 }: { steps: readonly Enga
   );
 }
 
-/** The white strip after the steps: consultancy by the hour (07's words, DEC-403 S4). */
-export function HourlyNote() {
+/** The hourly note's words on the Services hub and Book (07's words, DEC-403 S4). */
+export const HOURLY_TEXT =
+  "Consultancy is available on an hourly basis for clients who need ad-hoc advice or small works. The work and expected time commitment are agreed before it begins.";
+
+/** The white strip after the steps: consultancy by the hour. */
+export function HourlyNote({ text = HOURLY_TEXT }: { text?: string }) {
   return (
     <div className="hourly" {...reveal()}>
       <Label>Hourly consultancy</Label>
       <p className="muted">
-        <Keep>Consultancy is available on an hourly basis for clients who need ad-hoc advice or small works. The work and expected time commitment are agreed before it begins.</Keep>
+        <Keep>{text}</Keep>
       </p>
     </div>
   );
@@ -70,15 +74,16 @@ export function HourlyNote() {
 
 /**
  * "How we work with you" as one chalk plate (Home, the Services hub and Book; DEC-402): the heading, the four steps and
- * the hourly note, the same words everywhere. A page may add a label above the heading (the hub's "How it works").
+ * the hourly note. The hub and Book show WORK_STEPS and HOURLY_TEXT; Home passes the Founder's own wording of
+ * 4 December 2026 (no cost lines). A page may add a label above the heading (the hub's "How it works").
  */
-export function HowWeWork({ id, label }: { id?: string; label?: string }) {
+export function HowWeWork({ id, label, steps = WORK_STEPS, hourly = HOURLY_TEXT }: { id?: string; label?: string; steps?: readonly EngagementStep[]; hourly?: string }) {
   return (
     <Plate theme="chalk" id={id}>
       <div className="wrap">
         <Opener label={label} heading="How we work with you" />
-        <EngagementSteps steps={WORK_STEPS} />
-        <HourlyNote />
+        <EngagementSteps steps={steps} />
+        <HourlyNote text={hourly} />
       </div>
     </Plate>
   );
