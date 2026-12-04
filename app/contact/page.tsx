@@ -27,7 +27,9 @@ export default function Contact() {
         lede="To contact an IT Service Management (ITSM) consultant, the quickest way is a free 30-minute consultation: a call over Teams at a time you choose. Or write to us and we reply by email."
         actions={
           <Link className="btn primary big" href="/book/" data-forward>
-            Book a free 30-minute consultation
+            <span>
+              Book a free <span className="nowrap">30-minute</span> consultation
+            </span>
           </Link>
         }
         extra={

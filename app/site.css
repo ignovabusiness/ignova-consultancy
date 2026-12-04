@@ -48,6 +48,8 @@ p { margin: 0; }
 .lede { font-size: 1.125rem; line-height: 1.6; color: var(--site-text); }
 .muted { color: var(--site-text); }
 .small { font-size: 0.875rem; }
+/* Words kept on one line ("30-minute" in the Book buttons, so a wrapped label never breaks at its hyphen). */
+.nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Buttons (DEC-400): the primary is solid ember, the ember gradient under the pointer and on keyboard focus; the outline
