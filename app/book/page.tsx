@@ -40,8 +40,12 @@ export default function Book() {
           <HeroPanel title="Choose a time" className="book">
             {BOOKING_URL ? (
               <>
-                <p className="small">{"The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this."}</p>
-                <a className="btn primary" href={BOOKING_URL} target="_blank" rel="noreferrer" data-forward>
+                <p className="small" id="bookings-note">
+                  {"The calendar opens on Microsoft Bookings, in a new tab. Ignova's website sets no cookies for this."}
+                </p>
+                {/* The UX Consultant's Book check (5 December): the big primary style, like the site's other primary
+                    buttons when they wrap on a phone; the note above says it opens in a new tab. */}
+                <a className="btn primary big" href={BOOKING_URL} target="_blank" rel="noreferrer" aria-describedby="bookings-note" data-forward>
                   Choose a time on Microsoft Bookings
                 </a>
               </>

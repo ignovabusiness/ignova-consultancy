@@ -22,7 +22,9 @@ describe("Book", () => {
     expect(hero).not.toMatch(/class="btn/);
     const buttons = [...html.matchAll(/<a [^>]*class="btn [^"]*"[^>]*>/g)].map((m) => m[0]);
     expect(buttons).toHaveLength(1);
-    expect(buttons[0]).toContain('class="btn primary"');
+    expect(buttons[0]).toContain('class="btn primary big"'); // the UX Consultant's Book check, 5 December
+    expect(buttons[0]).toContain('aria-describedby="bookings-note"');
+    expect(html).toMatch(/<p class="small" id="bookings-note">The calendar opens on Microsoft Bookings, in a new tab\./);
     expect(buttons[0]).toContain(`href="${URL}"`);
     expect(buttons[0]).toContain('target="_blank"');
     expect(buttons[0]).toContain('rel="noreferrer"');
