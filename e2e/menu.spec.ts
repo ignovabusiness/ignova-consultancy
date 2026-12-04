@@ -344,7 +344,7 @@ test.describe("the header's Book button by width (BUG-297)", () => {
 // BUG-298: from 1024 to 1279px the menu is a 2×2 grid; at 768px tall it ran off the bottom of the window. Open, it
 // fits in the window, or scrolls itself so its last link can be reached.
 test.describe("the Services menu in a short window (BUG-298)", () => {
-  for (const [width, height] of [[1024, 768], [1279, 768], [1024, 640]]) {
+  for (const [width, height] of [[1024, 768], [1279, 768], [1280, 800], [1024, 640]]) {
     test(`at ${width}×${height} the open menu fits, or scrolls to its last link`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(`${REAL}/`);
@@ -353,8 +353,9 @@ test.describe("the Services menu in a short window (BUG-298)", () => {
       await expect(menu).toBeVisible();
       const last = menu.getByRole("link").last();
       const fits = await menu.evaluate((m) => m.getBoundingClientRect().bottom <= window.innerHeight);
-      // At 768px tall the tightened 2×2 menu fits as it is (about 640px), with nothing to scroll.
-      if (height === 768) expect(fits).toBe(true);
+      // From 768px tall the menu fits as it is, with nothing to scroll (checked again with the Founder's descriptions,
+      // 4 December 2026, and at 1280×800).
+      if (height >= 768) expect(fits).toBe(true);
       if (!fits) {
         // Otherwise the menu itself scrolls, inside the window.
         expect(await menu.evaluate((m) => m.scrollHeight > m.clientHeight && getComputedStyle(m).overflowY !== "visible")).toBe(true);
