@@ -41,7 +41,7 @@ export type SlotsResponse = { days: SlotDay[] };
  * The meaning of a question the design knows, so the form can give it the design's own words, hint, error, group and
  * autocomplete without knowing Bookings' ids. The function sets it by matching the question's text in Bookings at run
  * time. A question with no key (one added later in Bookings) still works: the form shows its label with a generic
- * hint and error, in an "Other answers" group after the known ones.
+ * hint and error, in an "Other questions" group after the known ones (the Designer's words).
  */
 export const QUESTION_KEYS = ["organisation", "job_title", "sector", "size", "department", "discuss"] as const;
 export type QuestionKey = (typeof QUESTION_KEYS)[number];
