@@ -371,3 +371,24 @@ test.describe("the Services menu in a short window (BUG-298)", () => {
     });
   }
 });
+
+// The UX Consultant's review of 51b85ae (Coulds 2 and 3, the PM's ruling).
+test("from 1280px the four area lists start level, even when an area heading wraps", async ({ page }) => {
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${REAL}/`);
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
+    const tops = await page.locator("#services-menu .mega-col ul").evaluateAll((lists) => lists.map((l) => Math.round(l.getBoundingClientRect().top)));
+    expect(new Set(tops).size, `${width}: ${tops}`).toBe(1);
+  }
+});
+
+test("on a phone each area's label links to its page, as a 44px target", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${REAL}/`);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator("#site-menu summary").click();
+  const groups = await page.locator("#site-menu a.group").evaluateAll((as) => as.map((a) => [a.textContent?.trim(), a.getAttribute("href"), a.getBoundingClientRect().height]));
+  expect(groups.map((g) => g[1])).toEqual(["/services/itsm-consultancy/", "/services/employee-lifecycle-management/", "/services/automation-and-productivity/", "/services/leadership-and-management/"]);
+  for (const g of groups) expect(g[2] as number, String(g[0])).toBeGreaterThanOrEqual(44);
+});

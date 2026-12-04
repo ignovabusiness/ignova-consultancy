@@ -227,7 +227,9 @@ export function Header() {
           </summary>
           {AREAS.map((area) => (
             <div key={area.slug}>
-              <p className="group">{area.name}</p>
+              <Link className="group" href={areaHref(area)} onClick={close}>
+                {area.name}
+              </Link>
               <ul>
                 {area.offerings.map((o) => (
                   <li key={o.id}>
