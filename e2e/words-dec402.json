@@ -2037,13 +2037,6 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Incident, problem, change, request, knowledge, catalogue, transition",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Assessment and health checks",
    "pages": [
     "/services/",
@@ -2052,24 +2045,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "How your IT services run today, and what to change first",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Service desk implementation",
    "pages": [
     "/services/",
     "/services/itsm-consultancy/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Operating model, processes, roles, workflows and reporting",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -2090,24 +2069,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Account creation, access, equipment and IT readiness from day one",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Movers",
    "pages": [
     "/services/",
     "/services/employee-lifecycle-management/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Changes in role, team or responsibilities, with clear records",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -2120,13 +2085,6 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Access removal, equipment recovery and a controlled exit",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Equipment returns",
    "pages": [
     "/services/",
@@ -2135,24 +2093,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Tracked, recovered and recorded, with escalation where needed",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Full lifecycle",
    "pages": [
     "/services/",
     "/services/employee-lifecycle-management/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Joiner, mover and leaver activities connected with equipment",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -2173,24 +2117,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "What could benefit from automation, and what it is worth",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Workflow simplification",
    "pages": [
     "/services/",
     "/services/automation-and-productivity/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Fewer steps, less duplicate data entry, clear ownership",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -2203,13 +2133,6 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Routing, reminders and approvals, designed and tested",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Productivity tool optimisation",
    "pages": [
     "/services/",
@@ -2218,24 +2141,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Forms, shared tasks and reporting in the tools you have",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Handover and ongoing improvement",
    "pages": [
     "/services/",
     "/services/automation-and-productivity/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Documented, owned and measured, so teams see what works",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -2263,39 +2172,10 @@
   },
   {
    "source": "lib/services.ts",
-   "text": "Management capability, decision-making, communication and teams",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
    "text": "Culture assessment",
    "pages": [
     "/services/",
     "/services/leadership-and-management/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "What helps or hinders performance in how people work",
-   "pages": [
-    "/services/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "Business case generation",
-   "pages": [
-    "/services/",
-    "/services/leadership-and-management/"
-   ]
-  },
-  {
-   "source": "lib/services.ts",
-   "text": "The problem, options, costs, benefits and risks, set out for approval",
-   "pages": [
-    "/services/"
    ]
   },
   {
@@ -3006,6 +2886,125 @@
    "text": "The consultancy draws on advanced business management education, ITIL 4 Managing Professional knowledge and formal management and leadership training, supported by practical experience applying ITSM principles and improving operational environments.",
    "pages": [
     "/about/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Clarify how your team handles incidents, requests and changes.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Find out what's working, where delays occur and what to improve first.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Set up a service desk with clear roles, workflows and reporting.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Coordinate accounts, access and equipment for a new starter's first day.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Review which access and equipment someone needs when they change role.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Agree who removes access, closes accounts and follows up on outstanding tasks.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Arrange returns, track outstanding equipment and confirm what's arrived.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Connect HR, IT and line managers from new hire to final equipment return.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Identify repetitive tasks worth automating and decide where to start.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Remove unnecessary steps and stop teams entering the same information twice.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Design and test automations for routing requests, sending reminders and tracking approvals.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Make better use of your existing tools for forms, shared tasks and reporting.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Give your team the guidance to maintain workflows and measure time saved.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Work through team priorities, difficult conversations and decisions with a coach.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Understand how people work together and what gets in their way.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Set out the options, costs, benefits and risks before asking for approval.",
+   "pages": [
+    "/services/"
+   ]
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Business case development",
+   "pages": [
+    "/services/"
    ]
   }
  ],
@@ -3831,6 +3830,143 @@
     "/about/"
    ],
    "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Incident, problem, change, request, knowledge, catalogue, transition",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "How your IT services run today, and what to change first",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Operating model, processes, roles, workflows and reporting",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Account creation, access, equipment and IT readiness from day one",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Changes in role, team or responsibilities, with clear records",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Access removal, equipment recovery and a controlled exit",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Tracked, recovered and recorded, with escalation where needed",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Joiner, mover and leaver activities connected with equipment",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "What could benefit from automation, and what it is worth",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Fewer steps, less duplicate data entry, clear ownership",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Routing, reminders and approvals, designed and tested",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Forms, shared tasks and reporting in the tools you have",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Documented, owned and measured, so teams see what works",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Management capability, decision-making, communication and teams",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "What helps or hinders performance in how people work",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "Business case generation",
+   "pages": [
+    "/services/",
+    "/services/leadership-and-management/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "lib/services.ts",
+   "text": "The problem, options, costs, benefits and risks, set out for approval",
+   "pages": [
+    "/services/"
+   ],
+   "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
   }
  ]
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { type EngagementStep, HowWeWork } from "~/components/engagement-steps";
+import { HowWeWork, WORK_STEPS } from "~/components/engagement-steps";
 import { PageMotion } from "~/components/motion";
 import { HandQuote, HeroPlaceholder, Label, Opener, Plate, reveal } from "~/components/plates";
 import { seoMetadata } from "~/lib/seo";
@@ -115,7 +115,7 @@ export default function Home() {
         </div>
       </Plate>
 
-      <HowWeWork id="work" steps={HOME_STEPS} hourly={HOURLY} />
+      <HowWeWork id="work" steps={WORK_STEPS.map(({ label, text }) => ({ label, text }))} />
 
       <Plate theme="white" id="do">
         <div className="wrap">
@@ -216,29 +216,6 @@ const JML = [
     text: "Confirm what needs to come back and give the employee a practical way to return it. Agree who will follow up if collection falls through and who will confirm the equipment has arrived.",
   },
 ];
-
-/** How we work with you, in Home's own words (the Services hub and Book keep WORK_STEPS); no cost lines. */
-const HOME_STEPS: readonly EngagementStep[] = [
-  {
-    label: "Engage",
-    text: "Choose a time for a free 30-minute Teams consultation. Tell us what's happening and what you'd like to improve. If the conversation answers your question, we can leave it there.",
-  },
-  {
-    label: "Discover",
-    text: "If a closer look would help, we'll offer a free one-hour discovery session to explore one piece of work. If you'd like to proceed, we'll send you a high-level Statement of Work within five working days of that session. It sets out the proposed scope, timings and estimated cost for you to review.",
-  },
-  {
-    label: "Delivery",
-    text: "Once the Statement of Work is agreed and signed, we work with your team on the agreed activities. We keep you informed about progress and discuss any proposed changes to the scope with you.",
-  },
-  {
-    label: "Improvement",
-    text: "At the end of the engagement, we summarise what we found, hand over the agreed work and set out any further improvements for you to consider.",
-  },
-];
-
-const HOURLY =
-  "If you need advice on a specific question or help with a small piece of work, consultancy is available by the hour. We agree the work and expected time with you before we start.";
 
 /** How we help your team make a change: Design, Advise and Empower. */
 const HOW = [
