@@ -80,6 +80,7 @@ export default async function AreaPage({ params }: Props) {
 
       {content.bands?.map((b) => (
         <Plate theme="chalk" id={b.id} key={b.id}>
+          {b.oldId && <span id={b.oldId} className="old-anchor" />}
           <div className="wrap">
             <Opener
               label={b.eyebrow}

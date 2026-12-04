@@ -10,7 +10,8 @@ export type CardBlock = { title: string; points: string[] };
  * still answered, so a link to the old address and section (redirected, with its #section) lands on it.
  */
 export type Section = { id: string; lede: string; more?: string; cards: [CardBlock, CardBlock]; chips?: { label: string; items: string[] }; draft?: boolean; oldId?: string };
-export type Band = { id: string; eyebrow: string; title: string; ledes: string[]; steps?: { title: string; text: string }[] };
+/** oldId: as a section's (a removed section's id, still answered here). */
+export type Band = { id: string; eyebrow: string; title: string; ledes: string[]; steps?: { title: string; text: string }[]; oldId?: string };
 export type AreaContent = {
   slug: string;
   title: string;
@@ -61,6 +62,8 @@ export const AREA_CONTENT: AreaContent[] = [
     bands: [
       {
         id: "platforms",
+        // The removed Platform optimisation section (DEC-403): its old links land on the platforms band.
+        oldId: "platform-optimisation",
         eyebrow: "Platforms",
         title: "Platforms we have hands-on experience with",
         ledes: ["Jira Service Management, Zendesk and Freshservice. We work with whichever service management platform you already have, and advise independently when you are choosing one."],

@@ -63,3 +63,11 @@ test("nothing on the site links to an old address, and the sitemap lists only th
     expect(hrefs.filter((h) => /joiners-movers-leavers|it-strategy-and-leadership/.test(h)), path).toEqual([]);
   }
 });
+
+test("the removed Platform optimisation section's link lands on ITSM Consultancy's platforms band (DEC-403, the UX Could)", async ({ page }) => {
+  await page.goto(`${REAL}/services/itsm-consultancy/#platform-optimisation`);
+  const headerBottom = await settledHeaderBottom(page);
+  const top = await page.locator("#platforms h2").evaluate((h) => h.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(headerBottom - 1);
+  expect(top).toBeLessThan(450);
+});
