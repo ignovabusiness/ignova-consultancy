@@ -56,6 +56,7 @@ describe("About", () => {
     const foundations = founder.indexOf("The consultancy draws on advanced business management education");
     expect(foundations).toBeGreaterThan(founder.indexOf("Areas of expertise"));
     expect(foundations).toBeLessThan(founder.indexOf("Qualifications"));
-    expect([...html.matchAll(/<a [^>]*class="btn primary[^"]*"[^>]*>([^<]+)<\/a>/g)].at(-1)![1]).toBe("Book a free 30-minute consultation");
+    // The label as people read it ("30-minute" sits in a nowrap span, BUG-299).
+    expect([...html.matchAll(/<a [^>]*class="btn primary[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].at(-1)![1].replace(/<[^>]+>/g, "")).toBe("Book a free 30-minute consultation");
   });
 });
