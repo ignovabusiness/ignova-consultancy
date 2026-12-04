@@ -38,12 +38,22 @@ export type SlotDay = { date: string; label: string; times: Slot[] };
 export type SlotsResponse = { days: SlotDay[] };
 
 /**
+ * The meaning of a question the design knows, so the form can give it the design's own words, hint, error, group and
+ * autocomplete without knowing Bookings' ids. The function sets it by matching the question's text in Bookings at run
+ * time. A question with no key (one added later in Bookings) still works: the form shows its label with a generic
+ * hint and error, in an "Other answers" group after the known ones.
+ */
+export const QUESTION_KEYS = ["organisation", "job_title", "sector", "size", "department", "discuss"] as const;
+export type QuestionKey = (typeof QUESTION_KEYS)[number];
+
+/**
  * A booking question, as Bookings holds it. `choices` is present (and non-empty) only when `type` is "choice".
  * `multiline` is true for a text question answered in a text area (line breaks allowed); false for a single line, and
  * always false for a choice. Bookings' own question types do not say, so the function decides and the form follows.
  */
 export type Question = {
   id: string;
+  key?: QuestionKey;
   label: string;
   type: "text" | "choice";
   required: boolean;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { invalidFields, showsFallback, ukBookingLabel, ukIso, ukOffset } from "./booking-contract";
+import { QUESTION_KEYS, invalidFields, showsFallback, ukBookingLabel, ukIso, ukOffset } from "./booking-contract";
 import { FAKE_QUESTIONS, createFakeBookingApi, fakeDays } from "./booking-fake";
 
 const good = () => ({
@@ -49,6 +49,9 @@ describe("invalidFields", () => {
 });
 
 describe("the fake", () => {
+  it("gives each known question its own key, once", () => {
+    expect(FAKE_QUESTIONS.map((q) => q.key).sort()).toEqual([...QUESTION_KEYS].sort());
+  });
   const now = () => new Date("2026-12-07T08:00:00Z"); // Monday 7 December
   const get = (api: ReturnType<typeof createFakeBookingApi>, path: string) => api(new Request(`http://localhost${path}`));
   const post = (api: ReturnType<typeof createFakeBookingApi>, body: unknown) =>
