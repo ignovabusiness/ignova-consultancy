@@ -120,6 +120,8 @@ html.scrolled .topbar .rail { display: block; }
 /* The menu sits inside the main navigation (for the Tab order) but takes none of its text settings. */
 .mega { font-size: 1rem; font-weight: 400; white-space: normal; color: var(--charcoal); position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-shadow: 0 24px 48px -24px rgb(28 31 36 / 0.3); z-index: 3; }
 .mega[hidden] { display: none; }
+/* BUG-298 guard: a window shorter than the menu scrolls the menu, not the page, so its last row is always reachable. */
+.mega { max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 1023px) { .mega { display: none; } }
 .mega .wrap { display: block; min-height: 0; padding-top: 1.5rem; padding-bottom: 1.25rem; }
 .mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
@@ -133,6 +135,13 @@ html.scrolled .topbar .rail { display: block; }
 .mega-col li a b { font-size: 0.875rem; font-weight: 700; }
 .mega-col li a span { font-size: 0.75rem; color: var(--site-text); line-height: 1.35; }
 .mega-foot { display: flex; gap: 1.5rem; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.875rem; }
+/* BUG-298 (the Designer's pick): in the 2×2 grid two rows hold a five-offering column, so the spacing tightens there
+   (about 640px tall, inside a 1024×768 window); the links stay 47px, over the 44px target. From 1280px nothing changes. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mega .wrap { padding-bottom: 1rem; }
+  .mega-cat { margin-bottom: 0.375rem; }
+  .mega-col li a { padding: 0.25rem 0.5rem; }
+}
 
 /* The phone menu: a full-width sheet under the header that scrolls on its own */
 .sheet-menu { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - var(--header-now)); color: var(--charcoal); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 0.25rem; padding: 0.5rem; border: 1px solid var(--rule); border-radius: 0 0 0.75rem 0.75rem; background: var(--white); box-shadow: 0 16px 48px -20px rgb(28 31 36 / 0.35); z-index: 3; }

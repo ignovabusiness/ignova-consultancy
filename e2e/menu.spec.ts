@@ -337,3 +337,33 @@ test.describe("the header's Book button by width (BUG-297)", () => {
     });
   }
 });
+
+// BUG-298: from 1024 to 1279px the menu is a 2×2 grid; at 768px tall it ran off the bottom of the window. Open, it
+// fits in the window, or scrolls itself so its last link can be reached.
+test.describe("the Services menu in a short window (BUG-298)", () => {
+  for (const [width, height] of [[1024, 768], [1279, 768], [1024, 640]]) {
+    test(`at ${width}×${height} the open menu fits, or scrolls to its last link`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${REAL}/`);
+      await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
+      const menu = page.locator("#services-menu");
+      await expect(menu).toBeVisible();
+      const last = menu.getByRole("link").last();
+      const fits = await menu.evaluate((m) => m.getBoundingClientRect().bottom <= window.innerHeight);
+      // At 768px tall the tightened 2×2 menu fits as it is (about 640px), with nothing to scroll.
+      if (height === 768) expect(fits).toBe(true);
+      if (!fits) {
+        // Otherwise the menu itself scrolls, inside the window.
+        expect(await menu.evaluate((m) => m.scrollHeight > m.clientHeight && getComputedStyle(m).overflowY !== "visible")).toBe(true);
+        expect(await menu.evaluate((m) => m.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
+      }
+      // Tab to the last link (as a keyboard user would): it comes on to the screen, by scrolling the menu, not the page.
+      await last.focus();
+      await expect(last).toBeInViewport();
+      const box = (await last.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      if (!fits) expect(await menu.evaluate((m) => m.scrollTop)).toBeGreaterThan(0);
+    });
+  }
+});
