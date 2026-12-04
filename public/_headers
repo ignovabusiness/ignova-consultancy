@@ -31,3 +31,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Which code this deployment was built from (DEC-404): always the current answer, never cached.
+/version.txt
+  Cache-Control: no-store

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -30,5 +31,20 @@ describe("go-live preparation (DEC-404)", () => {
     const pkg = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
     expect(pkg.scripts.prepare).toBe("node scripts/install-hooks.mjs");
     expect(readFileSync(path.join(ROOT, ".githooks", "pre-commit"), "utf8")).toContain("secretlint --maskSecrets");
+  });
+
+  it("the pre-push hook refuses any push towards production, and lets the team push main", () => {
+    const hook = path.join(ROOT, ".githooks", "pre-push");
+    const push = (remote, url, line) => {
+      try {
+        execFileSync("sh", [hook, remote, url], { input: `${line}\n`, stdio: ["pipe", "pipe", "pipe"] });
+        return 0;
+      } catch (e) {
+        return e.status;
+      }
+    };
+    expect(push("origin", "git@github-consultancy:owner/ignova-consultancy.git", "refs/heads/main a refs/heads/main b")).toBe(0);
+    expect(push("origin", "git@github-consultancy:owner/ignova-consultancy.git", "HEAD a refs/heads/live b")).toBe(1);
+    expect(push("x", "https://github.com/owner/ignova-consultancy-live.git", "refs/heads/main a refs/heads/main b")).toBe(1);
   });
 });
