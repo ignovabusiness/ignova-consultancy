@@ -3,7 +3,8 @@
  * each area page's "On this page" links and section ids, and the sitemap. Each offering is a section of its area page,
  * so its address is the area page plus the section id; ids are fixed here, so links survive rewording. The menu's
  * one-line summaries are the Founder's wording of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md), word for word;
- * "Business case development" by the PM's ruling (03 Messaging).
+ * "Business case development" by the PM's ruling (03 Messaging); "Design and integrate automations for repetitive tasks."
+ * by the Founder's change of 4 December. The menu has no arrows (the Founder).
  */
 export type Offering = { id: string; name: string; summary: string };
 /** headline: the area's one line on the Services hub. */
@@ -39,7 +40,7 @@ export const AREAS: Area[] = [
     offerings: [
       { id: "automation-recommendations", name: "Automation recommendations", summary: "Identify repetitive tasks worth automating and decide where to start." },
       { id: "workflow-simplification", name: "Workflow simplification", summary: "Remove unnecessary steps and stop teams entering the same information twice." },
-      { id: "automation-design", name: "Automation design and rollout", summary: "Design and test automations for routing requests, sending reminders and tracking approvals." },
+      { id: "automation-design", name: "Automation design and rollout", summary: "Design and integrate automations for repetitive tasks." },
       { id: "productivity-tools", name: "Productivity tool optimisation", summary: "Make better use of your existing tools for forms, shared tasks and reporting." },
       { id: "handover", name: "Handover and ongoing improvement", summary: "Give your team the guidance to maintain workflows and measure time saved." },
     ],

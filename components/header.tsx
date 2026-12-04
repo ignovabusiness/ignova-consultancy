@@ -159,8 +159,7 @@ export function Header() {
                 {AREAS.map((area) => (
                   <div className="mega-col" key={area.slug}>
                     <Link className="mega-cat" href={areaHref(area)} onClick={close}>
-                      {/* The arrow stays with the last word: at 1280px "Employee Lifecycle Management" fills its column. */}
-                      {area.name}{"\u00a0→"}
+                      {area.name}
                     </Link>
                     <ul>
                       {area.offerings.map((o) => (
@@ -177,10 +176,10 @@ export function Header() {
               </div>
               <div className="mega-foot">
                 <Link className="link" href="/services/" onClick={close}>
-                  Explore all services →
+                  Explore all services
                 </Link>
                 <Link className="link" href="/book/" onClick={close}>
-                  <Keep>Book a free 30-minute consultation</Keep> →
+                  <Keep>Book a free 30-minute consultation</Keep>
                 </Link>
               </div>
             </div>
@@ -242,7 +241,7 @@ export function Header() {
             </div>
           ))}
           <Link className="all" href="/services/" onClick={close}>
-            Explore all services →
+            Explore all services
           </Link>
         </details>
         {NAV.map((n) => (

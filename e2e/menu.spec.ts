@@ -58,7 +58,7 @@ test.describe("the Services menu (desktop)", () => {
   test("a link in it goes to the page and closes it", async ({ page }) => {
     await page.goto(`${REAL}/`);
     await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
-    await page.locator("#services-menu").getByRole("link", { name: "All services →" }).click();
+    await page.locator("#services-menu").getByRole("link", { name: "Explore all services" }).click();
     await expect(page).toHaveURL(`${REAL}/services/`);
     await expect(page.locator("#services-menu")).toBeHidden();
   });
@@ -79,9 +79,9 @@ test.describe("the phone menu sheet", () => {
     await expect(sheet).toBeVisible();
     await expect(page.locator("body")).toHaveClass(/menu-open/);
     const services = sheet.locator("details");
-    await expect(services.getByRole("link", { name: "All services →" })).toBeHidden();
+    await expect(services.getByRole("link", { name: "Explore all services" })).toBeHidden();
     await services.locator("summary").click();
-    await expect(services.getByRole("link", { name: "All services →" })).toBeVisible();
+    await expect(services.getByRole("link", { name: "Explore all services" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     await expect(button).toBeFocused();
