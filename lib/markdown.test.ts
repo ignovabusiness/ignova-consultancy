@@ -42,3 +42,12 @@ describe("plainWords", () => {
     expect(plainWords("## A heading\n\nSome [linked text](https://x.y) and ![alt](/a.png) **bold**.")).toEqual(["A", "heading", "Some", "linked", "text", "and", "bold"]);
   });
 });
+
+describe("compound numbers in Markdown (BUG-300)", () => {
+  it("keeps them on one line in articles and the legal pages, with the text unchanged", () => {
+    const html = markdownToHtml("A free 30-minute call, then a [60-minute session](/book/).\n");
+    expect(html).toContain('A free <span class="nowrap">30-minute</span> call');
+    expect(html).toContain('href="/book/"><span class="nowrap">60-minute</span> session</a>');
+    expect(html.replace(/<[^>]+>/g, "").trim()).toBe("A free 30-minute call, then a 60-minute session.");
+  });
+});

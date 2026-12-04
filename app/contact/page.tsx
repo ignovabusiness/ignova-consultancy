@@ -6,6 +6,7 @@ import { PageHero } from "~/components/page-hero";
 import { seoMetadata } from "~/lib/seo";
 import { HELLO_EMAIL, PRIVACY_EMAIL } from "~/lib/site";
 import "./contact.css";
+import { Keep } from "~/components/keep";
 
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/contact/");
@@ -28,7 +29,7 @@ export default function Contact() {
         actions={
           <Link className="btn primary big" href="/book/" data-forward>
             <span>
-              Book a free <span className="nowrap">30-minute</span> consultation
+              <Keep>Book a free 30-minute consultation</Keep>
             </span>
           </Link>
         }

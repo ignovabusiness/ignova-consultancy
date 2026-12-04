@@ -13,6 +13,7 @@ import { Opener, Plate } from "~/components/plates";
 import { StatementList } from "~/components/statement-list";
 import { AREA_CONTENT, areaContent } from "~/lib/area-content";
 import { areaBySlug } from "~/lib/services";
+import { keepTogether } from "~/components/keep";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => AREA_CONTENT.map((a) => ({ area: a.slug }));
@@ -61,8 +62,8 @@ export default async function AreaPage({ params }: Props) {
               heading={name(s.id)}
               ledes={
                 <>
-                  <p className="lede">{s.lede}</p>
-                  {s.more && <p>{s.more}</p>}
+                  <p className="lede">{keepTogether(s.lede)}</p>
+                  {s.more && <p>{keepTogether(s.more)}</p>}
                 </>
               }
             />
@@ -88,7 +89,7 @@ export default async function AreaPage({ params }: Props) {
               heading={b.title}
               ledes={b.ledes.map((l) => (
                 <p className="lede" key={l}>
-                  {l}
+                  {keepTogether(l)}
                 </p>
               ))}
             />

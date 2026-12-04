@@ -5,6 +5,7 @@ import { PageMotion } from "~/components/motion";
 import { HandQuote, HeroPlaceholder, Label, Opener, Plate, reveal } from "~/components/plates";
 import { seoMetadata } from "~/lib/seo";
 import "./home.css";
+import { Keep } from "~/components/keep";
 
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/");
@@ -40,14 +41,16 @@ export default function Home() {
             <div className="actions">
               <Link className="btn primary big" href="/book/" data-forward>
                 <span>
-                  Book a free <span className="nowrap">30-minute</span> consultation
+                  <Keep>Book a free 30-minute consultation</Keep>
                 </span>
               </Link>
               <Link className="btn secondary big on-dark" href="/services/">
                 Explore our services
               </Link>
             </div>
-            <p className="note">A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.</p>
+            <p className="note">
+              <Keep>A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.</Keep>
+            </p>
           </div>
           <HeroPlaceholder />
         </div>
@@ -196,12 +199,12 @@ export default function Home() {
             {"Let's talk about making them better."}
           </p>
           <p className="lede" {...reveal()}>
-            A free, remote 30-minute consultation. No obligation. No sales push. Just a straightforward conversation about your business and how Ignova could help.
+            <Keep>A free, remote 30-minute consultation. No obligation. No sales push. Just a straightforward conversation about your business and how Ignova could help.</Keep>
           </p>
           <div className="actions">
             <Link className="btn primary big" href="/book/" data-forward>
               <span>
-                Book a free <span className="nowrap">30-minute</span> consultation
+                <Keep>Book a free 30-minute consultation</Keep>
               </span>
             </Link>
             <Link className="btn secondary big on-dark" href="/contact/">

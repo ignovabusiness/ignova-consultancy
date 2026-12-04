@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Plate, reveal, WipeHeading } from "./plates";
+import { Keep, keepTogether } from "./keep";
 
 /**
  * The dark closing plate (DEC-402, as Home's close): a question, a line, the one filled button and, if asked for,
@@ -11,12 +12,12 @@ export function Close({ title, text, contactUs = true }: { title: string; text: 
       <div className="wrap close">
         <WipeHeading>{title}</WipeHeading>
         <p className="lede" {...reveal()}>
-          {text}
+          {keepTogether(text)}
         </p>
         <div className="actions">
           <Link className="btn primary big" href="/book/" data-forward>
             <span>
-              Book a free <span className="nowrap">30-minute</span> consultation
+              <Keep>Book a free 30-minute consultation</Keep>
             </span>
           </Link>
           {contactUs && (

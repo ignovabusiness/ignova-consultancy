@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Label, reveal } from "./plates";
+import { keepNode } from "./keep";
 
 /**
  * A statement list (DEC-402): a label with the ember square (an h3, or an h2 with level={2} where the labels head the page's sections, as on Book; sentence case shown in capitals) over a list of
@@ -12,7 +13,7 @@ export function StatementList({ label, points, delayMs = 0, level = 3 }: { label
       <Label as={level === 2 ? "h2" : "h3"}>{label}</Label>
       <ul>
         {points.map((p, i) => (
-          <li key={i}>{p}</li>
+          <li key={i}>{keepNode(p)}</li>
         ))}
       </ul>
     </div>

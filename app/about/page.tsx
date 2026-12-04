@@ -8,6 +8,7 @@ import { PageHero } from "~/components/page-hero";
 import { Opener, Plate } from "~/components/plates";
 import { founder } from "~/lib/authors";
 import { seoMetadata } from "~/lib/seo";
+import { Keep } from "~/components/keep";
 
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/about/");
@@ -60,7 +61,9 @@ export default function About() {
               Alongside ITSM, Ignova provides leadership and management consultancy to help businesses develop management capability, understand their working culture and make
               better-informed decisions.
             </p>
-            <p className="lede">We work remotely with UK businesses during UK working hours, starting with a free 30-minute conversation.</p>
+            <p className="lede">
+              <Keep>We work remotely with UK businesses during UK working hours, starting with a free 30-minute conversation.</Keep>
+            </p>
           </>
         }
         aside={
@@ -112,7 +115,7 @@ export default function About() {
           <div className="actions">
             <Link className="btn primary big" href="/book/" data-forward>
               <span>
-                Book a free <span className="nowrap">30-minute</span> consultation
+                <Keep>Book a free 30-minute consultation</Keep>
               </span>
             </Link>
             <Link className="btn secondary big" href="/contact/">

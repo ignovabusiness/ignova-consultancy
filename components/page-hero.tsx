@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Keep, keepTogether } from "./keep";
 
 /** Home's note under the hero's buttons, shown in every hero (the PM's alignment with Home, DEC-402). */
 export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.";
@@ -38,16 +39,16 @@ export function PageHero({
         <div className="copy">
           {typeof label === "string" ? <p className="label-caps sq-label">{label}</p> : label}
           <h1 data-wipe="">
-            <span className="w">{title}</span>
+            <span className="w">{keepTogether(title)}</span>
           </h1>
-          {typeof lede === "string" ? lede && <p className="lede">{lede}</p> : lede}
+          {typeof lede === "string" ? lede && <p className="lede">{keepTogether(lede)}</p> : lede}
           {buttons && (
             <div className="actions">
               {actions ?? (
                 <>
                   <Link className="btn primary big" href="/book/" data-forward>
                     <span>
-                      Book a free <span className="nowrap">30-minute</span> consultation
+                      <Keep>Book a free 30-minute consultation</Keep>
                     </span>
                   </Link>
                   <Link className="btn secondary big on-dark" href="/contact/">
@@ -58,7 +59,7 @@ export function PageHero({
             </div>
           )}
           {extra}
-          {note && <p className="note">{HERO_NOTE}</p>}
+          {note && <p className="note">{keepTogether(HERO_NOTE)}</p>}
         </div>
         {aside}
       </div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Label } from "./plates";
+import { keepTogether } from "./keep";
 
 /**
  * The reading band (DEC-402 batch 2): the calmer, lighter page head of the reading pages (Company details, the legal
@@ -14,9 +15,9 @@ export function ReadingBand({ label, title, lede, meta }: { label: ReactNode; ti
         <div className="copy">
           {typeof label === "string" ? <Label square={false}>{label}</Label> : label}
           <h1 data-wipe="">
-            <span className="w">{title}</span>
+            <span className="w">{keepTogether(title)}</span>
           </h1>
-          {lede && <p className="lede">{lede}</p>}
+          {lede && <p className="lede">{keepTogether(lede)}</p>}
           {meta && <div className="meta">{meta}</div>}
         </div>
       </div>

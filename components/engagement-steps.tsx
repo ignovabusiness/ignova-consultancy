@@ -1,4 +1,5 @@
 import { Label, Opener, Plate, reveal } from "./plates";
+import { Keep, keepTogether } from "./keep";
 
 /** A stage; its cost is shown when a set gives one (on all of its stages, or none: DEC-403 C3). */
 export type EngagementStep = { label: string; text: string; cost?: string };
@@ -47,8 +48,8 @@ export function EngagementSteps({ steps, stagger = 120 }: { steps: readonly Enga
           <Label as="h3" square={false} className="small-label">
             {step.label}
           </Label>
-          <p className="muted">{step.text}</p>
-          {step.cost && <p className="step-cost">Cost: {step.cost}</p>}
+          <p className="muted">{keepTogether(step.text)}</p>
+          {step.cost && <p className="step-cost">Cost: {keepTogether(step.cost)}</p>}
         </li>
       ))}
     </ol>
@@ -61,7 +62,7 @@ export function HourlyNote() {
     <div className="hourly" {...reveal()}>
       <Label>Hourly consultancy</Label>
       <p className="muted">
-        Consultancy is available on an hourly basis for clients who need ad-hoc advice or small works. The work and expected time commitment are agreed before it begins.
+        <Keep>Consultancy is available on an hourly basis for clients who need ad-hoc advice or small works. The work and expected time commitment are agreed before it begins.</Keep>
       </p>
     </div>
   );

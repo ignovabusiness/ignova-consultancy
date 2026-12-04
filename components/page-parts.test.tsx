@@ -46,7 +46,9 @@ describe("the inner page hero", () => {
     expect(html).toContain('<p class="lede">A lede.</p>');
     expect(html).toMatch(/href="\/book\/?"/);
     expect(html).toContain(">Contact us</a>");
-    expect(html).toContain(HERO_NOTE);
+    // The text as people read it ("30-minute" sits in a nowrap span, BUG-300).
+    expect(html.replace(/<span class="nowrap">([^<]*)<\/span>/g, "$1")).toContain(HERO_NOTE);
+    expect(html).toContain('<span class="nowrap">30-minute</span>');
     expect(HERO_NOTE).toBe("A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.");
   });
 

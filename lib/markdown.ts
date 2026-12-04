@@ -1,4 +1,5 @@
 import { Marked, type Tokens } from "marked";
+import { keepTogetherHtml } from "./keep-together";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -45,7 +46,8 @@ const marked = new Marked({
 });
 
 export function markdownToHtml(md: string): string {
-  return marked.parse(md, { async: false }) as string;
+  // BUG-300: compound numbers ("30-minute") never break at their hyphen, in articles and the legal pages too.
+  return keepTogetherHtml(marked.parse(md, { async: false }) as string);
 }
 
 /** The plain words of a Markdown text, for reading time and the search index. */
