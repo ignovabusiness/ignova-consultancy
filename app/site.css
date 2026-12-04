@@ -100,6 +100,8 @@ html.scrolled .topbar .logo img { height: 1.5rem; }
 /* The header's Book button: the long label from 1024px, the short one below (DEC-403 C1/F12). */
 .topbar .right .btn .label-long { display: none; }
 @media (min-width: 1024px) { .topbar .right .btn .label-long { display: inline; } .topbar .right .btn .label-short { display: none; } }
+/* BUG-297: under 380px (the short label needs 364px of window) the button says "Book" (the rest is for screen readers only), so the menu button fits. */
+@media (max-width: 379px) { .topbar .right .btn .label-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (max-width: 639px) { .topbar .right .btn { font-size: 0.8125rem; padding: 0 0.75rem; white-space: nowrap; } }
 @media (min-width: 640px) { html.scrolled .topbar .right .btn { padding: 0 1rem; font-size: 0.875rem; } }
 @media (min-width: 1024px) { .topbar nav.main { display: flex; } .topbar .menu { display: none; } }

@@ -158,7 +158,7 @@ test.describe("the sticky header (DEC-400)", () => {
       const rail = header.locator(".rail");
       await expect(rail).toBeVisible();
       expect((await rail.boundingBox())?.width).toBe(viewport.width);
-      await expect(page.getByRole("link", { name: "Book a free consultation" }).first()).toBeInViewport();
+      await expect(header.locator(".right .btn")).toBeInViewport();
 
       if (viewport.width >= 1024) await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" }).click();
       else await page.getByRole("button", { name: "Menu" }).click();
@@ -293,6 +293,47 @@ test.describe("the footer's lockup (the Founder's drawing, 3 December)", () => {
       // The first letter's ink under the n, at 1.920 logo heights (the Founder's drawing), within half a pixel.
       expect(Math.abs(edges.motto.left - logoHeight * 1.92)).toBeLessThanOrEqual(0.5);
       await page.close();
+    });
+  }
+});
+
+// BUG-297 (DEC-403 F13): at 320px the menu button was mostly off the screen. The header's Book button shortens by width,
+// and its name always starts with the word people see (WCAG 2.5.3).
+test.describe("the header's Book button by width (BUG-297)", () => {
+  for (const [width, visible, name] of [
+    [320, "Book", "Book a free consultation"],
+    [360, "Book", "Book a free consultation"],
+    [379, "Book", "Book a free consultation"],
+    [380, "Book a free consultation", "Book a free consultation"],
+    [390, "Book a free consultation", "Book a free consultation"],
+    [1023, "Book a free consultation", "Book a free consultation"],
+    [1024, "Book a free 30-minute consultation", "Book a free 30-minute consultation"],
+  ] as const) {
+    test(`at ${width}px it shows "${visible}", and the menu button is fully on the screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of ["/", "/book/"]) {
+        await page.goto(`${REAL}${path}`);
+        const button = page.locator("header .right .btn");
+        await expect(button).toHaveAccessibleName(name);
+        // What is painted: the text of the parts not hidden or clipped away.
+        const shown = await button.evaluate((b) =>
+          Array.from(b.querySelectorAll("span"))
+            .filter((s) => s.checkVisibility() && getComputedStyle(s).position !== "absolute")
+            .map((s) => Array.from(s.childNodes).filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(""))
+            .join("")
+            .trim(),
+        );
+        expect(shown, path).toBe(visible);
+        expect(await button.evaluate((b) => b.getBoundingClientRect().height), path).toBeLessThan(48);
+        if (width < 1024) {
+          const menu = (await page.locator("header .menu").boundingBox())!;
+          expect(menu.x, path).toBeGreaterThanOrEqual(0);
+          expect(menu.x + menu.width, path).toBeLessThanOrEqual(width);
+          await page.locator("header .menu").click();
+          await expect(page.locator("#site-menu")).toBeVisible();
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
+      }
     });
   }
 });

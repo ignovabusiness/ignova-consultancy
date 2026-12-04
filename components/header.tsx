@@ -192,11 +192,16 @@ export function Header() {
         <div className="right">
           {/* On /book/ the header's button is the current page and outlined, so the page's own Bookings button is its one
               orange action (the UX Consultant, batch 1). */}
-          {/* DEC-403 (the PM's ruling on C1/F12): the long label from 1024px, where it fits; the short one below. Only one
-              is ever displayed, so the link's name is the label people see. */}
+          {/* The label by width: "Book a free 30-minute consultation" from 1024px (DEC-403 C1/F12), "Book a free
+              consultation" from 380px, and "Book" below 380px, so the menu button stays on the screen (BUG-297; the short
+              label needs 364px). Below 380px the rest of the short label is hidden visually but still read, so the name is "Book a free
+              consultation", starting with the word people see (WCAG 2.5.3). At every width the name contains the
+              visible label. */}
           <Link className={current("/book/") ? "btn secondary on-dark" : "btn primary"} href="/book/" aria-current={current("/book/")}>
             <span className="label-long">Book a free 30-minute consultation</span>
-            <span className="label-short">Book a free consultation</span>
+            <span className="label-short">
+              Book<span className="label-rest"> a free consultation</span>
+            </span>
           </Link>
           {live ? (
             <button ref={menuButton} type="button" className="menu" aria-label="Menu" aria-expanded={sheet} aria-controls="site-menu" onClick={() => setSheet((open) => !open)}>
