@@ -1,0 +1,59 @@
+# The guards for the website editor (DEC-389), in the website's own repository (DEC-404), on every push to any branch
+# and every pull request. Each is its own job, so a failure elsewhere never skips them.
+#  - Secret scan (condition 2): the pre-commit hook's secretlint rules, on every file each pushed commit adds or
+#    changes, and on the whole tree. The editor commits through GitHub's API and so skips the hook.
+#  - Website editor paths (condition 1): fails any commit by the website editor that touches anything outside its
+#    content folders (content/insights/, content/categories/, content/authors/, public/insights/, public/authors/).
+#    It runs from guards/ under this folder, which the editor's GitHub App cannot change (no Workflows permission),
+#    with Node only and no npm install.
+# No secrets, no write permission, no outside service.
+name: Guards
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GUARD_BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+  GUARD_AFTER: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+  GUARD_BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+
+jobs:
+  editor-paths:
+    name: Website editor paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ env.GUARD_AFTER }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Website editor commits touch only its content folders
+        run: node .github/workflows/guards/editor-paths.mjs
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ env.GUARD_AFTER }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Every pushed commit
+        run: node scripts/ci/secret-scan-commits.mjs
+      - name: The whole tree
+        run: npm run secret-check

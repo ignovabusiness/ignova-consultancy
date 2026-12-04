@@ -18,3 +18,16 @@
   Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   X-Robots-Tag: noindex, nofollow
+
+# The pictures sent emails point at (DEC-404: the booking confirmation's logo). Their addresses are fixed for good,
+# since every email already sent keeps pointing at them: never rename or move a file here; add a new name instead.
+/email/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Every *.pages.dev address (the production alias and each preview, such as main.<project>.pages.dev) stays out of
+# search engines for good, even after launch: only the site's own domain is indexed (DEC-404). Host rules apply on
+# Cloudflare only; the local server (scripts/serve.mjs) never matches them.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,23 @@
+# Dependabot security updates only (F-115, DEC-317), in the website's own repository (DEC-404). The repository's
+# "Dependabot alerts" and "Dependabot security updates" settings must be on (the Founder, at set-up).
+# open-pull-requests-limit: 0 switches off routine version updates; security updates are not limited by it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]

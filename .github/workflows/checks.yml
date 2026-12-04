@@ -1,0 +1,36 @@
+# The Consultancy Website's checks in its own repository (DEC-404), on every push and pull request. The ruleset on
+# `live` requires this job ("Consultancy") and the guards (guards.yml) to pass before the Founder can merge a release.
+# A clean environment with no settings, so this is a pre-launch build; it needs no secret.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  consultancy:
+    name: Consultancy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Lint (the separation check, then ESLint) and type-check
+        run: npm run lint && npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Package security
+        run: npm audit --omit=dev --audit-level=high
+      - name: Browser tests
+        run: npx playwright install --with-deps chromium && npm run test:e2e
+      - name: Build (the static export)
+        run: npm run build
