@@ -48,7 +48,7 @@ test("About: the plates in order, the page's buttons in the hero and at the end"
   await page.goto(`${REAL}/about/`);
   expect(await page.locator("main > section").evaluateAll((els) => els.map((e) => e.className))).toEqual(["page-hero dark dark-hero", "plate white", "plate grey", "plate chalk"]);
   await expect(page.locator(".hero-panel .btn")).toHaveCount(0);
-  await expect(page.locator("#how-ignova-is-run .actions .btn")).toHaveText(["Book a free consultation", "Contact us"]);
+  await expect(page.locator("#how-ignova-is-run .actions .btn")).toHaveText(["Book a free 30-minute consultation", "Contact us"]);
   await expect(page.locator("#how-ignova-is-run").getByRole("link", { name: "Company details" })).toHaveAttribute("href", "/company/");
 });
 

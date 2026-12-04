@@ -1,24 +1,33 @@
 import { Label, Opener, Plate, reveal } from "./plates";
 
-export type EngagementStep = { label: string; text: string };
+/** A stage; its cost is shown when a set gives one (on all of its stages, or none: DEC-403 C3). */
+export type EngagementStep = { label: string; text: string; cost?: string };
 
-/** How we work with you: the four stages, in order, in the Founder's words on Home (DEC-394; contractions kept, DEC-386). */
+/**
+ * How we work with you: the four stages, in order, in 07's words with each stage's cost to the client (DEC-403 S4 and
+ * C3, design a88aea74; "discovery session", "five working days"; contractions kept, DEC-386). Every stage has a cost, so
+ * every card shows one; if one ever has none, the line comes off all of them.
+ */
 export const WORK_STEPS: readonly EngagementStep[] = [
   {
     label: "Engage",
-    text: "We offer a free 30-minute introductory call to get to know you. We're happy to offer advice, and there is no obligation to proceed further if your question is answered, or you don't feel we are the right fit for your business.",
+    text: "A free 30-minute introductory call to understand your business and what you're looking to achieve. We're happy to offer initial guidance, with no obligation to proceed if your question is answered or you decide we're not the right fit.",
+    cost: "Free",
   },
   {
     label: "Discover",
-    text: "If you feel we're the right fit, we will book in a free 60-minute discovery call to discuss a specific problem, need or project in depth. We will come back to you with a high-level Statement of Work within 5 working days with no obligation to proceed. We will work with you until you are happy with the proposal.",
+    text: "A free 60-minute discovery session to explore your specific challenge, requirements and desired outcomes. If you want to proceed, Ignova will provide a Statement of Work within five working days. We'll discuss and refine this with you before any commitment is made.",
+    cost: "Free",
   },
   {
     label: "Delivery",
-    text: "We will engage with your stakeholders and deliver the work that was identified through discovery. We will work on this until you are happy, as long as it remains in the scope of the proposal.",
+    text: "Once the Statement of Work is signed, we work with your stakeholders to deliver the agreed activities and outcomes. Progress, responsibilities and any changes to scope are managed throughout the engagement.",
+    cost: "As agreed in the Statement of Work",
   },
   {
     label: "Improvement",
-    text: "Alongside the delivery, we will document any continuous improvement opportunities we find along the way and provide them to you in a report after closure.",
+    text: "We identify and document additional improvement opportunities throughout the engagement. On completion, we provide a summary of findings and recommendations for future consideration.",
+    cost: "Included",
   },
 ];
 
@@ -39,18 +48,21 @@ export function EngagementSteps({ steps, stagger = 120 }: { steps: readonly Enga
             {step.label}
           </Label>
           <p className="muted">{step.text}</p>
+          {step.cost && <p className="step-cost">Cost: {step.cost}</p>}
         </li>
       ))}
     </ol>
   );
 }
 
-/** The white strip after the steps: consultancy by the hour (the Product Manager's wording on main). */
+/** The white strip after the steps: consultancy by the hour (07's words, DEC-403 S4). */
 export function HourlyNote() {
   return (
     <div className="hourly" {...reveal()}>
       <Label>Hourly consultancy</Label>
-      <p className="muted">We also offer consultancy at an hourly rate, which may better suit clients who need advice or small pieces of work.</p>
+      <p className="muted">
+        Consultancy is available on an hourly basis for clients who need ad-hoc advice or small works. The work and expected time commitment are agreed before it begins.
+      </p>
     </div>
   );
 }

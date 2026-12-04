@@ -12,16 +12,32 @@ import { seoMetadata } from "~/lib/seo";
 // The search engine title and description: lib/seo.ts (DEC-392 item 7).
 export const metadata: Metadata = seoMetadata("/about/");
 
-/** The hero's "In short" panel: what, the specialism, how, and where from. */
+/** The hero's "In short" panel: what, the specialism, the second service, how, and where from (DEC-403). */
 const IN_SHORT = [
-  ["What", "IT service management consultancy"],
-  ["Specialism", "Joiners, movers, leavers, returns"],
+  ["What", "Independent IT Service Management (ITSM) consultancy"],
+  ["Specialism", "Joiners, movers, leavers and equipment returns"],
+  ["Also", "Leadership and management consultancy"],
   ["How", "Advice and guidance"],
-  ["Delivered", "Remotely, from the United Kingdom"],
+  ["Delivered", "Remotely, throughout the United Kingdom, in UK working hours"],
 ] as const;
 
+/** The areas of expertise behind the consultancy (02, DEC-403). */
+const EXPERTISE = [
+  "ITSM process design, service improvement and operational governance.",
+  "Service desk management, IT operations and business systems ownership.",
+  "Employee lifecycle processes and operational accountability.",
+  "Team leadership, management and organisational improvement.",
+  "Digital transformation, automation and technology-enabled change.",
+  "Business case development, commercial evaluation and senior stakeholder engagement.",
+];
+
+/** The professional foundations, above the qualifications (02, DEC-403). */
+const FOUNDATIONS =
+  "The consultancy draws on advanced business management education, ITIL 4 Managing Professional knowledge and formal management and leadership training, supported by practical experience applying ITSM principles and improving operational environments.";
+
 /**
- * About: what Ignova is, the Founder's profile and the approach. The profile (name, photograph, bio) comes from
+ * About: what Ignova is, the Founder's profile and the approach, in the company documents' words (DEC-403, design
+ * a88aea74: 03's standard About paragraph unchanged, in three paragraphs; 02's experience, expertise and foundations). The profile (name, photograph, bio) comes from
  * content/authors/founder.md, which the Founder fills in the blog editor (DEC-390 item 3); until then, placeholders.
  *
  * The layout is design 4e3d1101 (DEC-402 batch 2): the dark hero with its "In short" panel; white "The founder"; grey
@@ -34,7 +50,19 @@ export default function About() {
       <PageHero
         label="About"
         title="About Ignova"
-        lede="Ignova is an independent IT Service Management (ITSM) consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns."
+        lede={
+          <>
+            <p className="lede">
+              Ignova is an independent IT Service Management consultancy based in the UK, helping SMEs understand their IT services, identify opportunities for improvement and make
+              practical changes. We specialise in employee lifecycle processes, including joiners, movers, leavers and equipment returns.
+            </p>
+            <p className="lede">
+              Alongside ITSM, Ignova provides leadership and management consultancy to help businesses develop management capability, understand their working culture and make
+              better-informed decisions.
+            </p>
+            <p className="lede">We work remotely with UK businesses during UK working hours, starting with a free 30-minute conversation.</p>
+          </>
+        }
         aside={
           <HeroPanel title="In short">
             <KeyValueList items={IN_SHORT} />
@@ -45,7 +73,7 @@ export default function About() {
       <Plate theme="white" id="the-founder">
         <div className="wrap">
           <Opener heading="The founder" />
-          <FounderProfile author={founder()} />
+          <FounderProfile author={founder()} expertise={EXPERTISE} foundations={FOUNDATIONS} />
         </div>
       </Plate>
 
@@ -56,7 +84,7 @@ export default function About() {
             ledes={
               <>
                 <p className="lede">
-                  {"Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it."}
+                  {"ITSM isn't about adding excessive controls or complex systems. It's about having the right processes, responsibilities and information in place so that the right things happen at the right time. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it."}
                 </p>
                 <p className="lede">
                   {"We advise and guide. We don't push a particular platform or vendor: we work with the tools you already have where possible and help you make informed decisions when something different is needed."}
@@ -83,7 +111,7 @@ export default function About() {
           />
           <div className="actions">
             <Link className="btn primary big" href="/book/" data-forward>
-              Book a free consultation
+              Book a free 30-minute consultation
             </Link>
             <Link className="btn secondary big" href="/contact/">
               Contact us

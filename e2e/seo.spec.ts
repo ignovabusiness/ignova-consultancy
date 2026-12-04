@@ -4,7 +4,7 @@ import { SITE_URL } from "../lib/site";
 import { REAL } from "./urls";
 
 // DEC-392 item 7, on the built site: each page shows the title and description from lib/seo.ts, its canonical
-// address, and carries its phrase where the PM said (D1, D2): the first paragraph under the heading, or Home's label.
+// address, and carries its phrase where the PM said (D1, D2): the lede under the heading, or Home's label.
 for (const p of SEO) {
   test(`${p.path}: the search engine title, description and phrase`, async ({ page }) => {
     await page.goto(`${REAL}${p.path}`);
@@ -16,7 +16,10 @@ for (const p of SEO) {
     const text =
       p.check === "label"
         ? await page.locator("main h1").locator("xpath=preceding-sibling::p[contains(@class,'eyebrow') or contains(@class,'label-caps')][1]").innerText()
-        : await page.locator("main h1").locator("xpath=following::p[1]").innerText();
+        : // The lede under the heading: all its paragraphs where one approved paragraph is shown as several (About's
+          // standard paragraph, DEC-403), else the first paragraph after the heading.
+          (await page.locator("main h1").locator("xpath=following-sibling::p[contains(@class,'lede')]").allInnerTexts()).join(" ") ||
+          (await page.locator("main h1").locator("xpath=following::p[1]").innerText());
     expect(carries(text, p.phrase), `"${text}" carries "${p.phrase}"`).toBe(true);
   });
 }

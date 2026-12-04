@@ -53,7 +53,7 @@ for (const viewport of WIDTHS) {
       expect(await right(page, "#what .ledes")).toBe(edge);
       expect(await right(page, "#what .row")).toBe(edge);
       expect(await right(page, "#why .ledes")).toBe(edge);
-      expect(await right(page, "#jml .cols-3")).toBe(edge);
+      expect(await right(page, "#jml .cols-4")).toBe(edge);
       expect(await problems()).toEqual([]);
     });
 
@@ -70,7 +70,25 @@ for (const viewport of WIDTHS) {
     test("the three-column rows go to two columns before one", async ({ page }) => {
       await page.goto(`${REAL}/`);
       const expected = viewport.width >= 1024 ? 3 : viewport.width >= 640 ? 2 : 1;
-      for (const id of ["jml", "do", "why"]) expect(await columns(page, `#${id} .cols-3`), id).toBe(expected);
+      for (const id of ["do", "why"]) expect(await columns(page, `#${id} .cols-3`), id).toBe(expected);
+    });
+
+    test("the specialism's four items: one column on a phone, two by two from 640px, four across from 1280px (DEC-403 C2)", async ({ page }) => {
+      await page.goto(`${REAL}/`);
+      expect(await columns(page, "#jml .cols-4")).toBe(viewport.width >= 1280 ? 4 : viewport.width >= 640 ? 2 : 1);
+    });
+
+    test("the hero's buttons are above the fold with the longer lede, and the primary keeps its full size (DEC-403 C1)", async ({ page }) => {
+      await page.goto(`${REAL}/`);
+      const primary = await page.locator(".home-hero .btn.primary").boundingBox();
+      expect(primary!.height).toBeGreaterThanOrEqual(52);
+      if (viewport.width >= 1024) expect(primary!.y + primary!.height).toBeLessThanOrEqual(viewport.height);
+    });
+
+    test("the closing question is at most four lines (DEC-403, section 8)", async ({ page }) => {
+      await page.goto(`${REAL}/`);
+      const lines = await page.locator(".end .close h2").evaluate((h) => Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)));
+      expect(lines).toBeLessThanOrEqual(4);
     });
 
     test("every button is at least 44px tall", async ({ page }) => {
@@ -84,7 +102,8 @@ test.describe("Home at 800px wide", () => {
   test.use({ viewport: { width: 800, height: 900 } });
   test("the three-column rows are two columns between phone and laptop widths", async ({ page }) => {
     await page.goto(`${REAL}/`);
-    for (const id of ["jml", "do", "why"]) expect(await columns(page, `#${id} .cols-3`), id).toBe(2);
+    for (const id of ["do", "why"]) expect(await columns(page, `#${id} .cols-3`), id).toBe(2);
+    expect(await columns(page, "#jml .cols-4")).toBe(2);
   });
 });
 
@@ -114,7 +133,7 @@ test("headings are in Schibsted Grotesk, text in Manrope, and Caveat is for the 
 test("labels are typed in sentence case and shown in capitals", async ({ page }) => {
   await page.goto(`${REAL}/`);
   const labels = await page.locator("main .label-caps").evaluateAll((els) => els.map((e) => ({ text: e.textContent ?? "", transform: getComputedStyle(e).textTransform })));
-  expect(labels.length).toBeGreaterThan(15);
+  expect(labels.length).toBeGreaterThan(12); // 14 since DEC-403: the What we do rows have no label
   for (const l of labels) {
     expect(l.transform, l.text).toBe("uppercase");
     expect(/^[A-Z]{2,4}$/.test(l.text) || l.text !== l.text.toUpperCase(), l.text).toBe(true);

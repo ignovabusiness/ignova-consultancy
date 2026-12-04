@@ -17,8 +17,13 @@
 
 /* The close: centred on the dark dotted plate; left-aligned on a phone. */
 .home .end .close { padding-block: 0; }
-.home .end .close h2 { color: var(--white); font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.035em; line-height: 0.98; max-width: 18ch; }
+.home .end .close h2 { color: var(--white); font-size: clamp(1.75rem, 4.6vw, 4rem); letter-spacing: -0.035em; line-height: 0.98; max-width: 22ch; }
 .home .end .close .lede { max-width: 40rem; }
 .home .end .close .lede.strong { color: var(--white); }
 .home .end .close .small { color: var(--grey-400); }
 @media (max-width: 599px) { .home .end .close { text-align: left; justify-items: start; } .home .end .close .actions { justify-content: flex-start; } }
+
+/* What we do (DEC-403): each area's offerings under its description, a run of short items with a dot between them. */
+.home .row .d { display: grid; gap: 0.625rem; align-content: start; min-width: 0; }
+.home .row .offerings { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0; font-size: 0.875rem; font-weight: 600; color: var(--charcoal); }
+.home .row .offerings li:not(:last-child)::after { content: "·" / ""; margin: 0 0.5rem; color: var(--ember-700); }
