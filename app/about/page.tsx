@@ -111,7 +111,7 @@ export default function About() {
           />
           <div className="actions">
             <Link className="btn primary big" href="/book/" data-forward>
-              Book a free 30-minute consultation
+              Book a free <span className="nowrap">30-minute</span> consultation
             </Link>
             <Link className="btn secondary big" href="/contact/">
               Contact us

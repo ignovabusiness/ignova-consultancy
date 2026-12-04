@@ -66,3 +66,28 @@ test.describe("the privacy notice's tables on a phone (BUG-291)", () => {
     await expect(page.getByRole("table").first().getByRole("columnheader", { name: "Lawful basis" })).toHaveCount(1);
   });
 });
+
+// BUG-299: wherever the long Book label shows, "30-minute" never splits at its hyphen ("30- / minute"), at any phone
+// width, on any page (the hero and close buttons wrap onto two lines there, DEC-403 C1).
+test.describe('"30-minute" stays on one line in the Book links (BUG-299)', () => {
+  for (const width of [320, 360, 390]) {
+    test(`at ${width}px`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.setViewportSize({ width, height: 800 });
+      for (const url of PAGES) {
+        await page.goto(url);
+        const split = await page.locator("a").evaluateAll((links) =>
+          links
+            .filter((a) => a.getClientRects().length > 0 && /30-minute consultation/.test(a.textContent ?? ""))
+            .flatMap((a) => {
+              const word = [...a.querySelectorAll(".nowrap")].find((s) => s.textContent === "30-minute");
+              if (!word) return [`${a.textContent?.trim()}: no unbreakable "30-minute"`];
+              const lines = new Set([...word.getClientRects()].map((r) => Math.round(r.top)));
+              return lines.size > 1 ? [`${a.textContent?.trim()}: "30-minute" on ${lines.size} lines`] : [];
+            }),
+        );
+        expect(split, url).toEqual([]);
+      }
+    });
+  }
+});

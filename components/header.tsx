@@ -178,7 +178,7 @@ export function Header() {
                   All services →
                 </Link>
                 <Link className="link" href="/book/" onClick={close}>
-                  Book a free 30-minute consultation →
+                  Book a free <span className="nowrap">30-minute</span> consultation →
                 </Link>
               </div>
             </div>
@@ -198,7 +198,7 @@ export function Header() {
               consultation", starting with the word people see (WCAG 2.5.3). At every width the name contains the
               visible label. */}
           <Link className={current("/book/") ? "btn secondary on-dark" : "btn primary"} href="/book/" aria-current={current("/book/")}>
-            <span className="label-long">Book a free 30-minute consultation</span>
+            <span className="label-long">Book a free <span className="nowrap">30-minute</span> consultation</span>
             <span className="label-short">
               Book<span className="label-rest"> a free consultation</span>
             </span>
@@ -247,7 +247,7 @@ export function Header() {
           </Link>
         ))}
         <Link href="/book/" aria-current={current("/book/")} onClick={close}>
-          Book a free 30-minute consultation
+          Book a free <span className="nowrap">30-minute</span> consultation
         </Link>
       </nav>
     </header>
