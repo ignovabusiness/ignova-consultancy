@@ -33,7 +33,7 @@ describe("the search engine titles and descriptions (DEC-392 item 7)", () => {
   it("check the phrase where the PM said: the first paragraph, Home's label, and never a category or legal text", () => {
     expect(seoFor("/").check).toBe("label");
     for (const p of SEO.filter((x) => x.path.startsWith("/insights/category/") || ["/privacy/", "/cookies/", "/terms/", "/accessibility/", "/security/"].includes(x.path))) expect(p.check, p.path).toBe("none");
-    expect(SEO.filter((p) => p.check === "lede").map((p) => p.path)).toContain("/services/joiners-movers-leavers/");
+    expect(SEO.filter((p) => p.check === "lede").map((p) => p.path)).toContain("/services/employee-lifecycle-management/");
   });
 
   it("become each page's title, description, address and Open Graph", () => {
@@ -66,7 +66,7 @@ describe("pages the list cannot know in advance", () => {
       alternates: { canonical: "/insights/category/new-one/" },
     });
     expect(warn).toHaveBeenCalledOnce();
-    expect(categorySeo({ slug: "joiners-movers-leavers", name: "x", description: "" })).toEqual(seoMetadata("/insights/category/joiners-movers-leavers/"));
+    expect(categorySeo({ slug: "employee-lifecycle-management", name: "x", description: "" })).toEqual(seoMetadata("/insights/category/employee-lifecycle-management/"));
   });
 
   it("an article title over the limit is reported, never refused", () => {

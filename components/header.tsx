@@ -178,7 +178,7 @@ export function Header() {
                   All services →
                 </Link>
                 <Link className="link" href="/book/" onClick={close}>
-                  Book a free consultation →
+                  Book a free 30-minute consultation →
                 </Link>
               </div>
             </div>
@@ -192,8 +192,11 @@ export function Header() {
         <div className="right">
           {/* On /book/ the header's button is the current page and outlined, so the page's own Bookings button is its one
               orange action (the UX Consultant, batch 1). */}
+          {/* DEC-403 (the PM's ruling on C1/F12): the long label from 1024px, where it fits; the short one below. Only one
+              is ever displayed, so the link's name is the label people see. */}
           <Link className={current("/book/") ? "btn secondary on-dark" : "btn primary"} href="/book/" aria-current={current("/book/")}>
-            Book a free consultation
+            <span className="label-long">Book a free 30-minute consultation</span>
+            <span className="label-short">Book a free consultation</span>
           </Link>
           {live ? (
             <button ref={menuButton} type="button" className="menu" aria-label="Menu" aria-expanded={sheet} aria-controls="site-menu" onClick={() => setSheet((open) => !open)}>
@@ -239,7 +242,7 @@ export function Header() {
           </Link>
         ))}
         <Link href="/book/" aria-current={current("/book/")} onClick={close}>
-          Book a free consultation
+          Book a free 30-minute consultation
         </Link>
       </nav>
     </header>

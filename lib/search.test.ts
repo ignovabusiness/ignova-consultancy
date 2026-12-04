@@ -50,7 +50,7 @@ describe("the Insights search", () => {
       href: "/insights/a/",
       title: "Test article",
       summary: "A test summary.",
-      category: "ITSM consultancy",
+      category: "ITSM Consultancy",
       categoryHref: "/insights/category/itsm-consultancy/",
       date: "2026-11-01",
       dateText: "1 November 2026",

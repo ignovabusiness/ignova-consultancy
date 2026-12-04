@@ -25,7 +25,7 @@ const STAGGER = 110;
  * panel beside it carries the page's one action; the three statement lists on white; then Home's "How we work with you"
  * on chalk, and the footer (no close: the page's action is already in the hero). The statement lists' labels are h2s,
  * styled as labels, so they do not sit under the panel's "Choose a time" (the UX Consultant's review; no new words). The words are main's, with the Product
- * Manager's tier 1 alignment with Home (over Teams; the discovery call and Statement of Work; "Contact us").
+ * Manager's tier 1 alignment with Home (over Teams; the discovery session and Statement of Work; "Contact us"), and DEC-403's alignment with the company documents.
  */
 export default function Book() {
   return (
@@ -33,8 +33,8 @@ export default function Book() {
       <PageMotion />
       <PageHero
         label="Book a free consultation"
-        title="A free, remote call about one of your services or processes"
-        lede="A free, 30-minute ITSM consultation about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing."
+        title="A free 30-minute consultation about one of your services or processes"
+        lede="A free, 30-minute IT Service Management (ITSM) consultation over Teams about a service or process you want to improve: how it runs today, where it breaks, and whether Ignova can help. It costs nothing and commits you to nothing."
         buttons={false}
         aside={
           <HeroPanel title="Choose a time" className="book">
@@ -84,7 +84,7 @@ export default function Book() {
               label="What the call covers"
               level={2}
               points={[
-                "How the service or process runs in your organisation today: a joiner, mover or leaver process, equipment returns, request fulfilment, incident, problem or change, or the service desk itself",
+                "How the service or process runs in your organisation today: a joiner, mover or leaver process, equipment returns, request fulfilment, incident, problem or change, or the service desk itself, or a management or culture question",
                 "Where the time goes, and where the records stop",
                 "Whether Ignova can help, and what the next step would be",
               ]}
@@ -111,7 +111,7 @@ export default function Book() {
               delayMs={2 * STAGGER}
               points={[
                 "A confirmation email with the call link and a calendar invitation, from Microsoft Bookings",
-                "If it is useful, a free 60-minute discovery call about one piece of work, then a high-level Statement of Work within 5 working days",
+                "If it is useful, a free 60-minute discovery session about one piece of work, then a high-level Statement of Work within five working days",
               ]}
             />
           </div>

@@ -84,3 +84,6 @@
 .author-card { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 1rem; padding: 1.5rem; border: 1px solid var(--rule); border-radius: 0 1.25rem 0 0; }
 .author-card .name { margin: 0; font-weight: 700; }
 .author-card p { margin: 0; }
+/* DEC-403: 03's About paragraph under the author card (beside the article from 1024px, under it below). */
+.about-ignova { margin: 0; }
+@media (max-width: 1023px) { .read-side .about-ignova { margin-top: 1rem; } }

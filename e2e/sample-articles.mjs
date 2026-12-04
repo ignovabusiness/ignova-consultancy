@@ -17,10 +17,10 @@ const BODY = "An opening paragraph for the test.\n\n## A heading\n\n> A pull quo
 
 export const SAMPLE_ARTICLES = {
   "test-leavers.md": article(
-    { title: "[Test] Why leaver processes fail quietly", summary: "A test summary about leavers and unreturned laptops.", date: "2026-11-04", category: "joiners-movers-leavers", author: "founder", featured: true, tags: ["offboarding"] },
+    { title: "[Test] Why leaver processes fail quietly", summary: "A test summary about leavers and unreturned laptops.", date: "2026-11-04", category: "employee-lifecycle-management", author: "founder", featured: true, tags: ["offboarding"] },
     BODY,
   ),
-  "test-returns.md": article({ title: "[Test] Equipment returns, nothing left behind", summary: "A test summary about equipment returns.", date: "2026-11-03", category: "joiners-movers-leavers", author: "founder" }, BODY),
+  "test-returns.md": article({ title: "[Test] Equipment returns, nothing left behind", summary: "A test summary about equipment returns.", date: "2026-11-03", category: "employee-lifecycle-management", author: "founder" }, BODY),
   "test-catalogue.md": article({ title: "[Test] What a service catalogue is for", summary: "A test summary about the service catalogue.", date: "2026-11-02", category: "itsm-consultancy", author: "founder", tags: ["catalogue"] }, BODY),
   "test-approvals.md": article({ title: "[Test] Approvals that are really notifications", summary: "A test summary about workflow approvals.", date: "2026-11-01", category: "automation-and-productivity", author: "founder" }, BODY),
   "test-draft.md": article({ title: "[Test] A draft nobody sees", summary: "A test summary for a draft.", date: "2026-11-05", category: "itsm-consultancy", author: "founder", draft: true }, BODY),

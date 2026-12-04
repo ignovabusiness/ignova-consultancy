@@ -1,4 +1,4 @@
 ---
-name: Automation and productivity
-description: Automating the routine, approvals and manual administration.
+name: Automation and Productivity
+description: "Less manual work: automation, simpler workflows and the tools you already have."
 ---

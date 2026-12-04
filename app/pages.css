@@ -157,3 +157,6 @@
 @media (min-width: 640px) { .facts div { grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; } }
 .facts dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-700); padding-top: 0.25rem; }
 .facts dd { margin: 0; font-size: 1.0625rem; color: var(--charcoal); overflow-wrap: anywhere; }
+/* A section's id from before DEC-403 (Employee Lifecycle Management's #returns): at the top of its plate, as the
+   section's own id is, so an old link lands where a new one does. */
+.old-anchor { position: absolute; top: 0; }

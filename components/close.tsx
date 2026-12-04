@@ -15,7 +15,7 @@ export function Close({ title, text, contactUs = true }: { title: string; text: 
         </p>
         <div className="actions">
           <Link className="btn primary big" href="/book/" data-forward>
-            Book a free consultation
+            Book a free 30-minute consultation
           </Link>
           {contactUs && (
             <Link className="btn secondary big on-dark" href="/contact/">

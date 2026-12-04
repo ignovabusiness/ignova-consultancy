@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Serves the static build (out/) on http://localhost:3961 (or PORT), for checking pages and taking pictures, with the
- * headers Cloudflare Pages would add (from out/_headers). Local use only: production is Cloudflare Pages.
+ * headers Cloudflare Pages would add (from out/_headers) and its redirects (from out/_redirects). Local use only: production is Cloudflare Pages.
  *
  * With a .dev.vars file in this folder (see .dev.vars.example), it also runs the editor's sign-in helper at
  * /api/decap/auth and /api/decap/callback from functions/_lib/decap-oauth.ts, as Pages Functions would, so the
@@ -12,6 +12,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { headersFor, parseHeaders } from "./headers.mjs";
+import { parseRedirects, redirectFor } from "./redirects.mjs";
 
 const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(HERE, "out");
@@ -42,6 +43,8 @@ export function readVars(text) {
 const VARS_FILE = path.join(HERE, ".dev.vars");
 const ENV = existsSync(VARS_FILE) ? readVars(readFileSync(VARS_FILE, "utf8")) : null;
 const RULES = existsSync(path.join(OUT, "_headers")) ? parseHeaders(readFileSync(path.join(OUT, "_headers"), "utf8")) : [];
+/** The moved addresses, from out/_redirects, as Pages applies them (DEC-403). */
+const REDIRECTS = existsSync(path.join(OUT, "_redirects")) ? parseRedirects(readFileSync(path.join(OUT, "_redirects"), "utf8")) : [];
 
 async function runFunction(req, res) {
   const { handleAuth, handleCallback } = await import("../functions/_lib/decap-oauth.ts");
@@ -59,6 +62,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         res.writeHead(500, { "content-type": "text/plain" });
         res.end("The sign-in helper failed.");
       });
+      return;
+    }
+    const moved = redirectFor(REDIRECTS, req.url ?? "/");
+    if (moved) {
+      res.writeHead(moved.status, { ...Object.fromEntries(headersFor(RULES, urlPath)), location: moved.to });
+      res.end();
       return;
     }
     const file = fileFor(req.url ?? "/");

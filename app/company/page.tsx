@@ -18,7 +18,10 @@ export const metadata: Metadata = seoMetadata("/company/");
  */
 const DETAILS: [string, ReactNode][] = [
   ["Company name", COMPANY.name],
+  ["Trading name", COMPANY.tradingName],
   ["Company number", COMPANY.number],
+  ["Company type", COMPANY.type],
+  ["Incorporated", COMPANY.incorporated],
   ["Registered in", COMPANY.registeredIn],
   ["Registered office", officeLine()],
   [
@@ -35,7 +38,7 @@ const DETAILS: [string, ReactNode][] = [
   ],
 ];
 
-/** Company details (DEC-402 batch 2): the reading band, then the five facts as a card across the reading grid. */
+/** Company details (DEC-402 batch 2): the reading band, then the facts (eight since DEC-403, F7) as a card across the reading grid. */
 export default function Company() {
   return (
     <main id="main">

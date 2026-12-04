@@ -64,15 +64,24 @@ for (const viewport of WIDTHS) {
 test.describe("The reading pages, the content", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("Company details: the band, then the five facts as a padded card across the column, the addresses as email links", async ({ page }) => {
+  test("Company details: the band, then the eight facts as a padded card across the column, the addresses as email links", async ({ page }) => {
     await page.goto(`${REAL}/company/`);
     await expect(page.locator(".read-head h1")).toHaveText("Company details");
     await expect(page.locator(".read-head .lede")).toHaveText("The legal details of the company behind Ignova.");
     await expect(page.locator(".read-head .btn")).toHaveCount(0);
     const facts = page.locator("#details .facts");
-    await expect(facts.locator("dt")).toHaveText(["Company name", "Company number", "Registered in", "Registered office", "Contact"]);
-    await expect(facts.locator("dd").nth(1)).toHaveText("17618398");
-    await expect(facts.locator("dd").nth(4)).toHaveText("hello@ignova.co.uk · privacy@ignova.co.uk");
+    await expect(facts.locator("dt")).toHaveText(["Company name", "Trading name", "Company number", "Company type", "Incorporated", "Registered in", "Registered office", "Contact"]);
+    await expect(facts.locator("dd")).toHaveText([
+      "Ignova Limited",
+      "Ignova",
+      "17618398",
+      "Private company limited by shares",
+      "3 December 2026",
+      "England and Wales",
+      "82a James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom",
+      /hello@ignova\.co\.uk/,
+    ]);
+    await expect(facts.locator("dd").nth(7)).toHaveText("hello@ignova.co.uk · privacy@ignova.co.uk");
     await expect(facts.getByRole("link", { name: "hello@ignova.co.uk" })).toHaveAttribute("href", "mailto:hello@ignova.co.uk");
     await expect(facts.getByRole("link", { name: "privacy@ignova.co.uk" })).toHaveAttribute("href", "mailto:privacy@ignova.co.uk");
     expect(await facts.locator("div").first().evaluate((d) => getComputedStyle(d).paddingLeft)).toBe("20px");

@@ -16,20 +16,20 @@ test.describe("Insights as it ships: no articles yet", () => {
     // One left-aligned card with its button inside (DEC-402 batch 3).
     await expect(page.getByRole("status").getByRole("link", { name: "Explore our services" })).toHaveAttribute("href", "/services/");
     expect(await page.locator("main > section").evaluateAll((els) => els.map((e) => e.className))).toEqual(["page-hero dark dark-hero", "plate grey", "plate dark end page-close"]);
-    await expect(page.locator(".page-close .btn")).toHaveText(["Book a free consultation"]);
+    await expect(page.locator(".page-close .btn")).toHaveText(["Book a free 30-minute consultation"]);
     await expect(page.locator(".page-close .lede")).toHaveText("A free, 30-minute consultation over Teams about the process you have in mind.");
     expect(await problems()).toEqual([]);
   });
 
   test("each category says it has no articles yet, and links back to all articles", async ({ page }) => {
-    await page.goto(`${REAL}/insights/category/it-strategy-and-leadership/`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("IT strategy and leadership");
+    await page.goto(`${REAL}/insights/category/leadership-and-management/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Leadership and Management");
     await expect(page.getByRole("status")).toContainText("No articles in this category yet");
-    await expect(page.getByRole("status")).toContainText("Articles on IT strategy and leadership will appear here.");
+    await expect(page.getByRole("status")).toContainText("Articles on leadership and management will appear here.");
     // The category keeps its chips in the hero's panel, the current one marked; the breadcrumb is in the hero.
     const chips = page.locator(".page-hero aside").getByRole("navigation", { name: "Categories" });
     await expect(chips.getByRole("link")).toHaveCount(5);
-    await expect(chips.locator('[aria-current="page"]')).toHaveText("IT strategy and leadership");
+    await expect(chips.locator('[aria-current="page"]')).toHaveText("Leadership and Management");
     await expect(page.locator(".page-hero").getByRole("navigation", { name: "Breadcrumb" })).toContainText("Ignova Insights");
     await page.getByRole("link", { name: "All articles" }).first().click();
     await expect(page).toHaveURL(`${REAL}/insights/`);
@@ -142,10 +142,10 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
   });
 
   test("a category with articles lists them, and one without says so", async ({ page }) => {
-    await page.goto(`${SAMPLE}/insights/category/joiners-movers-leavers/`);
+    await page.goto(`${SAMPLE}/insights/category/employee-lifecycle-management/`);
     await expect(page.locator("article.art-card")).toHaveCount(2);
     await expect(page.getByText("2 articles in this category.")).toBeVisible();
-    await page.goto(`${SAMPLE}/insights/category/it-strategy-and-leadership/`);
+    await page.goto(`${SAMPLE}/insights/category/leadership-and-management/`);
     await expect(page.getByRole("status")).toContainText("No articles in this category yet");
   });
 
@@ -159,7 +159,7 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     await face(`${SAMPLE}/insights/`)();
     await face(`${SAMPLE}/insights/test-leavers/`)();
     expect(await page.locator(".crumbs ol").evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
-    await face(`${SAMPLE}/insights/category/joiners-movers-leavers/`)();
+    await face(`${SAMPLE}/insights/category/employee-lifecycle-management/`)();
     expect(await page.locator(".crumbs ol").evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
   });
 });

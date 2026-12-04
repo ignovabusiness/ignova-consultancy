@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { AREAS, areaBySlug, areaHref, offeringHref } from "./services";
 
 describe("the services list", () => {
-  it("has four areas and 14 offerings, the specialism last", () => {
-    expect(AREAS.map((a) => a.name)).toEqual(["ITSM consultancy", "Automation and productivity", "IT strategy and leadership", "Joiners, movers, leavers and returns"]);
-    expect(AREAS.flatMap((a) => a.offerings)).toHaveLength(14);
+  it("has the four areas in 08's order, by their formal names, with 16 offerings (DEC-403)", () => {
+    expect(AREAS.map((a) => a.name)).toEqual(["ITSM Consultancy", "Employee Lifecycle Management", "Automation and Productivity", "Leadership and Management"]);
+    expect(AREAS.map((a) => a.slug)).toEqual(["itsm-consultancy", "employee-lifecycle-management", "automation-and-productivity", "leadership-and-management"]);
+    expect(AREAS.flatMap((a) => a.offerings)).toHaveLength(16);
   });
 
   it("gives every offering a unique section id that is safe in an address", () => {
@@ -14,8 +15,8 @@ describe("the services list", () => {
   });
 
   it("links an offering to its section on the area page", () => {
-    const area = areaBySlug("joiners-movers-leavers")!;
-    expect(areaHref(area)).toBe("/services/joiners-movers-leavers/");
-    expect(offeringHref(area, area.offerings[2])).toBe("/services/joiners-movers-leavers/#leavers");
+    const area = areaBySlug("employee-lifecycle-management")!;
+    expect(areaHref(area)).toBe("/services/employee-lifecycle-management/");
+    expect(offeringHref(area, area.offerings[3])).toBe("/services/employee-lifecycle-management/#equipment-returns");
   });
 });

@@ -47,7 +47,7 @@ describe("the inner page hero", () => {
     expect(html).toMatch(/href="\/book\/?"/);
     expect(html).toContain(">Contact us</a>");
     expect(html).toContain(HERO_NOTE);
-    expect(HERO_NOTE).toBe("A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.");
+    expect(HERO_NOTE).toBe("A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.");
   });
 
   it("leaves the buttons out when the panel carries the page's action", () => {

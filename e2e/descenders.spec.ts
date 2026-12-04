@@ -7,7 +7,7 @@ import { REAL, SAMPLE } from "./urls";
 const PAGES = [
   `${REAL}/`,
   `${REAL}/services/`,
-  `${REAL}/services/joiners-movers-leavers/`,
+  `${REAL}/services/employee-lifecycle-management/`,
   `${REAL}/about/`,
   `${REAL}/book/`,
   `${REAL}/contact/`,
@@ -15,7 +15,7 @@ const PAGES = [
   `${REAL}/no-such-page/`,
   `${SAMPLE}/insights/`,
   `${SAMPLE}/insights/test-leavers/`,
-  `${SAMPLE}/insights/category/joiners-movers-leavers/`,
+  `${SAMPLE}/insights/category/employee-lifecycle-management/`,
 ];
 
 // The reference: no wipe clip, and none of the sections that clip their overflow (the plates, the heroes, the page).

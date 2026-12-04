@@ -56,7 +56,7 @@ describe("Book", () => {
     expect(html).toMatch(/<b>Length:<\/b> 30 minutes/);
     expect(html).toMatch(/<b>Where:<\/b> over Teams/);
     expect(html).toMatch(/<b>Who:<\/b> you and whoever runs the process with you; no preparation needed/);
-    expect(text(html)).toContain("If it is useful, a free 60-minute discovery call about one piece of work, then a high-level Statement of Work within 5 working days");
+    expect(text(html)).toContain("If it is useful, a free 60-minute discovery session about one piece of work, then a high-level Statement of Work within five working days");
     expect(text(html)).not.toMatch(/remote, by video call|one-hour deep dive|Email us/);
     expect([...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1])).toEqual(["page-hero dark dark-hero", "plate white", "plate chalk"]);
     expect(html).not.toMatch(/class="[^"]*\b(close|end)\b/);
@@ -64,7 +64,7 @@ describe("Book", () => {
 
   it("has one main heading, then h2s only: the panel, the three statement lists, How we work with you", async () => {
     const html = await render(URL);
-    expect([...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1]))).toEqual(["A free, remote call about one of your services or processes"]);
+    expect([...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1]))).toEqual(["A free 30-minute consultation about one of your services or processes"]);
     expect([...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]))).toEqual(["Choose a time", "What the call covers", "The practical details", "What happens after you book", "How we work with you"]);
   });
 });

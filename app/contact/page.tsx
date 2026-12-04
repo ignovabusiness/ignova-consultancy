@@ -24,10 +24,10 @@ export default function Contact() {
       <PageHero
         label="Contact"
         title="Talk to Ignova"
-        lede="To contact an ITSM consultant, the quickest way is a free consultation: a call over Teams at a time you choose. Or write to us and we reply by email."
+        lede="To contact an IT Service Management (ITSM) consultant, the quickest way is a free 30-minute consultation: a call over Teams at a time you choose. Or write to us and we reply by email."
         actions={
           <Link className="btn primary big" href="/book/" data-forward>
-            Book a free consultation
+            Book a free 30-minute consultation
           </Link>
         }
         extra={

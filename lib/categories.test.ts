@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { categories, categoryHref } from "./categories";
 
 describe("the Insights categories", () => {
-  it("are the four confirmed by the Founder, in the services' order", () => {
-    expect(categories().map((c) => c.name)).toEqual(["ITSM consultancy", "Automation and productivity", "IT strategy and leadership", "Joiners, movers, leavers and returns"]);
+  it("are the four service areas, by their formal names, in the services' order (DEC-403)", () => {
+    expect(categories().map((c) => c.name)).toEqual(["ITSM Consultancy", "Employee Lifecycle Management", "Automation and Productivity", "Leadership and Management"]);
   });
 
   it("each have a page address", () => {
-    expect(categoryHref({ slug: "joiners-movers-leavers" })).toBe("/insights/category/joiners-movers-leavers/");
+    expect(categoryHref({ slug: "employee-lifecycle-management" })).toBe("/insights/category/employee-lifecycle-management/");
   });
 });

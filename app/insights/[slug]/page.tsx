@@ -53,6 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * the text at 38rem a line with the author card and Share on LinkedIn beside it from 1024px (one share link shows at a
  * time); the picture only when the article has one of its own; then "Related articles" on grey, and the close.
  */
+/** The first paragraph of the company documents' standard About text (03), used unchanged. */
+const ABOUT_IGNOVA =
+  "Ignova is an independent IT Service Management consultancy based in the UK, helping SMEs understand their IT services, identify opportunities for improvement and make practical changes. We specialise in employee lifecycle processes, including joiners, movers, leavers and equipment returns.";
+
 export default async function ArticlePage({ params }: Props) {
   const list = articles();
   const a = articleBySlug((await params).slug, list);
@@ -102,6 +106,11 @@ export default async function ArticlePage({ params }: Props) {
                     {bio && <p className="small muted">{bio}</p>}
                   </div>
                 </aside>
+                {/* DEC-403 (03, "the end of articles"; C4): the first paragraph of 03's standard About text only, so the
+                    side column stays shorter than the window at 1024x768. */}
+                <p className="small about-ignova">
+                  <b>About Ignova.</b> {ABOUT_IGNOVA}
+                </p>
                 <ShareOnLinkedIn path={articleHref(a)} />
               </>
             }

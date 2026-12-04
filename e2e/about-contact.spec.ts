@@ -54,7 +54,7 @@ test("About: the plates in order, the page's buttons in the hero and at the end"
 
 test("Contact: the consultation only in the hero, then the panel; no form", async ({ page }) => {
   await page.goto(`${REAL}/contact/`);
-  await expect(page.locator(".page-hero .copy .btn")).toHaveText(["Book a free consultation"]);
+  await expect(page.locator(".page-hero .copy .btn")).toHaveText(["Book a free 30-minute consultation"]);
   await expect(page.locator("aside.hero-panel")).toHaveAccessibleName("Write to us");
   await expect(page.locator("main form, main input")).toHaveCount(0);
   await expect(page.locator(".hero-panel").getByRole("link", { name: "privacy@ignova.co.uk" })).toHaveAttribute("href", "mailto:privacy@ignova.co.uk");
@@ -64,7 +64,7 @@ test("404: the dark hero with the two ways on, and a 404 status", async ({ page 
   const res = await page.goto(`${REAL}/no-such-page/`);
   expect(res?.status()).toBe(404);
   await expect(page.locator("main h1")).toHaveText("This page does not exist");
-  await expect(page.locator("main .btn")).toHaveText(["Go to the home page", "See our services"]);
+  await expect(page.locator("main .btn")).toHaveText(["Go to the home page", "Explore our services"]);
   await expect(page.locator("main aside")).toHaveCount(0);
 });
 

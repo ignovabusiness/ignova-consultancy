@@ -19,11 +19,11 @@ describe("the Insights structured data and previews", () => {
       dateModified: "2026-11-09",
       image: `${SITE_URL}/insights/og/a.png`,
       mainEntityOfPage: `${SITE_URL}/insights/a/`,
-      articleSection: "ITSM consultancy",
+      articleSection: "ITSM Consultancy",
       keywords: "leavers, returns",
       publisher: { "@id": `${SITE_URL}/#organization` },
     });
-    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Ignova Insights", "ITSM consultancy", "Test article"]);
+    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Ignova Insights", "ITSM Consultancy", "Test article"]);
   });
 
   it("credit Ignova, never a placeholder name, until the author's real name is in", () => {

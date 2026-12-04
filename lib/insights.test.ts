@@ -24,7 +24,7 @@ describe("an Insights article file", () => {
       KNOWN,
     );
     expect(a).toMatchObject({ slug: "a-test", title: "Test article", date: "2026-11-01", updated: "2026-11-05", image: "/insights/a.png", imageAlt: "A picture", featured: true, draft: false, tags: ["leavers"], minutes: 1 });
-    expect(a.category.name).toBe("ITSM consultancy");
+    expect(a.category.name).toBe("ITSM Consultancy");
     expect(a.author.slug).toBe("founder");
     expect(a.html).toContain("<blockquote>");
     expect(a.html).toContain("&lt;script&gt;");
@@ -82,11 +82,11 @@ describe("the published articles", () => {
 
   it("lead with the newest featured one, and relate the same category first", () => {
     const f = folder({
-      "j1.md": article({ title: "J1", date: "2026-11-04", category: "joiners-movers-leavers" }),
-      "j2.md": article({ title: "J2", date: "2026-11-03", category: "joiners-movers-leavers", featured: true }),
+      "j1.md": article({ title: "J1", date: "2026-11-04", category: "employee-lifecycle-management" }),
+      "j2.md": article({ title: "J2", date: "2026-11-03", category: "employee-lifecycle-management", featured: true }),
       "i1.md": article({ title: "I1", date: "2026-11-05", featured: true }),
       "i2.md": article({ title: "I2", date: "2026-11-01" }),
-      "j3.md": article({ title: "J3", date: "2026-11-02", category: "joiners-movers-leavers" }),
+      "j3.md": article({ title: "J3", date: "2026-11-02", category: "employee-lifecycle-management" }),
     });
     try {
       const list = articles(f.dir, KNOWN);
@@ -107,9 +107,10 @@ describe("the small helpers", () => {
   });
 
   it("put a category's name in a sentence without breaking capitals", () => {
-    expect(inSentence("Joiners, movers, leavers and returns")).toBe("joiners, movers, leavers and returns");
-    expect(inSentence("IT strategy and leadership")).toBe("IT strategy and leadership");
-    expect(inSentence("ITSM consultancy")).toBe("ITSM consultancy");
+    expect(inSentence("Employee Lifecycle Management")).toBe("employee lifecycle management");
+    expect(inSentence("Leadership and Management")).toBe("leadership and management");
+    expect(inSentence("ITSM Consultancy")).toBe("ITSM consultancy");
+    expect(inSentence("IT service desks")).toBe("IT service desks");
   });
 
   it("write dates as people read them", () => {
@@ -117,7 +118,7 @@ describe("the small helpers", () => {
   });
 
   it("give the leaver category its own closing question, and every other the general one", () => {
-    expect(closeFor({ slug: "joiners-movers-leavers" }).title).toBe("Is this your leaver process?");
+    expect(closeFor({ slug: "employee-lifecycle-management" }).title).toBe("Is this your leaver process?");
     expect(closeFor({ slug: "itsm-consultancy" }).title).toBe("Rather talk it through?");
     expect(closeFor().title).toBe("Rather talk it through?");
   });

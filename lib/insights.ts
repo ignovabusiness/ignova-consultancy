@@ -145,8 +145,11 @@ export const SEARCH_INDEX_PATH = "/insights/search-index.json";
 export const ogImagePath = (key: string) => `/insights/og/${key}.png`;
 export const OG_SIZE = { width: 1200, height: 627 } as const;
 
-/** A category's name inside a sentence: "Joiners, movers…" becomes "joiners, movers…", but "IT strategy…" stays. */
-export const inSentence = (name: string) => (/^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name);
+/**
+ * A category's name inside a sentence (DEC-403: formal names in title case, sentence case in prose): "Employee Lifecycle
+ * Management" becomes "employee lifecycle management", but the capitals of "ITSM" and "IT" stay.
+ */
+export const inSentence = (name: string) => name.replace(/\b[A-Z][a-z]+/g, (w) => w.toLowerCase());
 
 /** With no articles yet the export still needs one article address: a stand-in that is never linked and says "not found". */
 export const NO_ARTICLES = "no-articles-yet";
@@ -161,7 +164,7 @@ export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDa
  */
 const CLOSE_DEFAULT = { title: "Rather talk it through?", text: "A free, 30-minute consultation over Teams about the process you have in mind." };
 const CLOSE_BY_CATEGORY: Record<string, { title: string; text: string }> = {
-  "joiners-movers-leavers": {
+  "employee-lifecycle-management": {
     title: "Is this your leaver process?",
     text: "A free, 30-minute consultation over Teams about how it runs in your organisation today. No obligation, no hard sell.",
   },

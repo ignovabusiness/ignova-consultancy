@@ -9,8 +9,8 @@ import type { Category } from "./categories";
  * site shows only what the Founder writes (no invented articles anywhere a visitor can see them).
  */
 export const CATEGORIES: Category[] = [
-  { slug: "itsm-consultancy", name: "ITSM consultancy", description: "" },
-  { slug: "joiners-movers-leavers", name: "Joiners, movers, leavers and returns", description: "" },
+  { slug: "itsm-consultancy", name: "ITSM Consultancy", description: "" },
+  { slug: "employee-lifecycle-management", name: "Employee Lifecycle Management", description: "" },
 ];
 export const AUTHORS: Author[] = [
   { slug: "founder", name: "[Founder's name]", role: "Founder, Ignova", experience: "", bio: "[A short bio]", photo: "", photoAlt: "", qualifications: [] },

@@ -9,7 +9,7 @@ const WIDTHS = [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
 ];
-const AREA_PAGES = ["itsm-consultancy", "automation-and-productivity", "it-strategy-and-leadership", "joiners-movers-leavers"];
+const AREA_PAGES = ["itsm-consultancy", "employee-lifecycle-management", "automation-and-productivity", "leadership-and-management"];
 
 for (const viewport of WIDTHS) {
   test.describe(`Services at ${viewport.width}px wide`, () => {
@@ -50,14 +50,14 @@ test.describe("Services, the content", () => {
     await expect(page.locator("h1")).toHaveText("Advice and guidance on IT service management, automation and strategy");
     await expect(page.locator(".hero-panel dt")).toHaveText(["Areas", "Specialism", "How", "Starts with"]);
     await expect(page.locator("#areas .row")).toHaveCount(4);
-    for (const name of ["ITSM consultancy", "Automation and productivity", "IT strategy and leadership", "Joiners, movers, leavers and returns"]) {
+    for (const name of ["ITSM Consultancy", "Employee Lifecycle Management", "Automation and Productivity", "Leadership and Management"]) {
       await expect(page.getByRole("link", { name: `See the page on ${name} →` })).toHaveCount(1);
     }
     await expect(page.locator("#how-it-works .label-caps").first()).toHaveText("How it works");
     await expect(page.locator("#how-it-works h2")).toHaveText("How we work with you");
     await expect(page.locator("#how-it-works .step-card, #how-it-works .stair")).toHaveCount(4);
     const close = page.locator(".page-close");
-    await expect(close.getByRole("link", { name: "Book a free consultation" })).toBeVisible();
+    await expect(close.getByRole("link", { name: "Book a free 30-minute consultation" })).toBeVisible();
     await expect(close.getByRole("link", { name: "Contact us" })).toBeVisible();
   });
 
@@ -105,6 +105,49 @@ test.describe("Services, the content", () => {
       expect(await button.evaluate((b) => getComputedStyle(b).whiteSpace), path).toBe("nowrap");
       const height = await button.evaluate((b) => b.getBoundingClientRect().height);
       expect(height, path).toBeLessThan(48);
+    }
+  });
+
+  test("DEC-403: the company documents' wording, the drafts marked, and the hero note", async ({ page }) => {
+    await page.goto(`${REAL}/services/leadership-and-management/`);
+    await expect(page.locator("h1")).toHaveText("Better leadership, stronger teams");
+    await expect(page.locator(".page-hero .label-caps").first()).toHaveText("Leadership and Management");
+    await expect(page.locator("main h2")).toContainText(["Management coaching", "Culture assessment", "Business case generation"]);
+    // The PM's ruling on F5: the drafted lists are on the page, marked, until the Founder confirms them.
+    for (const id of ["management-coaching", "culture-assessment"]) {
+      await expect(page.locator(`#${id} .draft-marker`)).toHaveText("Draft for the Founder's review");
+      await expect(page.locator(`#${id} .stmt-list li`).first()).toBeVisible();
+    }
+    await expect(page.locator("#business-cases .draft-marker")).toHaveCount(0);
+    await expect(page.locator(".page-hero p.note")).toHaveText("A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.");
+    await page.goto(`${REAL}/services/itsm-consultancy/`);
+    await expect(page.locator("main section[id] h2")).toHaveText(["Process design and improvement", "Assessment and health checks", "Service desk implementation", "Platforms we have hands-on experience with"]);
+    await expect(page.locator(".page-hero .lede")).toContainText("IT Service Management (ITSM)");
+    await page.goto(`${REAL}/services/employee-lifecycle-management/`);
+    await expect(page.locator("main section[id] h2").first()).toHaveText("Joiners");
+    await expect(page.locator("#full-lifecycle h2")).toHaveText("Full lifecycle");
+    await expect(page.locator(".numeral").last()).toHaveText("05");
+    await page.goto(`${REAL}/services/automation-and-productivity/`);
+    await expect(page.locator(".page-hero .label-caps").first()).toHaveText("Automation and Productivity");
+    await expect(page.locator("main section[id] h2")).toHaveText(["Automation recommendations", "Workflow simplification", "Automation design and rollout", "Productivity tool optimisation", "Handover and ongoing improvement"]);
+    await expect(page.locator(".draft-marker")).toHaveCount(2);
+    await expect(page.locator("#productivity-tools .draft-marker, #handover .draft-marker")).toHaveCount(2);
+  });
+
+  test("DEC-403 C1: on a phone the longer Book button keeps its size, fills the column and wraps to two lines", async ({ page }) => {
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const path of ["/services/", "/contact/"]) {
+        await page.goto(`${REAL}${path}`);
+        const button = page.locator(".page-hero .btn.primary.big");
+        await expect(button).toContainText("Book a free 30-minute consultation");
+        const box = (await button.boundingBox())!;
+        const column = (await page.locator(".page-hero .copy").boundingBox())!;
+        expect(Math.round(box.width), `${path} at ${width}`).toBe(Math.round(column.width));
+        expect(box.height, `${path} at ${width}`).toBeGreaterThanOrEqual(52);
+        expect(await button.evaluate((b) => getComputedStyle(b).textWrap || getComputedStyle(b).getPropertyValue("text-wrap-style")), path).toContain("balance");
+        await expectNoOverflow(page, `${path} at ${width}`);
+      }
     }
   });
 });

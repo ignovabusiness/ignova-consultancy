@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Home's note under the hero's buttons, shown in every hero (the PM's alignment with Home, DEC-402). */
-export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligation or commitment needed. Offered to businesses based in the UK.";
+export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.";
 
 /**
  * An inner page's hero (DEC-402): Home's dark dotted hero with the page's label, its heading (smaller than Home's
@@ -46,7 +46,7 @@ export function PageHero({
               {actions ?? (
                 <>
                   <Link className="btn primary big" href="/book/" data-forward>
-                    Book a free consultation
+                    Book a free 30-minute consultation
                   </Link>
                   <Link className="btn secondary big on-dark" href="/contact/">
                     Contact us

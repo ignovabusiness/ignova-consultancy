@@ -26,7 +26,7 @@ export default function NotFound() {
               Go to the home page
             </Link>
             <Link className="btn secondary big on-dark" href="/services/">
-              See our services
+              Explore our services
             </Link>
           </>
         }

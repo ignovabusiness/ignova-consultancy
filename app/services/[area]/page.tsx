@@ -54,9 +54,21 @@ export default async function AreaPage({ params }: Props) {
 
       {content.sections.map((s, i) => (
         <Plate theme={i % 2 === 0 ? "white" : "grey"} id={s.id} key={s.id}>
+          {s.oldId && <span id={s.oldId} className="old-anchor" />}
           <div className="wrap">
-            <NumberedOpener number={sectionNumber(i)} heading={name(s.id)} ledes={<p className="lede">{s.lede}</p>} />
+            <NumberedOpener
+              number={sectionNumber(i)}
+              heading={name(s.id)}
+              ledes={
+                <>
+                  <p className="lede">{s.lede}</p>
+                  {s.more && <p>{s.more}</p>}
+                </>
+              }
+            />
             {s.chips && <ChipSet label={s.chips.label} items={s.chips.items} />}
+            {/* DEC-403 (the PM's ruling on F5): drafted blocks say so until the Founder confirms them. */}
+            {s.draft && <p className="draft-marker">Draft for the Founder&apos;s review</p>}
             <div className="stmts two">
               {s.cards.map((c, j) => (
                 <StatementList key={c.title} label={c.title} points={c.points} delayMs={j * 110} />

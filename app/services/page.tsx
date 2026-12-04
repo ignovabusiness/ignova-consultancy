@@ -17,14 +17,14 @@ export const metadata: Metadata = seoMetadata("/services/");
 const STAGGER = 110;
 
 const IN_SHORT = [
-  ["Areas", "ITSM · Automation · Strategy and leadership"],
-  ["Specialism", "Joiners, movers, leavers, returns"],
+  ["Areas", "ITSM consultancy · Employee lifecycle management · Automation and productivity · Leadership and management"],
+  ["Specialism", "Joiners, movers, leavers and equipment returns"],
   ["How", "Advice and guidance; your team owns the change"],
-  ["Starts with", "A free consultation over Teams"],
+  ["Starts with", "A free 30-minute consultation over Teams"],
 ] as const;
 
 /**
- * The Services hub (DEC-402 batch 1): the inner hero with "In short" beside it, the four areas as Home's rows, the
+ * The Services hub (DEC-402 batch 1; the four areas of DEC-403): the inner hero with "In short" beside it, the four areas as Home's rows, the
  * shared "How we work with you" steps and the dark close.
  */
 export default function Services() {
@@ -33,8 +33,8 @@ export default function Services() {
       <PageMotion />
       <PageHero
         label="Services"
-        title="Advice and guidance on IT service management, automation and strategy"
-        lede="Our ITSM consulting services: three service areas and one specialism. Each page sets out the offerings as sections, with what we look at and how we help. We guide and advise; your team keeps ownership of the change."
+        title="Advice and guidance on IT service management, automation and leadership"
+        lede="Our IT Service Management (ITSM) consultancy in four service areas, with employee lifecycle management as our specialism. Each page sets out the offerings as sections, with what we look at and how we help. We advise and guide; your team keeps ownership of the change."
         aside={
           <HeroPanel title="In short">
             <KeyValueList items={IN_SHORT} />

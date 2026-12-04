@@ -6,8 +6,8 @@ import { splitFrontmatter } from "./frontmatter";
 export type Category = { slug: string; name: string; description: string };
 
 const DIR = path.join(process.cwd(), "content", "categories");
-/** The order the categories are shown in: the services' order, then any added later, by name. */
-const ORDER = ["itsm-consultancy", "automation-and-productivity", "it-strategy-and-leadership", "joiners-movers-leavers"];
+/** The order the categories are shown in: the services' order (08's, DEC-403), then any added later, by name. */
+const ORDER = ["itsm-consultancy", "employee-lifecycle-management", "automation-and-productivity", "leadership-and-management"];
 
 /** Every category, read at build time. */
 export function categories(dir = DIR): Category[] {

@@ -43,8 +43,8 @@ describe("the Insights parts", () => {
   it("mark the current category, or All", () => {
     const all = renderToStaticMarkup(<CategoryChips list={CATEGORIES} />);
     expect(all).toContain('<a class="chip on" aria-current="page" href="/insights">All</a>');
-    const one = renderToStaticMarkup(<CategoryChips list={CATEGORIES} current="joiners-movers-leavers" />);
-    expect(one).toContain('<a class="chip on" aria-current="page" href="/insights/category/joiners-movers-leavers">Joiners, movers, leavers and returns</a>');
+    const one = renderToStaticMarkup(<CategoryChips list={CATEGORIES} current="employee-lifecycle-management" />);
+    expect(one).toContain('<a class="chip on" aria-current="page" href="/insights/category/employee-lifecycle-management">Employee Lifecycle Management</a>');
     expect(one).toContain('<a class="chip" href="/insights">All</a>');
   });
 

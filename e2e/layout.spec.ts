@@ -8,9 +8,9 @@ import { REAL, SAMPLE } from "./urls";
 const PAGES = [
   ...STATIC_PAGES.map((p) => `${REAL}${p.path}`),
   `${REAL}/insights/`,
-  `${REAL}/insights/category/joiners-movers-leavers/`,
+  `${REAL}/insights/category/employee-lifecycle-management/`,
   `${SAMPLE}/insights/`,
-  `${SAMPLE}/insights/category/joiners-movers-leavers/`,
+  `${SAMPLE}/insights/category/employee-lifecycle-management/`,
   `${SAMPLE}/insights/test-leavers/`,
 ];
 const WIDTHS = [

@@ -4,9 +4,12 @@
  */
 export const COMPANY = {
   name: "Ignova Limited",
+  tradingName: "Ignova",
   number: "17618398",
+  type: "Private company limited by shares",
+  incorporated: "3 December 2026",
   registeredIn: "England and Wales",
-  office: { street: "Suite A, 82 James Carter Road", locality: "Mildenhall", region: "Suffolk", country: "United Kingdom", postcode: "IP28 7DE" },
+  office: { street: "82a James Carter Road", locality: "Mildenhall", region: "Suffolk", country: "United Kingdom", postcode: "IP28 7DE" },
 } as const;
 
 /** The registered office on one line, in the usual UK order: postcode, then country. */

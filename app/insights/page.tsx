@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const HERO = {
   label: INSIGHTS_TITLE,
   title: "Plain advice on IT service management, written to be used",
-  lede: "Our IT service management blog: articles on processes, platforms, automation and leadership, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.",
+  lede: "Our IT Service Management (ITSM) blog: articles on processes, platforms, automation, leadership and management, with a particular interest in joiners, movers, leavers and equipment returns. Written by the Founder.",
 };
 
 /**
