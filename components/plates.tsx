@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { keepNode } from "./keep";
 
 /**
  * The pieces of the site's page layout (DEC-400 part B, design e7; shared with every page by DEC-402). Each section is
@@ -36,7 +37,7 @@ export function Label({ children, square = true, as: Tag = "p", className }: { c
 export function WipeHeading({ children }: { children: ReactNode }) {
   return (
     <h2 data-wipe="">
-      <span className="w">{children}</span>
+      <span className="w">{keepNode(children)}</span>
     </h2>
   );
 }
