@@ -247,7 +247,9 @@ export function Header() {
           </Link>
         ))}
         <Link href="/book/" aria-current={current("/book/")} onClick={close}>
-          Book a free <span className="nowrap">30-minute</span> consultation
+          <span>
+            Book a free <span className="nowrap">30-minute</span> consultation
+          </span>
         </Link>
       </nav>
     </header>

@@ -39,7 +39,9 @@ export default function Home() {
             </p>
             <div className="actions">
               <Link className="btn primary big" href="/book/" data-forward>
-                Book a free <span className="nowrap">30-minute</span> consultation
+                <span>
+                  Book a free <span className="nowrap">30-minute</span> consultation
+                </span>
               </Link>
               <Link className="btn secondary big on-dark" href="/services/">
                 Explore our services
@@ -198,7 +200,9 @@ export default function Home() {
           </p>
           <div className="actions">
             <Link className="btn primary big" href="/book/" data-forward>
-              Book a free <span className="nowrap">30-minute</span> consultation
+              <span>
+                Book a free <span className="nowrap">30-minute</span> consultation
+              </span>
             </Link>
             <Link className="btn secondary big on-dark" href="/contact/">
               Contact us

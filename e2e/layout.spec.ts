@@ -82,6 +82,9 @@ test.describe('"30-minute" stays on one line in the Book links (BUG-299)', () =>
             .flatMap((a) => {
               const word = [...a.querySelectorAll(".nowrap")].find((s) => s.textContent === "30-minute");
               if (!word) return [`${a.textContent?.trim()}: no unbreakable "30-minute"`];
+              // In a flex link (the buttons, the phone menu) the label must be one item, or "Book a free", "30-minute"
+              // and "consultation" sit side by side as three columns.
+              if (word.parentElement === a && getComputedStyle(a).display.includes("flex")) return [`${a.textContent?.trim()}: the label is split into flex items`];
               const lines = new Set([...word.getClientRects()].map((r) => Math.round(r.top)));
               return lines.size > 1 ? [`${a.textContent?.trim()}: "30-minute" on ${lines.size} lines`] : [];
             }),
