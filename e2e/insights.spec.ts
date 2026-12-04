@@ -72,7 +72,7 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     await expect(page.locator("article.art-card")).toHaveCount(1);
     await expect(page.locator("article.art-card")).toContainText("[Test] What a service catalogue is for");
     await expect(page).toHaveURL(`${SAMPLE}/insights/?q=catalogue`);
-    await box.fill("leavers returns");
+    await box.fill("employee lifecycle");
     await box.press("Enter");
     await expect(page.locator("article.art-card")).toHaveCount(2);
     await box.fill("onboarding spreadsheets");
@@ -120,7 +120,7 @@ test.describe("Insights with test articles (a throwaway copy)", () => {
     const problems = await watch(page);
     await page.goto(`${SAMPLE}/insights/test-leavers/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("[Test] Why leaver processes fail quietly");
-    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Joiners, movers, leavers and returns");
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Employee Lifecycle Management");
     await expect(page.locator(".article-body blockquote")).toHaveText("A pull quote for the test.");
     await expect(page.locator(".article-body")).toContainText("Some <b>raw HTML</b>, shown as text.");
     await expect(page.locator(".article-body b")).toHaveCount(0);

@@ -47,7 +47,7 @@ test.describe("Services, the content", () => {
 
   test("the hub: four rows, each link names its area for screen readers, the shared steps and both close buttons", async ({ page }) => {
     await page.goto(`${REAL}/services/`);
-    await expect(page.locator("h1")).toHaveText("Advice and guidance on IT service management, automation and strategy");
+    await expect(page.locator("h1")).toHaveText("Advice and guidance on IT service management, automation and leadership");
     await expect(page.locator(".hero-panel dt")).toHaveText(["Areas", "Specialism", "How", "Starts with"]);
     await expect(page.locator("#areas .row")).toHaveCount(4);
     for (const name of ["ITSM Consultancy", "Employee Lifecycle Management", "Automation and Productivity", "Leadership and Management"]) {
