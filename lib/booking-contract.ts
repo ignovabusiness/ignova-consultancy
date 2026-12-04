@@ -37,13 +37,18 @@ export type SlotDay = { date: string; label: string; times: Slot[] };
 /** GET /api/book/slots?from=YYYY-MM-DD → 200. */
 export type SlotsResponse = { days: SlotDay[] };
 
-/** A booking question, as Bookings holds it. `choices` is present (and non-empty) only when `type` is "choice". */
+/**
+ * A booking question, as Bookings holds it. `choices` is present (and non-empty) only when `type` is "choice".
+ * `multiline` is true for a text question answered in a text area (line breaks allowed); false for a single line, and
+ * always false for a choice. Bookings' own question types do not say, so the function decides and the form follows.
+ */
 export type Question = {
   id: string;
   label: string;
   type: "text" | "choice";
   required: boolean;
   maxLength: number;
+  multiline: boolean;
   choices?: string[];
 };
 /** GET /api/book/questions → 200. */
@@ -87,7 +92,7 @@ export const showsFallback = (code: ErrorCode) => FALLBACK_CODES.includes(code);
 
 export const NAME_MAX = 100;
 export const EMAIL_MAX = 254;
-// Control characters (C0, DEL, C1) are refused everywhere; a long answer may hold line breaks.
+// Control characters (C0, DEL, C1) are refused everywhere, except line breaks in a multi-line answer.
 const CONTROL = /[\u0000-\u001f\u007f-\u009f]/;
 const CONTROL_EXCEPT_LINES = /[\u0000-\u0009\u000b\u000c\u000e-\u001f\u007f-\u009f]/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -125,7 +130,7 @@ export function invalidFields(body: unknown, questions: Question[]): string[] {
       const value = (raw ?? "").trim();
       if (!value) { if (q.required) bad.add(q.id); continue; }
       if (q.type === "choice") { if (!q.choices?.includes(value)) bad.add(q.id); continue; }
-      if (value.length > q.maxLength || CONTROL_EXCEPT_LINES.test(value)) bad.add(q.id);
+      if (value.length > q.maxLength || (q.multiline ? CONTROL_EXCEPT_LINES : CONTROL).test(value)) bad.add(q.id);
     }
   }
   return [...bad];

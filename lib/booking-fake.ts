@@ -20,12 +20,12 @@ import {
 export type FakeScenario = "ok" | "slot_taken" | "turnstile_failed" | "rate_limited" | "unavailable" | "not_configured" | "no_times";
 
 export const FAKE_QUESTIONS: Question[] = [
-  { id: "q-organisation", label: "Organisation name", type: "text", required: true, maxLength: 100 },
-  { id: "q-job-title", label: "Job title", type: "text", required: true, maxLength: 100 },
-  { id: "q-sector", label: "Sector", type: "choice", required: true, maxLength: 100, choices: ["Public sector", "Private sector", "Charity or not-for-profit"] },
-  { id: "q-size", label: "Organisation size", type: "choice", required: true, maxLength: 100, choices: ["1 to 49", "50 to 249", "250 to 999", "1,000 or more"] },
-  { id: "q-department", label: "Department", type: "choice", required: false, maxLength: 100, choices: ["Technology", "Operations", "Finance", "Other"] },
-  { id: "q-discuss", label: "What would you like to discuss?", type: "text", required: true, maxLength: 1000 },
+  { id: "q-organisation", label: "Organisation name", type: "text", required: true, maxLength: 100, multiline: false },
+  { id: "q-job-title", label: "Job title", type: "text", required: true, maxLength: 100, multiline: false },
+  { id: "q-sector", label: "Sector", type: "choice", required: true, maxLength: 100, multiline: false, choices: ["Public sector", "Private sector", "Charity or not-for-profit"] },
+  { id: "q-size", label: "Organisation size", type: "choice", required: true, maxLength: 100, multiline: false, choices: ["1 to 49", "50 to 249", "250 to 999", "1,000 or more"] },
+  { id: "q-department", label: "Department", type: "choice", required: false, maxLength: 100, multiline: false, choices: ["Technology", "Operations", "Finance", "Other"] },
+  { id: "q-discuss", label: "What would you like to discuss?", type: "text", required: true, maxLength: 1000, multiline: true },
 ];
 
 const json = (status: number, body: unknown) =>

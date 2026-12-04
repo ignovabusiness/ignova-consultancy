@@ -41,6 +41,9 @@ describe("invalidFields", () => {
     a["q-organisation"] = "Bad\u0007name";
     expect(invalidFields({ ...good(), answers: a }, FAKE_QUESTIONS).sort()).toEqual(["q-discuss", "q-job-title", "q-organisation"]);
   });
+  it("allows line breaks only in a multi-line answer", () => {
+    expect(invalidFields({ ...good(), answers: { ...good().answers, "q-job-title": "Head of\nOperations" } }, FAKE_QUESTIONS)).toEqual(["q-job-title"]);
+  });
   it("lets an optional question be left out", () => expect(good().answers).not.toHaveProperty("q-department"));
   it("refuses a body that is not an object", () => expect(invalidFields([], FAKE_QUESTIONS)).toEqual(["body"]));
 });
