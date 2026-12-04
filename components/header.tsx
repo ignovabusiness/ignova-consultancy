@@ -178,7 +178,7 @@ export function Header() {
                 <Link className="link" href="/services/" onClick={close}>
                   Explore all services
                 </Link>
-                <Link className="link" href="/book/" onClick={close}>
+                <Link className="link" href="/book/" aria-current={current("/book/")} onClick={close}>
                   <Keep>Book a free 30-minute consultation</Keep>
                 </Link>
               </div>
