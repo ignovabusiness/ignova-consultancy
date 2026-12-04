@@ -1,5 +1,5 @@
 {
- "about": "DEC-402 batches 1 to 3: every visitor text in main 516ebdff's sources for the Services hub, the four area pages, Book, About (with content/authors/founder.md), Contact, Company details, the five legal pages, the 404 page and Ignova Insights (its list, categories and article pages, from the design ff533423 checker's sources, without lib/insights.ts's build error messages), after the Product Manager's tier 1 substitutions (site_words.SUBS) and without the hub's three replaced steps (HUB_STEPS_REPLACED), extracted as the Designer's check_words.py does (design 4e3d1101, project/design/consultancy-home/site/), with one fix: its comment stripping ran a // comment to the end of the file, so the page sources' own texts are included here. Each text must appear on at least one of its pages. onlyWhen: shown only in another state of the page (a launch build with a Microsoft Bookings link; a named Founder without a photograph), checked by the unit tests instead. removed: texts the batch 2 review took off the page on purpose, kept here as the record. pages: a path on the real build, or \"sample:\" and a path on the throwaway copy with test articles (e2e/sites.mjs), for what only shows with articles; \"real:\" is the same as no prefix. DEC-403 (design 778ea2ee): the texts the company documents replaced moved to removed, with why; the new texts were added from their sources; the moved pages are listed at their new addresses.",
+ "about": "DEC-402 batches 1 to 3: every visitor text in main 516ebdff's sources for the Services hub, the four area pages, Book, About (with content/authors/founder.md), Contact, Company details, the five legal pages, the 404 page and Ignova Insights (its list, categories and article pages, from the design ff533423 checker's sources, without lib/insights.ts's build error messages), after the Product Manager's tier 1 substitutions (site_words.SUBS) and without the hub's three replaced steps (HUB_STEPS_REPLACED), extracted as the Designer's check_words.py does (design 4e3d1101, project/design/consultancy-home/site/), with one fix: its comment stripping ran a // comment to the end of the file, so the page sources' own texts are included here. Each text must appear on at least one of its pages. onlyWhen: shown only in another state of the page (a launch build with a Microsoft Bookings link; a named Founder without a photograph), checked by the unit tests instead. removed: texts the batch 2 review took off the page on purpose, kept here as the record. pages: a path on the real build, or \"sample:\" and a path on the throwaway copy with test articles (e2e/sites.mjs), for what only shows with articles; \"real:\" is the same as no prefix. DEC-403 (design 778ea2ee): the texts the company documents replaced moved to removed, with why; the new texts were added from their sources; the moved pages are listed at their new addresses. About (part B): About's replaced texts moved to \"removed\", with the new texts and 02's areas of expertise and professional foundations added; Home and the engagement steps are checked by e2e/home.spec.ts.",
  "texts": [
   {
    "source": "app/services/page.tsx",
@@ -1137,13 +1137,6 @@
   },
   {
    "source": "app/about/page.tsx",
-   "text": "Book a free consultation",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
    "text": "Company details",
    "pages": [
     "/about/"
@@ -1151,42 +1144,7 @@
   },
   {
    "source": "app/about/page.tsx",
-   "text": "Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it.",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
    "text": "How Ignova is run",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
-   "text": "IT service management consultancy",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
-   "text": "Ignova is an independent IT Service Management (ITSM) consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
-   "text": "Joiners, movers, leavers, returns",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "app/about/page.tsx",
-   "text": "Remotely, from the United Kingdom",
    "pages": [
     "/about/"
    ]
@@ -1229,13 +1187,6 @@
   {
    "source": "content/authors/founder.md",
    "text": "MBA (Distinction)",
-   "pages": [
-    "/about/"
-   ]
-  },
-  {
-   "source": "content/authors/founder.md",
-   "text": "Over 10 years in IT service management and IT operations leadership.",
    "pages": [
     "/about/"
    ]
@@ -2923,6 +2874,139 @@
    "pages": [
     "/insights/category/leadership-and-management/"
    ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Book a free 30-minute consultation",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "ITSM isn't about adding excessive controls or complex systems. It's about having the right processes, responsibilities and information in place so that the right things happen at the right time. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Independent IT Service Management (ITSM) consultancy",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Ignova is an independent IT Service Management consultancy based in the UK, helping SMEs understand their IT services, identify opportunities for improvement and make practical changes. We specialise in employee lifecycle processes, including joiners, movers, leavers and equipment returns.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Alongside ITSM, Ignova provides leadership and management consultancy to help businesses develop management capability, understand their working culture and make better-informed decisions.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "We work remotely with UK businesses during UK working hours, starting with a free 30-minute conversation.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Joiners, movers, leavers and equipment returns",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Remotely, throughout the United Kingdom, in UK working hours",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "content/authors/founder.md",
+   "text": "Ignova's consultancy is underpinned by over 10 years' professional experience in IT Service Management, IT operations and strategic delivery across complex, multi-site and remote organisations.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Also",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Leadership and management consultancy",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Areas of expertise",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "ITSM process design, service improvement and operational governance.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Service desk management, IT operations and business systems ownership.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Employee lifecycle processes and operational accountability.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Team leadership, management and organisational improvement.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Digital transformation, automation and technology-enabled change.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Business case development, commercial evaluation and senior stakeholder engagement.",
+   "pages": [
+    "/about/"
+   ]
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "The consultancy draws on advanced business management education, ITIL 4 Managing Professional knowledge and formal management and leadership training, supported by practical experience applying ITSM principles and improving operational environments.",
+   "pages": [
+    "/about/"
+   ]
   }
  ],
  "removed": [
@@ -3691,6 +3775,62 @@
     "real:/insights/category/joiners-movers-leavers/"
    ],
    "why": "DEC-403: replaced by the company documents' wording (change list design 778ea2ee, approved by the Product Manager)"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Book a free consultation",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Good IT service management isn't about introducing more paperwork or complicated systems. It is about making sure the right things happen, at the right time, with the right people involved. We start with how the process runs today, from the people who run it, design the improvement with them, and give the team the understanding and confidence to own it.",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "IT service management consultancy",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Ignova is an independent IT Service Management (ITSM) consultancy. We help businesses find the inefficiencies in their IT services and processes, design better ways of working and make the improvements stick, with a particular focus on joiners, movers, leavers and equipment returns.",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Joiners, movers, leavers, returns",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "app/about/page.tsx",
+   "text": "Remotely, from the United Kingdom",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
+  },
+  {
+   "source": "content/authors/founder.md",
+   "text": "Over 10 years in IT service management and IT operations leadership.",
+   "pages": [
+    "/about/"
+   ],
+   "why": "DEC-403 (design a88aea74, approved by the Product Manager on 4 December): replaced by the company documents' wording"
   }
  ]
 }

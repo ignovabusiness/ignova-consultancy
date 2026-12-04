@@ -30,4 +30,10 @@ describe("FounderProfile", () => {
     expect(html.match(/<p class="muted">/g)).toHaveLength(1); // the bio; no experience given
     expect(render({ qualifications: [] })).not.toContain("Qualifications");
   });
+
+  it("puts the page's areas of expertise and foundations after the bio and above the qualifications (DEC-403)", () => {
+    const html = renderToStaticMarkup(<FounderProfile author={base} expertise={["One area.", "Another."]} foundations="The foundations." />);
+    expect(html).toMatch(/<h3 class="label-caps sq-label sq">Areas of expertise<\/h3><ul><li>One area.<\/li><li>Another.<\/li><\/ul><\/div><p class="muted">The foundations.<\/p><div class="stmt-list"[^>]*><h3[^>]*>Qualifications/);
+    expect(render({})).not.toMatch(/Areas of expertise/);
+  });
 });

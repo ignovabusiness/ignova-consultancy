@@ -1,7 +1,7 @@
 ---
 name: "[Founder's name]"
 role: Founder, Ignova
-experience: Over 10 years in IT service management and IT operations leadership.
+experience: "Ignova's consultancy is underpinned by over 10 years' professional experience in IT Service Management, IT operations and strategic delivery across complex, multi-site and remote organisations."
 bio: "[A short bio, written by the Founder]"
 photo: ""
 photo_alt: ""
