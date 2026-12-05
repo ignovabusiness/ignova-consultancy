@@ -12,9 +12,11 @@
  *  - "graph_down": Microsoft answers 503 to everything.
  *  - "conflict": Microsoft refuses every new appointment with 409.
  *  - "not_configured": no settings at all, as on the preview.
+ *  - "no_times": Microsoft has no free time at all, so every day is off.
+ *  - "slow": Microsoft's free-time answer takes 4 seconds, so the form's loading message can be seen.
  */
 
-export const MODES = ["ok", "turnstile_fails", "graph_down", "conflict", "not_configured"];
+export const MODES = ["ok", "turnstile_fails", "graph_down", "conflict", "not_configured", "no_times", "slow"];
 
 // Cloudflare's documented Turnstile test secrets: public, for testing only.
 const TURNSTILE_PASS = "1x0000000000000000000000000000000AA";
@@ -91,13 +93,14 @@ export function fakeMicrosoft(mode, realFetch = fetch) {
     }
     if (path === "/customQuestions") return json(200, { value: QUESTIONS.map((q) => ({ id: q.id, displayName: q.displayName, answerInputType: q.answerInputType, answerOptions: q.answerOptions })) });
     if (path === "/getStaffAvailability" && method === "POST") {
+      if (mode === "slow") await new Promise((r) => setTimeout(r, 4000));
       const { startDateTime, endDateTime } = JSON.parse(String(init.body));
       const items = [];
       for (let t = toMs(startDateTime); t < toMs(endDateTime); t += 86_400_000) {
         const date = new Date(t + 12 * 3_600_000).toISOString().slice(0, 10);
         items.push({ status: "available", startDateTime: { dateTime: `${date}T09:00:00.0000000`, timeZone: "GMT Standard Time" }, endDateTime: { dateTime: `${date}T17:00:00.0000000`, timeZone: "GMT Standard Time" } });
       }
-      return json(200, { value: [{ staffId: "rstaff-1", availabilityItems: items }] });
+      return json(200, { value: [{ staffId: "rstaff-1", availabilityItems: mode === "no_times" ? [] : items }] });
     }
     if (path.startsWith("/calendarView?")) return json(200, { value: appointments });
     if (path === "/appointments" && method === "POST") {
