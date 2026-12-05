@@ -1400,13 +1400,6 @@
   },
   {
    "source": "content/legal/privacy.md",
-   "text": "Booking a consultation on Microsoft Bookings: your name and email address; your organisation's name, its sector and its size; your department and job title; what you would like to discuss; and the time you choose",
-   "pages": [
-    "/privacy/"
-   ]
-  },
-  {
-   "source": "content/legal/privacy.md",
    "text": "Client contacts during an engagement: names, work contact details and roles of the people we work with",
    "pages": [
     "/privacy/"
@@ -1429,13 +1422,6 @@
   {
    "source": "content/legal/privacy.md",
    "text": "Emails you send us at hello@ignova.co.uk or privacy@ignova.co.uk: your name, email address and what you write",
-   "pages": [
-    "/privacy/"
-   ]
-  },
-  {
-   "source": "content/legal/privacy.md",
-   "text": "Hosts this website and provides its visitor statistics",
    "pages": [
     "/privacy/"
    ]
@@ -1716,20 +1702,6 @@
   {
    "source": "content/legal/cookies.md",
    "text": "Booking a consultation",
-   "pages": [
-    "/cookies/"
-   ]
-  },
-  {
-   "source": "content/legal/cookies.md",
-   "text": "If this website ever adds a cookie that is not strictly necessary, it will ask for your consent first and update this page.",
-   "pages": [
-    "/cookies/"
-   ]
-  },
-  {
-   "source": "content/legal/cookies.md",
-   "text": "The \"Book a free consultation\" button links to Microsoft Bookings, which opens on Microsoft's own site. Microsoft may set its own cookies there, under Microsoft's own policy. Nothing on this website sets a cookie for it.",
    "pages": [
     "/cookies/"
    ]
@@ -3967,6 +3939,38 @@
     "/services/"
    ],
    "why": "the Founder's Services menu of 4 December 2026 (SERVICES-MENU-FOUNDER-2026-12-04.md, word for word), and the PM's ruling \"Business case development\" (03 Messaging)"
+  },
+  {
+   "source": "content/legal/privacy.md",
+   "text": "Booking a consultation on Microsoft Bookings: your name and email address; your organisation's name, its sector and its size; your department and job title; what you would like to discuss; and the time you choose",
+   "pages": [
+    "/privacy/"
+   ],
+   "why": "the PM's Turnstile ruling of 5 December 2026 (DEC-409, tier 2): the booking form and its security check, worded on the cookie page and in the privacy notice"
+  },
+  {
+   "source": "content/legal/privacy.md",
+   "text": "Hosts this website and provides its visitor statistics",
+   "pages": [
+    "/privacy/"
+   ],
+   "why": "the PM's Turnstile ruling of 5 December 2026 (DEC-409, tier 2): the booking form and its security check, worded on the cookie page and in the privacy notice"
+  },
+  {
+   "source": "content/legal/cookies.md",
+   "text": "If this website ever adds a cookie that is not strictly necessary, it will ask for your consent first and update this page.",
+   "pages": [
+    "/cookies/"
+   ],
+   "why": "the PM's Turnstile ruling of 5 December 2026 (DEC-409, tier 2): the booking form and its security check, worded on the cookie page and in the privacy notice"
+  },
+  {
+   "source": "content/legal/cookies.md",
+   "text": "The \"Book a free consultation\" button links to Microsoft Bookings, which opens on Microsoft's own site. Microsoft may set its own cookies there, under Microsoft's own policy. Nothing on this website sets a cookie for it.",
+   "pages": [
+    "/cookies/"
+   ],
+   "why": "the PM's Turnstile ruling of 5 December 2026 (DEC-409, tier 2): the booking form and its security check, worded on the cookie page and in the privacy notice"
   }
  ]
 }

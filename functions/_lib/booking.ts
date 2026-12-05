@@ -406,7 +406,7 @@ export function handleBook(request: Request, env: Env, deps: Deps = defaultDeps(
     });
     if (created.status !== 201 || !created.body.id) throw new Failure("unavailable", created.status);
 
-    await Promise.all(counters.map((c, i) => s.caps.put(c.key, String(counts[i] + 1), { expirationTtl: DAY_SECONDS + 3600 })));
+    await Promise.all(counters.map((c, i) => s.caps.put(c.key, String(counts[i] + 1), { expirationTtl: DAY_SECONDS })));
     const at = new Date(startMs);
     return { status: 201, body: { reference: await referenceFor(created.body.id), start: ukIso(at), label: ukBookingLabel(at) }, outcome: "booked" };
   });
