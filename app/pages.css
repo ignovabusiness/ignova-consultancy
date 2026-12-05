@@ -187,3 +187,12 @@
 .page-open.book { border-bottom: 0; padding-bottom: 0; }
 .page-open.book + .plate.bk { padding-top: 2rem; }
 @media (min-width: 1024px) { .page-open.book + .plate.bk { padding-top: 2.5rem; } }
+/* DEC-411, the other white pages (the Lead): the header's ember halo belonged to the dark band, so a page that opens on
+   white has none (Home keeps it). C4: with no dark band between them, the plates' headings step down so the page
+   heading stands clear (56/40 at 1440, 38/28 at 390). The light panel's small print and links in charcoal. */
+body:has(.page-open) .glow { display: none; }
+.page-open ~ .plate .opener h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.page-open .hero-panel.light .small { color: var(--grey-700); }
+.page-open .hero-panel.light .small.fine { border-top-color: var(--rule); }
+.page-open .hero-panel.light .link { color: var(--charcoal); text-decoration-color: var(--grey-400); }
+.page-open .hero-panel.light .link:hover { color: var(--ember-700); text-decoration-color: currentColor; }
