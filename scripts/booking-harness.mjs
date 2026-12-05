@@ -55,13 +55,15 @@ export function harnessEnv(mode) {
   };
 }
 
+// The live Bookings page's questions, in its order (GET https://ignova.co.uk/api/book/questions, 6 December 2026; the
+// PM asked for 3002 to match live). Ids are the harness's own.
 const QUESTIONS = [
-  { id: "rq-organisation", displayName: "Organisation name", answerInputType: "text", answerOptions: [], required: true },
-  { id: "rq-job-title", displayName: "Job title", answerInputType: "text", answerOptions: [], required: true },
-  { id: "rq-sector", displayName: "Sector", answerInputType: "radioButton", answerOptions: ["Public sector", "Private sector", "Charity or not-for-profit"], required: true },
-  { id: "rq-size", displayName: "Organisation size", answerInputType: "radioButton", answerOptions: ["1 to 49", "50 to 249", "250 to 999", "1,000 or more"], required: true },
-  { id: "rq-department", displayName: "Department", answerInputType: "radioButton", answerOptions: ["Technology", "Operations", "Finance", "Other"], required: false },
   { id: "rq-discuss", displayName: "What would you like to discuss?", answerInputType: "text", answerOptions: [], required: true },
+  { id: "rq-job-title", displayName: "Job title", answerInputType: "text", answerOptions: [], required: true },
+  { id: "rq-department", displayName: "Department", answerInputType: "radioButton", answerOptions: ["Finance", "Human Resources", "Information Technology", "Operations", "Facilities", "Leadership", "Other"], required: true },
+  { id: "rq-size", displayName: "Industry size", answerInputType: "radioButton", answerOptions: ["Up to 100 employees", "101 - 500 employees", "501 - 1000 employees", "Over 1000 employees"], required: true },
+  { id: "rq-sector", displayName: "Sector", answerInputType: "radioButton", answerOptions: ["Charity", "Construction and property", "Education", "Financial services", "Healthcare", "Hospitality", "Manufacturing", "Professional services", "Public sector", "Retail", "Technology", "Transport and logistics", "Other"], required: true },
+  { id: "rq-organisation", displayName: "Organisation name", answerInputType: "text", answerOptions: [], required: true },
 ];
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });

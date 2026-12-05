@@ -177,6 +177,9 @@
 .page-open.book { border-bottom: 0; padding-bottom: 0; }
 .page-open.book + .plate.bk { padding-top: 2rem; }
 @media (min-width: 1024px) { .page-open.book + .plate.bk { padding-top: 2.5rem; } }
+/* The UX Consultant's C1 and C2 on 9a82ba8 (the Designer's size, 6 Dec): Book's heading one step smaller and narrower,
+   so the whole day grid sits above the fold at 1440x900 and starts higher on a phone (48 px at 1440, 32 px at 390). */
+.page-open.book h1 { font-size: clamp(2rem, 3.4vw, 3rem); max-width: 40rem; }
 /* DEC-411, the other white pages (the Lead): the header's ember halo belonged to the dark band, so a page that opens on
    white has none (Home keeps it). C4: with no dark band between them, the plates' headings step down so the page
    heading stands clear (56/40 at 1440, 38/28 at 390). The light panel's small print and links in charcoal. */

@@ -351,7 +351,9 @@ export function Booking() {
     const giveUp = new Promise<null>((r) => {
       timer = setTimeout(() => r(null), TURNSTILE_GIVE_UP_MS);
     });
-    // One limit from Confirm, the script's loading included: a reader who confirms early sees "Booking…" until then.
+    // At most TURNSTILE_GIVE_UP_MS from Confirm. The script's own load limit (CLIENT_TIMEOUT_MS) runs from step 3
+    // opening, so a script that hangs is usually given up before Confirm (QA, 6 Dec); a reader who confirms early sees
+    // "Booking…" until one of the two limits ends the wait.
     const token = await Promise.race([waiting.then((w) => (w ? w.token().catch(() => null) : null)), giveUp]);
     clearTimeout(timer);
     if (!token) widget.current?.reset();
