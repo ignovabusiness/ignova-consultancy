@@ -165,6 +165,13 @@ export function ukOffset(instant: Date): string {
   return m ? `${m[1]}:${m[2] ?? "00"}` : "+00:00";
 }
 
+/** The instant of a UK wall-clock time on a date ("2026-12-10", 10, 0), in GMT or BST as that date has. */
+export function ukInstant(date: string, hour: number, minute: number): Date {
+  const guess = new Date(`${date}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00Z`);
+  const offsetHours = Number(ukOffset(guess).slice(0, 3));
+  return new Date(guess.getTime() - offsetHours * 3_600_000);
+}
+
 /** An instant as ISO 8601 in UK local time with its offset: "2026-12-11T10:00:00+00:00". */
 export function ukIso(instant: Date): string {
   const p = Object.fromEntries(

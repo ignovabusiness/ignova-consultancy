@@ -13,9 +13,9 @@
  *  - "no_times": every day is off.
  */
 import {
-  BOOKING_API, BOOKING_DAYS, ERROR_STATUS, SLOT_MINUTES, invalidFields, ukBookingLabel, ukDayLabel, ukIso, ukTimeLabel,
+  BOOKING_API, BOOKING_DAYS, ERROR_STATUS, SLOT_MINUTES, invalidFields, ukBookingLabel, ukDayLabel, ukInstant, ukIso, ukTimeLabel,
   type BookingError, type ErrorCode, type Question, type SlotDay,
-} from "./booking-contract";
+} from "./booking-contract.ts";
 
 export type FakeScenario = "ok" | "slot_taken" | "turnstile_failed" | "rate_limited" | "unavailable" | "not_configured" | "no_times";
 
@@ -31,13 +31,6 @@ export const FAKE_QUESTIONS: Question[] = [
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const refuse = (code: ErrorCode, fields?: string[]) => json(ERROR_STATUS[code], fields ? { code, fields } : ({ code } satisfies BookingError));
-
-/** The UK-local instant for a calendar date and wall-clock time (handles GMT and BST). */
-function ukInstant(date: string, hour: number, minute: number): Date {
-  const guess = new Date(`${date}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00Z`);
-  const offsetHours = Number(ukIso(guess).slice(-6, -3));
-  return new Date(guess.getTime() - offsetHours * 3_600_000);
-}
 
 /** The 14 days from `from` (YYYY-MM-DD): weekdays 09:00 to 16:30 UK time, weekends off, nothing before `now`. */
 export function fakeDays(from: string, now: Date, scenario: FakeScenario = "ok"): SlotDay[] {
