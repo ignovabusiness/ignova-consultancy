@@ -111,6 +111,8 @@ test("books a time in three steps, and the page says so", async ({ page }) => {
   await panel.getByRole("link", { name: "Choose a date and time" }).click();
   await expect.poll(() => focused(page)).toBe("bk-h2");
   await expect(heading(page)).toHaveText("Choose a date and time");
+  await expect(form(page).locator("form.bk-step")).not.toHaveAttribute("action"); // nothing for the browser to send to
+  await expect(form(page).locator("form.bk-step")).toHaveAttribute("method", "post");
   await expect(form(page).locator(".bk-steps [aria-current=step]")).toContainText("Date and time");
   await expect(form(page).locator(".bk-side")).toContainText("Choose a day, then a time.");
 
@@ -405,6 +407,8 @@ test("a check Cloudflare cannot complete says to try again, without sending anyt
 });
 
 const FALLBACK = "Online booking opens soon. Until then, email hello@ignova.co.uk and we will send you a time.";
+const TURNSTILE_FALLBACK =
+  "The security check could not load in this browser, so the form cannot send your booking. This can happen when a privacy or ad blocker is switched on. Email hello@ignova.co.uk and we'll send you a time.";
 
 for (const [name, setup] of [
   ["the preview has no settings (not_configured)", { questions: "not_configured", slots: "not_configured" }],
@@ -453,7 +457,10 @@ for (const [name, turnstile] of [
     // Step 3 asks for the script (a failed load can replace step 3 before its heading could be read).
     await expect.poll(() => cloudflare.length).toBe(1);
     await expectNoForm(page, 15_000);
-    await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
+    // The fallback says why, so it does not look like the page reloading (the PM's wording; this build has no Bookings address).
+    await expect(page.locator("aside.hero-panel p.small").first()).toHaveText(TURNSTILE_FALLBACK);
+    await expect(page.locator("aside.hero-panel")).not.toContainText("Online booking opens soon");
+    await expect(page.locator("aside.hero-panel .btn")).toHaveText(["Email us for a time"]);
     await expect.poll(() => focused(page)).toBe("hero-panel-title");
     expect(posts).toHaveLength(0);
   });

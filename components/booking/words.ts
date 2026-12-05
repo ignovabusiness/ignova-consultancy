@@ -53,6 +53,8 @@ export const W = {
   gone: "That time has just gone. Please choose another.",
   goneKept: "Your answers are saved.",
   turnstileFailed: "Please try again.",
+  /** The fallback's first sentences when the security check's script did not load at step 3 (the PM's wording). */
+  turnstileNoLoad: "The security check could not load in this browser, so the form cannot send your booking. This can happen when a privacy or ad blocker is switched on.",
   problem: "There is a problem",
   problemCount: (n: number) => (n === 1 ? "1 answer needs attention:" : `${n} answers need attention:`),
 } as const;
