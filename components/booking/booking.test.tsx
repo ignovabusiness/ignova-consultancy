@@ -170,6 +170,15 @@ describe("the Turnstile widget", () => {
     expect(f.calls).toEqual(["render", "execute"]);
   });
 
+  it("rejects a check in flight when it is removed (the reader left step 3), so Confirm never hangs", async () => {
+    const f = fakeApi();
+    const w = mountTurnstile(f.api, {} as HTMLElement, "k");
+    const t = w.token();
+    w.remove();
+    await expect(t).rejects.toThrow();
+    expect(f.calls).toEqual(["render", "execute", "remove"]);
+  });
+
   it("rejects when the check fails or expires", async () => {
     const f = fakeApi();
     const w = mountTurnstile(f.api, {} as HTMLElement, "k");

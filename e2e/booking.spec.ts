@@ -18,7 +18,8 @@ type Setup = {
   book?: FakeScenario;
   /** Answer /slots this late (past the form's 10-second limit, to test the timeout). */
   slotsDelayMs?: number;
-  turnstile?: "pass" | "fail" | "missing";
+  /** "missing": the script fails to load; "slow": it arrives after the form's 10-second limit. */
+  turnstile?: "pass" | "fail" | "missing" | "slow";
 };
 
 /** Answers /api/book* with the fake, a scenario per address, and Turnstile's script with a stand-in. */
@@ -39,7 +40,9 @@ async function open(page: Page, setup: Setup = {}) {
   await page.route("https://challenges.cloudflare.com/**", async (route) => {
     cloudflare.push(route.request().url());
     if (setup.turnstile === "missing") return route.abort();
-    await route.fulfill({ contentType: "text/javascript", body: turnstileStub(setup.turnstile ?? "pass") });
+    if (setup.turnstile === "slow") await new Promise((r) => setTimeout(r, 11_000));
+    const mode = setup.turnstile === "fail" ? "fail" : "pass";
+    await route.fulfill({ contentType: "text/javascript", body: turnstileStub(mode) }).catch(() => {});
   });
   await page.goto(`${REAL}/book/`);
   return { posts, cloudflare };
@@ -141,7 +144,9 @@ test("books a time in three steps, and the page says so", async ({ page }) => {
     "Our joiner process.\nNew starters wait a week for a laptop.",
   ]);
   await expect(form(page)).toContainText("Microsoft Bookings will send the confirmation, with the calendar invitation and the Teams link, to jane.smith@example.co.uk.");
-  expect(await page.evaluate(() => (window as unknown as { __ts: { rendered: unknown } }).__ts.rendered)).toEqual({ sitekey: "1x00000000000000000000AA", appearance: "interaction-only", execution: "execute" });
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __ts?: { rendered: unknown } }).__ts?.rendered ?? null))
+    .toEqual({ sitekey: "1x00000000000000000000AA", appearance: "interaction-only", execution: "execute" });
   await form(page).getByRole("button", { name: "Confirm booking" }).click();
 
   // Booked: the card takes focus, the panel says so too, and nothing invites a second booking.
@@ -283,14 +288,53 @@ const FALLBACK = "Online booking opens soon. Until then, email hello@ignova.co.u
 for (const [name, setup] of [
   ["the preview has no settings (not_configured)", { questions: "not_configured", slots: "not_configured" }],
   ["Microsoft does not answer (unavailable)", { slots: "unavailable" }],
-  ["Turnstile's script does not load", { turnstile: "missing" }],
 ] as [string, Setup][]) {
   test(`shows the email fallback when ${name}`, async ({ page }) => {
     const { cloudflare } = await open(page, setup);
     await page.waitForLoadState("networkidle");
     await expect(page.locator("#booking")).toHaveCount(0);
     await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
-    if (setup.turnstile !== "missing") expect(cloudflare).toEqual([]); // the script is fetched only once the function has answered
+    expect(cloudflare).toEqual([]);
+  });
+}
+
+test("fetches Turnstile's script only on step 3, so only a reader who is booking gets its storage item", async ({ page }) => {
+  const { cloudflare } = await open(page);
+  await expect(form(page)).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(cloudflare).toEqual([]);
+  await chooseTime(page);
+  await answer(page);
+  await page.waitForLoadState("networkidle");
+  expect(cloudflare).toEqual([]); // steps 1 and 2: nothing from Cloudflare
+  await form(page).getByRole("button", { name: "Continue" }).click();
+  await expect(heading(page)).toHaveText("Check and confirm");
+  await expect.poll(() => cloudflare).toEqual(["https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"]);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __ts?: { rendered: unknown } }).__ts?.rendered ?? null)).not.toBeNull();
+  // Back and forward again: the widget is put back, the script not fetched twice.
+  await form(page).getByRole("button", { name: "Back" }).click();
+  await form(page).getByRole("button", { name: "Continue" }).click();
+  await expect(heading(page)).toHaveText("Check and confirm");
+  expect(cloudflare).toHaveLength(1);
+});
+
+for (const [name, turnstile] of [
+  ["does not load", "missing"],
+  ["takes longer than 10 seconds", "slow"],
+] as const) {
+  test(`gives way to the email fallback on step 3 when Turnstile's script ${name}`, async ({ page }) => {
+    test.setTimeout(45_000);
+    const { posts, cloudflare } = await open(page, { turnstile });
+    await chooseTime(page);
+    await answer(page);
+    expect(cloudflare).toEqual([]);
+    await form(page).getByRole("button", { name: "Continue" }).click();
+    // Step 3 asks for the script (a failed load can replace step 3 before its heading could be read).
+    await expect.poll(() => cloudflare.length).toBe(1);
+    await expect(page.locator("#booking")).toHaveCount(0, { timeout: 15_000 });
+    await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
+    await expect.poll(() => focused(page)).toBe("hero-panel-title");
+    expect(posts).toHaveLength(0);
   });
 }
 
