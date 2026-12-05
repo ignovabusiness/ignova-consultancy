@@ -2599,7 +2599,7 @@
    ]
   },
   {
-   "source": "components/page-hero.tsx",
+   "source": "components/page-open.tsx",
    "text": "A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.",
    "pages": [
     "/services/",

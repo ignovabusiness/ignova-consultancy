@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Keep, keepTogether } from "./keep";
-import { HERO_NOTE } from "./page-hero";
+
+/** Home's note under the opener's buttons, shown on every inner page (the PM's alignment with Home, DEC-402). */
+export const HERO_NOTE = "A free, 30-minute conversation over Teams. No obligation or commitment needed. Supporting UK businesses.";
 
 /**
  * An inner page's white opener (DEC-411, design a01a772c, light/build.py): the dark hero's place, with the same
  * label, heading, lede, buttons and Home's note on white, a hairline rule under it, and an optional side panel (pass a
- * HeroPanel with `light`). The props are PageHero's, so a page swaps one for the other: a page whose own content
+ * HeroPanel with `light`). It replaced the dark PageHero (removed after DEC-411). A page whose own content
  * carries its action passes buttons={false}; other buttons go in actions; a line after them in extra. Book passes
  * className="book", buttons={false}, note={false} and the note's line as its lede: the heading and one line, then
  * the booking form straight away. The heading takes no motion. Styles: .page-open in app/pages.css.

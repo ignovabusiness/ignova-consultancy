@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HowWeWork } from "~/components/engagement-steps";
 import { Booking } from "~/components/booking/booking";
 import { PageMotion } from "~/components/motion";
-import { HERO_NOTE } from "~/components/page-hero";
+import { HERO_NOTE } from "~/components/page-open";
 import { PageOpen } from "~/components/page-open";
 import { Plate } from "~/components/plates";
 import { StatementList } from "~/components/statement-list";

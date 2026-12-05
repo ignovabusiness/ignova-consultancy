@@ -3,16 +3,6 @@
    wide placeholder, the hub's rows, the dark close and the reading pages. Imported after plates.css in layout.tsx; the plates, openers,
    rows, steps and motion themselves are in plates.css. */
 
-/* The inner hero: Home's dark dotted hero, its heading one step under Home's statement and capped at 56px, so long
-   titles set in about four lines and the buttons stay above the fold (the UX Consultant, batch 1). */
-.page-hero { padding: 2rem 0 3rem; position: relative; overflow: clip; }
-.page-hero .hero-grid { display: grid; gap: 2rem; align-items: start; }
-.page-hero .copy { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
-.page-hero h1 { color: var(--white); font-size: clamp(2.375rem, 4.6vw, 3.5rem); line-height: 0.98; letter-spacing: -0.03em; }
-.page-hero .lede { max-width: 34rem; }
-.page-hero .note { font-size: 0.875rem; font-weight: 500; }
-@media (min-width: 1024px) { .page-hero { padding-top: 2.5rem; } .page-hero .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem; } }
-
 /* The hero's second column as a panel: a lighter charcoal card with Home's one rounded corner. */
 .hero-panel { display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 0 1.25rem 0 0; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.18); color: var(--white); min-width: 0; }
 @media (min-width: 1024px) { .hero-panel { padding: 2rem; } }
