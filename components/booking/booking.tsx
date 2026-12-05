@@ -398,7 +398,7 @@ export function BookingSection() {
   function check(): Errors {
     const answers = Object.fromEntries(questions.map((q) => [q.id, (values[q.id] ?? "").trim()]).filter(([, v]) => v));
     const bad = invalidFields(
-      { start: start ?? "", name: values.name ?? "", email: values.email ?? "", answers, turnstileToken: "-" },
+      { start: start ?? "", name: values.name ?? "", email: values.email ?? "", answers, turnstileToken: "-", formToken: "", leaveBlank: "" },
       questions,
     );
     return messagesFor(bad);
@@ -436,7 +436,7 @@ export function BookingSection() {
       return;
     }
     const answers = Object.fromEntries(questions.map((q) => [q.id, (values[q.id] ?? "").trim()]).filter(([, v]) => v));
-    const r = await postBooking({ start, name: (values.name ?? "").trim(), email: (values.email ?? "").trim(), answers, turnstileToken: token });
+    const r = await postBooking({ start, name: (values.name ?? "").trim(), email: (values.email ?? "").trim(), answers, turnstileToken: token, formToken: "", leaveBlank: "" });
     setSending(false);
     if (r.ok) {
       setBooked(r.value);

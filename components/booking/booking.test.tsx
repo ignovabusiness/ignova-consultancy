@@ -117,7 +117,7 @@ describe("the calls to the booking function", () => {
     serve("not_configured");
     expect(await getQuestions()).toEqual({ ok: false, error: { code: "not_configured", fields: undefined } });
     serve("ok");
-    const r = await postBooking({ start: "2026-12-07T10:00:00+00:00", name: "", email: "a@b.co", answers: {}, turnstileToken: "t" });
+    const r = await postBooking({ start: "2026-12-07T10:00:00+00:00", name: "", email: "a@b.co", answers: {}, turnstileToken: "t", formToken: "", leaveBlank: "" });
     expect(r.ok).toBe(false);
     expect(!r.ok && r.error !== "failed" && r.error.code).toBe("invalid");
     expect(!r.ok && r.error !== "failed" && r.error.fields).toContain("name");
@@ -126,7 +126,7 @@ describe("the calls to the booking function", () => {
   it("book a free time", async () => {
     serve("ok");
     const answers = { "q-organisation": "Example Ltd", "q-job-title": "Head", "q-sector": "Public sector", "q-size": "1 to 49", "q-discuss": "Joiners" };
-    const r = await postBooking({ start: "2026-12-07T10:00:00+00:00", name: "Jane", email: "jane@example.co.uk", answers, turnstileToken: "t" });
+    const r = await postBooking({ start: "2026-12-07T10:00:00+00:00", name: "Jane", email: "jane@example.co.uk", answers, turnstileToken: "t", formToken: "", leaveBlank: "" });
     expect(r).toEqual({ ok: true, value: { reference: "FAKE-0001", start: "2026-12-07T10:00:00+00:00", label: "Monday 7 December, 10:00 UK time" } });
   });
 

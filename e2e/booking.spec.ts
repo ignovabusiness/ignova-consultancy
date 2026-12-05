@@ -182,6 +182,8 @@ test("books a time in three steps, and the page says so", async ({ page }) => {
       email: "jane.smith@example.co.uk",
       answers: { "q-organisation": "Example Logistics Ltd", "q-job-title": "Head of Operations", "q-sector": "Public sector", "q-size": "50 to 249", "q-discuss": "Our joiner process.\nNew starters wait a week for a laptop." },
       turnstileToken: "dummy-token",
+      formToken: "",
+      leaveBlank: "",
     },
   ]);
   expect(await problems()).toEqual([]);

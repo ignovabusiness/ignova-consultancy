@@ -14,9 +14,10 @@
  *  - "not_configured": no settings at all, as on the preview.
  *  - "no_times": Microsoft has no free time at all, so every day is off.
  *  - "slow": Microsoft's free-time answer takes 4 seconds, so the form's loading message can be seen.
+ *  - "verify_down" (DEC-412): Cloudflare's Turnstile check answers 503, so a booking with a token takes the basic path.
  */
 
-export const MODES = ["ok", "turnstile_fails", "graph_down", "conflict", "not_configured", "no_times", "slow"];
+export const MODES = ["ok", "turnstile_fails", "graph_down", "conflict", "not_configured", "no_times", "slow", "verify_down"];
 
 // Cloudflare's documented Turnstile test secrets: public, for testing only.
 const TURNSTILE_PASS = "1x0000000000000000000000000000000AA";
@@ -84,6 +85,7 @@ export function fakeMicrosoft(mode, realFetch = fetch) {
       if (!url.includes(TENANT)) return json(400, { error: "invalid_tenant" });
       return json(200, { access_token: "rehearsal-token", expires_in: 3600, token_type: "Bearer" });
     }
+    if (mode === "verify_down" && url.startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) return json(503, {});
     if (!url.startsWith("https://graph.microsoft.com/")) return realFetch(input, init);
     if (mode === "graph_down") return json(503, { error: { code: "ServiceUnavailable", message: "Rehearsal: Microsoft is down." } });
     if (!url.startsWith(base)) return json(404, { error: { code: "ErrorItemNotFound" } });
