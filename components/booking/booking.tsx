@@ -23,17 +23,19 @@ import {
 } from "~/lib/booking-contract";
 import { BOOKING_URL, HELLO_EMAIL } from "~/lib/site";
 import { getQuestions, getSlots, postBooking } from "./api";
-import { loadTurnstile, mountTurnstile, type TurnstileApi, type TurnstileWidget } from "./turnstile";
+import { loadTurnstile, mountTurnstile, type TurnstileWidget } from "./turnstile";
 import "./booking.css";
 import { EMAIL_FIELD, KNOWN, NAME_FIELD, W, questionError, questionLabel, sizeText, type Group } from "./words";
 
 /**
  * The Book page's online booking (DEC-409, design a4697e4f): the hero panel and the #booking section, sharing one
  * state. The page's server HTML is the email fallback, so a reader without JavaScript, or a build without a Turnstile
- * site key, never sees a form that cannot work. With a key, the form starts once the questions, the 14 days and
- * Turnstile's script have all arrived; any failure on the way, or later a refusal that means the function cannot book
- * (contract: showsFallback), a network error or the client timeout, puts the fallback back. Nothing is stored in the
- * browser. The section takes no motion: motion only finds what is on the page when it starts.
+ * site key, never sees a form that cannot work. With a key, the form starts once the questions and the 14 days have
+ * arrived. Turnstile's script is fetched only on step 3, the only point at which Turnstile writes its one item to the
+ * browser's storage (the Product Manager, DEC-409 tier 2); the form itself stores nothing. Any failure on the way, or
+ * later a refusal that means the function cannot book (contract: showsFallback), a network error, the client timeout
+ * or Turnstile's script not arriving, puts the fallback back. The section takes no motion: motion only finds what is
+ * on the page when it starts.
  */
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
@@ -46,7 +48,6 @@ type State = {
   phase: Phase;
   days: SlotDay[];
   questions: Question[];
-  turnstile: TurnstileApi | null;
 };
 
 const Ctx = createContext<{ state: State; setState: (s: Partial<State>) => void; booked: BookingResponse | null; setBooked: (b: BookingResponse) => void } | null>(null);
@@ -61,20 +62,17 @@ const ukToday = () => ukIso(new Date()).slice(0, 10);
 
 /** Wraps the Book page so the panel and the section share the booking. */
 export function BookingProvider({ children }: { children: ReactNode }) {
-  const [state, set] = useState<State>({ phase: "fallback", days: [], questions: [], turnstile: null });
+  const [state, set] = useState<State>({ phase: "fallback", days: [], questions: [] });
   const [booked, setBooked] = useState<BookingResponse | null>(null);
   const setState = useCallback((s: Partial<State>) => set((old) => ({ ...old, ...s })), []);
 
   useEffect(() => {
     if (!SITE_KEY) return;
     let live = true;
-    // Turnstile's script is fetched only once the function has answered, so a page whose booking is down never calls Cloudflare.
     void (async () => {
       const [q, s] = await Promise.all([getQuestions(), getSlots(ukToday())]);
       if (!live || !q.ok || !s.ok) return;
-      const t = await loadTurnstile().catch(() => null);
-      if (!live || !t) return;
-      setState({ phase: "form", questions: q.value.questions, days: s.value.days, turnstile: t });
+      setState({ phase: "form", questions: q.value.questions, days: s.value.days });
     })();
     return () => {
       live = false;
@@ -198,7 +196,7 @@ type Errors = Record<string, string>;
 /** The #booking section: the three steps, then the booked card. Nothing until the form can work. */
 export function BookingSection() {
   const { state, setState, booked, setBooked } = useBooking();
-  const { phase, days, questions, turnstile } = state;
+  const { phase, days, questions } = state;
   const [step, setStep] = useState<Step>(1);
   const [day, setDay] = useState<string | null>(null);
   const [start, setStart] = useState<string | null>(null);
@@ -215,6 +213,9 @@ export function BookingSection() {
     focusNext.current = f;
   };
   const widget = useRef<TurnstileWidget | null>(null);
+  // The widget once it is on the page; Confirm waits for it. It rejects when Turnstile's script does not load.
+  const ready = useRef<Promise<TurnstileWidget> | null>(null);
+  const [holder, setHolder] = useState<HTMLDivElement | null>(null);
 
   const fallback = () => {
     setState({ phase: "fallback" });
@@ -236,16 +237,30 @@ export function BookingSection() {
     focusNext.current = null;
   });
 
-  const ts = useCallback(
-    (el: HTMLDivElement | null) => {
-      if (el && turnstile && !widget.current) widget.current = mountTurnstile(turnstile, el, SITE_KEY);
-      if (!el && widget.current) {
-        widget.current.remove();
-        widget.current = null;
-      }
-    },
-    [turnstile],
-  );
+  // Turnstile's script is fetched, and its widget put on the page, only on step 3 (the Product Manager, DEC-409 tier 2):
+  // Turnstile keeps one item in the browser's storage, which only a reader who is booking should get. If the script
+  // does not arrive within the client timeout, the fallback comes back.
+  useEffect(() => {
+    if (phase !== "form" || step !== 3 || !holder) return;
+    let live = true;
+    const p = loadTurnstile().then((api) => {
+      if (!live) throw new Error("left step 3");
+      widget.current = mountTurnstile(api, holder, SITE_KEY);
+      return widget.current;
+    });
+    ready.current = p;
+    p.catch(() => {
+      if (!live) return;
+      focusNext.current = "panel";
+      setState({ phase: "fallback" });
+    });
+    return () => {
+      live = false;
+      ready.current = null;
+      widget.current?.remove();
+      widget.current = null;
+    };
+  }, [phase, step, holder, setState]);
 
   if (phase === "fallback") return null;
 
@@ -323,10 +338,19 @@ export function BookingSection() {
     if (sending || !start) return;
     setTsFailed(false);
     setSending(true);
+    let w: TurnstileWidget;
+    try {
+      w = await ready.current!;
+    } catch {
+      setSending(false); // the script did not load (the effect above shows the fallback), or the reader left step 3
+      return;
+    }
     let token: string;
     try {
-      token = await widget.current!.token();
+      token = await w.token();
     } catch {
+      // Leaving step 3 removes the widget, which rejects the check in flight: no message then.
+      if (widget.current !== w) return setSending(false);
       widget.current?.reset();
       setSending(false);
       setTsFailed(true);
@@ -420,7 +444,7 @@ export function BookingSection() {
               <>
                 <Rows rows={callRows} />
                 {step > 1 && (
-                  <button type="button" className="link as-link" onClick={() => go(1)}>
+                  <button type="button" className="link as-link" onClick={() => go(1)} disabled={sending}>
                     {W.changeTime}
                   </button>
                 )}
@@ -539,12 +563,12 @@ export function BookingSection() {
               )}
               {step === 3 && (
                 <>
-                  <Check title={W.groups.call} rows={callRows} onEdit={() => go(1)} />
+                  <Check title={W.groups.call} rows={callRows} onEdit={() => go(1)} disabled={sending} />
                   {groupsFor(questions, values).map((g) => (
-                    <Check key={g.title} title={g.title} rows={g.rows} one={g.one} onEdit={() => go(2)} />
+                    <Check key={g.title} title={g.title} rows={g.rows} one={g.one} onEdit={() => go(2)} disabled={sending} />
                   ))}
                   <div className="ts">
-                    <div className="ts-holder" ref={ts} />
+                    <div className="ts-holder" ref={setHolder} />
                     <p className="small muted">{W.turnstileCaption}</p>
                     {tsFailed && (
                       <p className="err" role="alert">
@@ -609,12 +633,12 @@ function Rows({ rows, one }: { rows: [string, string][]; one?: boolean }) {
 }
 
 /** One group of the check step, with its Edit button ("Edit your details"). */
-function Check({ title, rows, one, onEdit }: { title: string; rows: [string, string][]; one?: boolean; onEdit: () => void }) {
+function Check({ title, rows, one, onEdit, disabled }: { title: string; rows: [string, string][]; one?: boolean; onEdit: () => void; disabled?: boolean }) {
   return (
     <section className="cf" aria-label={title}>
       <div className="cf-h">
         <Label as="h3">{title}</Label>
-        <button type="button" className="link as-link" onClick={onEdit} aria-label={`${W.edit} ${title[0].toLowerCase()}${title.slice(1)}`}>
+        <button type="button" className="link as-link" onClick={onEdit} disabled={disabled} aria-label={`${W.edit} ${title[0].toLowerCase()}${title.slice(1)}`}>
           {W.edit}
         </button>
       </div>
