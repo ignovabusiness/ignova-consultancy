@@ -6,6 +6,10 @@
  * With a .dev.vars file in this folder (see .dev.vars.example), it also runs the editor's sign-in helper at
  * /api/decap/auth and /api/decap/callback from functions/_lib/decap-oauth.ts, as Pages Functions would, so the
  * sign-in round trip can be proved locally with no other tool (PORT=8788, SITE_ORIGIN=http://localhost:8788).
+ *
+ * With BOOKING_FAKE set to one of the fake's scenarios ("ok", "slot_taken", ...), it answers the booking form's
+ * /api/book addresses from lib/booking-fake.ts (DEC-409), so the form can be checked on the test copy (port 3002) with
+ * no Microsoft account. Production never runs this server: Cloudflare Pages runs functions/api/book/ instead.
  */
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -46,6 +50,22 @@ const RULES = existsSync(path.join(OUT, "_headers")) ? parseHeaders(readFileSync
 /** The moved addresses, from out/_redirects, as Pages applies them (DEC-403). */
 const REDIRECTS = existsSync(path.join(OUT, "_redirects")) ? parseRedirects(readFileSync(path.join(OUT, "_redirects"), "utf8")) : [];
 
+const BOOKING_FAKE = process.env.BOOKING_FAKE ?? "";
+const SCENARIOS = ["ok", "slot_taken", "turnstile_failed", "rate_limited", "unavailable", "not_configured", "no_times"];
+if (BOOKING_FAKE && !SCENARIOS.includes(BOOKING_FAKE)) throw new Error(`BOOKING_FAKE must be one of: ${SCENARIOS.join(", ")}`);
+let fakeBooking = null;
+
+/** The booking form's addresses, answered by the fake (only with BOOKING_FAKE set). */
+async function runBookingFake(req, res) {
+  if (!fakeBooking) fakeBooking = (await import("../lib/booking-fake.ts")).createFakeBookingApi(BOOKING_FAKE);
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const body = req.method === "GET" || req.method === "HEAD" ? undefined : Buffer.concat(chunks);
+  const response = await fakeBooking(new Request(`http://localhost:${PORT}${req.url}`, { method: req.method, headers: req.headers, body }));
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(Buffer.from(await response.arrayBuffer()));
+}
+
 async function runFunction(req, res) {
   const { handleAuth, handleCallback } = await import("../functions/_lib/decap-oauth.ts");
   const request = new Request(`http://localhost:${PORT}${req.url}`, { headers: req.headers });
@@ -64,6 +84,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       });
       return;
     }
+    if (BOOKING_FAKE && (urlPath === "/api/book" || urlPath.startsWith("/api/book/"))) {
+      runBookingFake(req, res).catch(() => {
+        res.writeHead(500, { "content-type": "text/plain" });
+        res.end("The booking fake failed.");
+      });
+      return;
+    }
     const moved = redirectFor(REDIRECTS, req.url ?? "/");
     if (moved) {
       res.writeHead(moved.status, { ...Object.fromEntries(headersFor(RULES, urlPath)), location: moved.to });
@@ -75,5 +102,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const extra = Object.fromEntries(headersFor(RULES, urlPath));
     res.writeHead(file ? 200 : 404, { ...extra, "content-type": TYPES[path.extname(served)] ?? "application/octet-stream" });
     createReadStream(served).pipe(res);
-  }).listen(PORT, HOST, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}`));
+  }).listen(PORT, HOST, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}${BOOKING_FAKE ? `, with the booking fake (${BOOKING_FAKE})` : ""}`));
 }
