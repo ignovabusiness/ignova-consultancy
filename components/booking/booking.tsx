@@ -42,7 +42,8 @@ const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 type Phase = "fallback" | "form" | "booked";
 type Step = 1 | 2 | 3;
-type Focus = "heading" | "summary" | "done" | "panel" | null;
+/** Where focus goes next: a heading, the error summary, the panel, the chosen (or first open) day, or a field by its id. */
+type Focus = "heading" | "summary" | "done" | "panel" | "day" | { id: string } | null;
 
 type State = {
   phase: Phase;
@@ -227,9 +228,13 @@ export function BookingSection() {
     const focus = focusNext.current;
     if (!focus) return;
     const el =
-      focus === "panel"
-        ? document.getElementById("hero-panel-title")
-        : document.getElementById(focus === "summary" ? "bk-problem" : focus === "done" ? "bk-done-h2" : "bk-h2");
+      typeof focus === "object"
+        ? document.getElementById(focus.id)
+        : focus === "day"
+          ? document.querySelector<HTMLElement>('#booking .day-grid [tabindex="0"]')
+          : focus === "panel"
+            ? document.getElementById("hero-panel-title")
+            : document.getElementById(focus === "summary" ? "bk-problem" : focus === "done" ? "bk-done-h2" : "bk-h2");
     if (el) {
       if (focus === "panel") el.setAttribute("tabindex", "-1");
       el.focus();
@@ -262,12 +267,23 @@ export function BookingSection() {
     };
   }, [phase, step, holder, setState]);
 
-  if (phase === "fallback") return null;
+  // The section is always on the page (hidden in the fallback), so its status region is there from the first render,
+  // the server HTML included, before anything is announced in it (the UX Consultant's S3).
+  const shell = (status: string, body: ReactNode) => (
+    <section className="plate white bk" id="booking" hidden={phase === "fallback" || undefined}>
+      <div className="visually-hidden" role="status" id="bk-status">
+        {status}
+      </div>
+      {body}
+    </section>
+  );
+
+  if (phase === "fallback") return shell("", null);
 
   if (phase === "booked" && booked) {
     const at = new Date(booked.start);
-    return (
-      <section className="plate white bk" id="booking">
+    return shell(
+      "",
         <div className="wrap">
           <div className="bk-grid">
             <div className="bk-done" role="status">
@@ -288,16 +304,15 @@ export function BookingSection() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </div>,
     );
   }
 
   const chosenDay = days.find((d) => d.date === day) ?? null;
   const chosenSlot = days.flatMap((d) => d.times).find((t) => t.start === start) ?? null;
-  const go = (s: Step) => {
+  const go = (s: Step, focus: Focus = "heading") => {
     setStep(s);
-    setFocus("heading");
+    setFocus(focus);
   };
 
   // ---- step 1
@@ -415,8 +430,12 @@ export function BookingSection() {
       ]
     : [];
 
-  return (
-    <section className="plate white bk" id="booking">
+  // What the status region says: the times loading or missing, and a booking being sent. The messages on the page
+  // stay visible as they were; only this region is live, so nothing is read out twice.
+  const status = chosenDay && step === 1 ? (reloading ? W.loading(chosenDay.label) : slots.length ? "" : W.noTimes(chosenDay.label)) : sending ? W.booking : "";
+
+  return shell(
+    status,
       <div className="wrap">
         <Label>{W.eyebrow}</Label>
         <ol className="bk-steps" aria-label="Booking steps">
@@ -444,7 +463,7 @@ export function BookingSection() {
               <>
                 <Rows rows={callRows} />
                 {step > 1 && (
-                  <button type="button" className="link as-link" onClick={() => go(1)} disabled={sending}>
+                  <button type="button" className="link as-link" onClick={() => go(1, "day")} disabled={sending}>
                     {W.changeTime}
                   </button>
                 )}
@@ -563,9 +582,9 @@ export function BookingSection() {
               )}
               {step === 3 && (
                 <>
-                  <Check title={W.groups.call} rows={callRows} onEdit={() => go(1)} disabled={sending} />
+                  <Check title={W.groups.call} rows={callRows} onEdit={() => go(1, "day")} disabled={sending} />
                   {groupsFor(questions, values).map((g) => (
-                    <Check key={g.title} title={g.title} rows={g.rows} one={g.one} onEdit={() => go(2)} disabled={sending} />
+                    <Check key={g.title} title={g.title} rows={g.rows} one={g.one} onEdit={() => go(2, { id: g.first })} disabled={sending} />
                   ))}
                   <div className="ts">
                     <div className="ts-holder" ref={setHolder} />
@@ -609,8 +628,7 @@ export function BookingSection() {
             </form>
           </div>
         </div>
-      </div>
-    </section>
+      </div>,
   );
 }
 
@@ -660,13 +678,13 @@ function groupsFor(questions: Question[], values: Record<string, string>) {
     ["Email", (values.email ?? "").trim()],
     ...of("details").map((q) => [KNOWN[q.key!].row, answer(q)] as [string, string]),
   ];
-  const out: { title: string; rows: [string, string][]; one?: boolean }[] = [{ title: W.groups.details, rows: details }];
-  const org = of("organisation").map((q) => [KNOWN[q.key!].row, answer(q)] as [string, string]);
-  if (org.length) out.push({ title: W.groups.organisation, rows: org });
-  const discuss = of("discuss").map((q) => [KNOWN[q.key!].row, answer(q)] as [string, string]);
-  if (discuss.length) out.push({ title: W.groups.discuss, rows: discuss, one: true });
-  const other = questions.filter((q) => !q.key).map((q) => [q.label, answer(q)] as [string, string]);
-  if (other.length) out.push({ title: W.groups.other, rows: other });
+  // Each group's Edit button focuses the group's first field on step 2 (`first`, a field's DOM id; the UX Consultant's S2).
+  const out: { title: string; rows: [string, string][]; one?: boolean; first: string }[] = [{ title: W.groups.details, rows: details, first: fid(NAME_FIELD.id) }];
+  const known = (g: Group) => of(g).map((q) => [KNOWN[q.key!].row, answer(q)] as [string, string]);
+  if (of("organisation").length) out.push({ title: W.groups.organisation, rows: known("organisation"), first: fid(of("organisation")[0].id) });
+  if (of("discuss").length) out.push({ title: W.groups.discuss, rows: known("discuss"), one: true, first: fid(of("discuss")[0].id) });
+  const unknown = questions.filter((q) => !q.key);
+  if (unknown.length) out.push({ title: W.groups.other, rows: unknown.map((q) => [q.label, answer(q)] as [string, string]), first: fid(unknown[0].id) });
   return out;
 }
 

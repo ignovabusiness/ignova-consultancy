@@ -105,3 +105,7 @@ button.link.as-link { background: none; border: 0; padding: 0; font: inherit; fo
 .listbox[hidden] { display: none; }
 /* Turnstile's place: the design's faint bar until Cloudflare puts its widget in (usually invisible; a small panel when a check is needed). */
 .ts-holder:empty { width: 100%; max-width: 18.75rem; height: 0.25rem; border-radius: 0.25rem; background: var(--grey-100); }
+/* A field or day focused by an Edit button lands clear of the sticky header, its label in view (the UX Consultant's S2). */
+.bk .field, .bk .day { scroll-margin-top: 7rem; }
+/* The section waits, hidden, in the fallback: only its status region is in it (S3). */
+.bk[hidden] { display: none; }

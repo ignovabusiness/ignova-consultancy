@@ -78,11 +78,13 @@ describe("TimeSlots", () => {
   });
   it("says it is loading (read out), with decorative pills; or that there are no times", () => {
     const loading = renderToStaticMarkup(<TimeSlots legend="L" hint="H" slots={[]} chosen={null} onChoose={() => {}} state="loading" message="Checking free times for Thursday 10 December…" />);
-    expect(loading).toContain('<p class="small muted live" aria-live="polite">Checking free times for Thursday 10 December…</p>');
+    // Not live regions: the booking form announces these in its own status region (S3), so nothing is read twice.
+    expect(loading).toContain('<p class="small muted live">Checking free times for Thursday 10 December…</p>');
+    expect(loading).not.toContain("aria-live");
     expect(loading.match(/<span class="slot skel" aria-hidden="true"><\/span>/g)).toHaveLength(8);
     expect(loading).not.toContain("<button");
     const none = renderToStaticMarkup(<TimeSlots legend="L" hint="H" slots={[]} chosen={null} onChoose={() => {}} state="none" message="No free times." />);
-    expect(none).toContain('<p class="empty-times" aria-live="polite">No free times.</p>');
+    expect(none).toContain('<p class="empty-times">No free times.</p>');
   });
 });
 

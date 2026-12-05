@@ -31,7 +31,9 @@ describe("Book", () => {
     );
     expect(html).toMatch(/<p class="small" id="bookings-note">/);
     expect(html).not.toContain("Choose a time on Microsoft Bookings");
-    expect(html).not.toContain('id="booking"'); // no form section without the script
+    // The form's section waits hidden, holding only its status region, so the region is there before anything is
+    // announced in it (the UX Consultant's S3).
+    expect(html).toContain('<section class="plate white bk" id="booking" hidden=""><div class="visually-hidden" role="status" id="bk-status"></div></section>');
   });
 
   it("before launch, with no Bookings link, says to email hello@ignova.co.uk, with a button for it, and links nowhere outside the site", async () => {
@@ -62,7 +64,7 @@ describe("Book", () => {
     const outsidePanel = html.slice(0, html.indexOf('<aside class="hero-panel')) + html.slice(html.indexOf("</aside>"));
     expect(text(html)).not.toMatch(/remote, by video call|one-hour deep dive/);
     expect(text(outsidePanel)).not.toMatch(/Email us/);
-    expect([...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1])).toEqual(["page-hero dark dark-hero", "plate white", "plate chalk"]);
+    expect([...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1])).toEqual(["page-hero dark dark-hero", "plate white bk", "plate white", "plate chalk"]); // bk: the booking form's section, hidden until it starts
     expect(html).not.toMatch(/class="[^"]*\b(close|end)\b/);
   });
 
