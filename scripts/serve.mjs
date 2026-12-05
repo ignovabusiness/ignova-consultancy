@@ -7,9 +7,10 @@
  * /api/decap/auth and /api/decap/callback from functions/_lib/decap-oauth.ts, as Pages Functions would, so the
  * sign-in round trip can be proved locally with no other tool (PORT=8788, SITE_ORIGIN=http://localhost:8788).
  *
- * With BOOKING_FAKE set to one of the fake's scenarios ("ok", "slot_taken", ...), it answers the booking form's
- * /api/book addresses from lib/booking-fake.ts (DEC-409), so the form can be checked on the test copy (port 3002) with
- * no Microsoft account. Production never runs this server: Cloudflare Pages runs functions/api/book/ instead.
+ * With BOOKING_HARNESS set to one of scripts/booking-harness.mjs's modes ("ok", "graph_down", ...), it runs the
+ * REAL booking function (functions/_lib/booking.ts) at /api/book, as Pages Functions would, against a fake Microsoft
+ * that lives in the harness (DEC-409): the test copy on port 3002 rehearses the whole booking with no Microsoft
+ * account. Production never runs this server: Cloudflare Pages runs functions/api/book/, with no harness.
  */
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -50,18 +51,29 @@ const RULES = existsSync(path.join(OUT, "_headers")) ? parseHeaders(readFileSync
 /** The moved addresses, from out/_redirects, as Pages applies them (DEC-403). */
 const REDIRECTS = existsSync(path.join(OUT, "_redirects")) ? parseRedirects(readFileSync(path.join(OUT, "_redirects"), "utf8")) : [];
 
-const BOOKING_FAKE = process.env.BOOKING_FAKE ?? "";
-const SCENARIOS = ["ok", "slot_taken", "turnstile_failed", "rate_limited", "unavailable", "not_configured", "no_times"];
-if (BOOKING_FAKE && !SCENARIOS.includes(BOOKING_FAKE)) throw new Error(`BOOKING_FAKE must be one of: ${SCENARIOS.join(", ")}`);
-let fakeBooking = null;
+const BOOKING_HARNESS = process.env.BOOKING_HARNESS ?? "";
+let harness = null;
 
-/** The booking form's addresses, answered by the fake (only with BOOKING_FAKE set). */
-async function runBookingFake(req, res) {
-  if (!fakeBooking) fakeBooking = (await import("../lib/booking-fake.ts")).createFakeBookingApi(BOOKING_FAKE);
+/** The booking function's three addresses, run as Pages Functions would, with the harness's fake Microsoft. */
+async function runBooking(req, res, urlPath) {
+  if (!harness) {
+    const [{ MODES, harnessEnv, fakeMicrosoft }, booking] = await Promise.all([import("./booking-harness.mjs"), import("../functions/_lib/booking.ts")]);
+    if (!MODES.includes(BOOKING_HARNESS)) throw new Error(`BOOKING_HARNESS must be one of: ${MODES.join(", ")}`);
+    harness = { booking, env: harnessEnv(BOOKING_HARNESS), deps: { fetch: fakeMicrosoft(BOOKING_HARNESS), now: () => new Date(), log: (line) => console.log(JSON.stringify(line)) } };
+  }
+  const route = { "GET /api/book/slots": "handleSlots", "GET /api/book/questions": "handleQuestions", "POST /api/book": "handleBook" }[`${req.method} ${urlPath}`];
+  if (!route) {
+    res.writeHead(urlPath === "/api/book" || urlPath === "/api/book/slots" || urlPath === "/api/book/questions" ? 405 : 404, { "content-type": "text/plain" });
+    res.end();
+    return;
+  }
   const chunks = [];
   for await (const c of req) chunks.push(c);
-  const body = req.method === "GET" || req.method === "HEAD" ? undefined : Buffer.concat(chunks);
-  const response = await fakeBooking(new Request(`http://localhost:${PORT}${req.url}`, { method: req.method, headers: req.headers, body }));
+  // As Cloudflare does: the visitor's address in CF-Connecting-IP, whatever the request claimed.
+  const headers = new Headers(Object.entries(req.headers).filter(([k]) => k !== "cf-connecting-ip").map(([k, v]) => [k, String(v)]));
+  headers.set("cf-connecting-ip", req.socket.remoteAddress ?? "127.0.0.1");
+  const body = req.method === "POST" ? Buffer.concat(chunks) : undefined;
+  const response = await harness.booking[route](new Request(`http://localhost:${PORT}${req.url}`, { method: req.method, headers, body }), harness.env, harness.deps);
   res.writeHead(response.status, Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
 }
@@ -84,10 +96,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       });
       return;
     }
-    if (BOOKING_FAKE && (urlPath === "/api/book" || urlPath.startsWith("/api/book/"))) {
-      runBookingFake(req, res).catch(() => {
+    if (BOOKING_HARNESS && (urlPath === "/api/book" || urlPath.startsWith("/api/book/"))) {
+      runBooking(req, res, urlPath).catch(() => {
         res.writeHead(500, { "content-type": "text/plain" });
-        res.end("The booking fake failed.");
+        res.end("The booking rehearsal failed.");
       });
       return;
     }
@@ -102,5 +114,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const extra = Object.fromEntries(headersFor(RULES, urlPath));
     res.writeHead(file ? 200 : 404, { ...extra, "content-type": TYPES[path.extname(served)] ?? "application/octet-stream" });
     createReadStream(served).pipe(res);
-  }).listen(PORT, HOST, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}${BOOKING_FAKE ? `, with the booking fake (${BOOKING_FAKE})` : ""}`));
+  }).listen(PORT, HOST, () => console.log(`Serving out/ on http://localhost:${PORT}${ENV ? ", with the editor's sign-in helper" : ""}${BOOKING_HARNESS ? `, with the booking function rehearsal (${BOOKING_HARNESS})` : ""}`));
 }
