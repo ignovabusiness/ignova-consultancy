@@ -18,6 +18,9 @@ type Setup = {
   book?: FakeScenario;
   /** Answer /slots this late (past the form's 10-second limit, to test the timeout). */
   slotsDelayMs?: number;
+  /** After the first /slots answer: answer the next ones with this scenario, this late (the times reloaded after slot_taken). */
+  slotsAgain?: FakeScenario;
+  slotsAgainDelayMs?: number;
   /** "missing": the script fails to load; "slow": it arrives after the form's 10-second limit. */
   turnstile?: "pass" | "fail" | "missing" | "slow";
 };
@@ -27,11 +30,14 @@ async function open(page: Page, setup: Setup = {}) {
   const posts: Record<string, unknown>[] = [];
   const cloudflare: string[] = [];
   await page.clock.setFixedTime(NOW);
+  let slotCalls = 0;
   await page.route("**/api/book**", async (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname;
-    const scenario = (path === BOOKING_API.questions ? setup.questions : path === BOOKING_API.slots ? setup.slots : setup.book) ?? "ok";
+    const again = path === BOOKING_API.slots && slotCalls++ > 0;
+    const scenario = (path === BOOKING_API.questions ? setup.questions : path === BOOKING_API.slots ? (again && setup.slotsAgain) || setup.slots : setup.book) ?? "ok";
     if (path === BOOKING_API.slots && setup.slotsDelayMs) await new Promise((r) => setTimeout(r, setup.slotsDelayMs));
+    if (again && setup.slotsAgainDelayMs) await new Promise((r) => setTimeout(r, setup.slotsAgainDelayMs));
     if (req.method() === "POST") posts.push(JSON.parse(req.postData() ?? "{}"));
     const res = await createFakeBookingApi(scenario, () => NOW)(new Request(req.url(), { method: req.method(), body: req.postData() ?? undefined }));
     // A request the form gave up on (the timeout test) can no longer be answered.
@@ -59,6 +65,11 @@ const turnstileStub = (mode: "pass" | "fail") => `
   };`;
 
 const form = (page: Page) => page.locator("#booking");
+/** The fallback: the booking section is hidden, holding only its empty status region (S3), and no form. */
+async function expectNoForm(page: Page, timeout?: number) {
+  await expect(page.locator("#booking")).toBeHidden({ timeout });
+  await expect(page.locator("#booking .bk-form, #booking .bk-done")).toHaveCount(0);
+}
 const heading = (page: Page) => page.locator("#bk-h2");
 const focused = (page: Page) => page.evaluate(() => document.activeElement?.id ?? "");
 
@@ -261,6 +272,67 @@ test("a time taken meanwhile sends the reader back to choose another, the answer
   expect(posts).toHaveLength(1);
 });
 
+test("the bot check's caption says what may appear (the UX Consultant's S1)", async ({ page }) => {
+  await open(page);
+  await chooseTime(page);
+  await answer(page);
+  await form(page).getByRole("button", { name: "Continue" }).click();
+  await expect(form(page).locator(".ts p")).toHaveText(["A quick security check by Cloudflare may appear here."]);
+  await expect(form(page)).not.toContainText("bot check");
+});
+
+test("each Edit button opens its step at the group's first field, not the heading (S2)", async ({ page }) => {
+  await open(page);
+  await chooseTime(page);
+  await answer(page);
+  const toCheck = async () => {
+    await form(page).getByRole("button", { name: "Continue" }).click();
+    await expect(heading(page)).toHaveText("Check and confirm");
+  };
+  await toCheck();
+  for (const [button, id] of [
+    ["Edit your details", "bk-name"],
+    ["Edit your organisation", "bk-q-organisation"],
+    ["Edit what to discuss", "bk-q-discuss"],
+  ] as const) {
+    await form(page).getByRole("button", { name: button }).click();
+    await expect(heading(page)).toHaveText("About you and your organisation");
+    await expect.poll(() => focused(page)).toBe(id);
+    await toCheck();
+  }
+  // The call, and the booking card's "Change date or time": the chosen day, the grid's one tab stop.
+  for (const button of ["Edit the call", "Change date or time"]) {
+    await form(page).getByRole("button", { name: button }).click();
+    await expect(heading(page)).toHaveText("Choose a date and time");
+    await expect.poll(() => page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Thursday 10 December 2026");
+    await expect(page.locator(":focus")).toHaveAttribute("tabindex", "0");
+    await form(page).getByRole("button", { name: "Continue" }).click();
+    await toCheck();
+  }
+});
+
+test("one polite status region, there from the first render, reads out the times loading and missing (S3)", async ({ page }) => {
+  // The server HTML already has it, hidden with its section until the form starts.
+  const served = await (await page.request.get(`${REAL}/book/`)).text();
+  expect(served).toContain('<section class="plate white bk" id="booking" hidden=""><div class="visually-hidden" role="status" id="bk-status"></div></section>');
+
+  await open(page, { book: "slot_taken", slotsAgain: "no_times", slotsAgainDelayMs: 1500 });
+  const status = page.locator("#booking [role=status]");
+  await expect(status).toHaveCount(1);
+  await expect(status).toHaveId("bk-status");
+  await expect(status).toHaveText("");
+  await expect(page.locator("#booking [aria-live]")).toHaveCount(0); // nothing else is live, so nothing is read twice
+  await chooseTime(page);
+  await answer(page);
+  await form(page).getByRole("button", { name: "Continue" }).click();
+  await form(page).getByRole("button", { name: "Confirm booking" }).click();
+  // The time has gone: the times reload (slowly), then the day turns out to have none left.
+  await expect(status).toHaveText("Checking free times for Thursday 10 December…");
+  await expect(form(page).locator(".times .live")).toHaveText("Checking free times for Thursday 10 December…");
+  await expect(status).toHaveText("No free times on Thursday 10 December. Please choose another day.");
+  await expect(form(page).locator(".empty-times")).toHaveText("No free times on Thursday 10 December. Please choose another day.");
+});
+
 test("a failed bot check says to try again and resets the check", async ({ page }) => {
   await open(page, { book: "turnstile_failed" });
   await chooseTime(page);
@@ -292,7 +364,7 @@ for (const [name, setup] of [
   test(`shows the email fallback when ${name}`, async ({ page }) => {
     const { cloudflare } = await open(page, setup);
     await page.waitForLoadState("networkidle");
-    await expect(page.locator("#booking")).toHaveCount(0);
+    await expectNoForm(page);
     await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
     expect(cloudflare).toEqual([]);
   });
@@ -331,7 +403,7 @@ for (const [name, turnstile] of [
     await form(page).getByRole("button", { name: "Continue" }).click();
     // Step 3 asks for the script (a failed load can replace step 3 before its heading could be read).
     await expect.poll(() => cloudflare.length).toBe(1);
-    await expect(page.locator("#booking")).toHaveCount(0, { timeout: 15_000 });
+    await expectNoForm(page, 15_000);
     await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
     await expect.poll(() => focused(page)).toBe("hero-panel-title");
     expect(posts).toHaveLength(0);
@@ -343,7 +415,7 @@ test("shows the email fallback when the times take longer than 10 seconds", asyn
   await open(page, { slotsDelayMs: 11_000 });
   // Had the form waited, the times would have arrived at 11 seconds and the form with them.
   await page.waitForTimeout(12_500);
-  await expect(page.locator("#booking")).toHaveCount(0);
+  await expectNoForm(page);
   await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
 });
 
@@ -354,7 +426,7 @@ for (const code of ["rate_limited", "unavailable"] as const) {
     await answer(page);
     await form(page).getByRole("button", { name: "Continue" }).click();
     await form(page).getByRole("button", { name: "Confirm booking" }).click();
-    await expect(page.locator("#booking")).toHaveCount(0);
+    await expectNoForm(page);
     await expect(page.locator("aside.hero-panel")).toContainText(FALLBACK);
     await expect.poll(() => focused(page)).toBe("hero-panel-title");
   });

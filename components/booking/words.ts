@@ -35,7 +35,7 @@ export const W = {
   length: "30 minutes",
   groups: { call: "The call", details: "Your details", organisation: "Your organisation", discuss: "What to discuss", other: "Other questions" },
   notAnswered: "Not answered",
-  turnstileCaption: "Cloudflare's bot check sits here. It is usually invisible; when a check is needed, a small panel appears.",
+  turnstileCaption: "A quick security check by Cloudflare may appear here.",
   confirm: "Confirm booking",
   booking: "Booking…",
   confirmNote: (email: string) => `Microsoft Bookings will send the confirmation, with the calendar invitation and the Teams link, to ${email}.`,

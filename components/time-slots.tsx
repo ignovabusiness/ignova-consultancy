@@ -7,7 +7,8 @@ export type TimeSlot = { value: string; label: string; end: string };
 
 /**
  * The free times of one day as buttons (DEC-409, design a4697e4f): a fieldset with its legend, then a radio group, or
- * a message in its place while the times load or when there are none. One tab stop; the arrow keys, Home and End move
+ * a message in its place while the times load or when there are none. The messages are not live regions: a page that
+ * uses this announces them in its own status region (the booking form's #bk-status), so nothing is read out twice. One tab stop; the arrow keys, Home and End move
  * between the times; Enter or Space chooses. Styles: .times and .slots in components/booking/booking.css.
  */
 export function TimeSlots({
@@ -47,7 +48,7 @@ export function TimeSlots({
       <legend>{legend}</legend>
       {state === "loading" ? (
         <>
-          <p className="small muted live" aria-live="polite">
+          <p className="small muted live">
             {message}
           </p>
           <div className="slots">
@@ -57,7 +58,7 @@ export function TimeSlots({
           </div>
         </>
       ) : state === "none" ? (
-        <p className="empty-times" aria-live="polite">
+        <p className="empty-times">
           {message}
         </p>
       ) : (
