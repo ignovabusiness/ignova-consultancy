@@ -50,6 +50,8 @@ type State = {
   phase: Phase;
   days: SlotDay[];
   questions: Question[];
+  /** Why the fallback shows, when the reader should know: "turnstile", the security check's script did not load at step 3. */
+  cause?: "turnstile";
 };
 
 const Ctx = createContext<{ state: State; setState: (s: Partial<State>) => void; booked: BookingResponse | null; setBooked: (b: BookingResponse) => void } | null>(null);
@@ -77,7 +79,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       setState({ phase: "loading" });
       const [q, s] = await Promise.all([getQuestions(), getSlots(ukToday())]);
       if (!live) return;
-      if (!q.ok || !s.ok) return setState({ phase: "fallback" });
+      if (!q.ok || !s.ok) return setState({ phase: "fallback", cause: undefined });
       setState({ phase: "form", questions: q.value.questions, days: s.value.days });
     })();
     return () => {
@@ -116,39 +118,73 @@ function ContactLine() {
 
 const mailto = `mailto:${HELLO_EMAIL}`;
 
-/** The fallback's words and buttons: email first; Microsoft's page second, only when the build has its address. */
-function FallbackBody() {
+/**
+ * The fallback's words and buttons: email first; Microsoft's page second, only when the build has its address. When
+ * the security check's script did not load at step 3 (an extension or tracking prevention, most likely), the words say
+ * so, so the fallback does not look like the page reloading; the buttons stay the same.
+ */
+export function FallbackBody({ cause }: { cause?: State["cause"] }) {
+  const email = (
+    <a className="link" href={mailto}>
+      {HELLO_EMAIL}
+    </a>
+  );
+  if (cause === "turnstile")
+    return (
+      <>
+        <p className="small" id={BOOKING_URL ? "bookings-note" : undefined}>
+          {W.turnstileNoLoad}
+          {BOOKING_URL ? (
+            <>
+              {" You can book on Microsoft's page instead, or email "}
+              {email}
+              {" and we'll send you a time."}
+            </>
+          ) : (
+            <>
+              {" Email "}
+              {email}
+              {" and we'll send you a time."}
+            </>
+          )}
+        </p>
+        <FallbackButtons />
+      </>
+    );
   return BOOKING_URL ? (
     <>
       <p className="small" id="bookings-note">
         {"Our online booking isn't available right now. Email "}
-        <a className="link" href={mailto}>
-          {HELLO_EMAIL}
-        </a>
+        {email}
         {" and we'll send you a time, or book on Microsoft's page (it opens on Microsoft Bookings, in a new tab)."}
       </p>
-      <div className="actions">
-        <a className="btn primary" href={mailto}>
-          {W.fallbackEmail}
-        </a>
-        <a className="btn secondary on-dark" href={BOOKING_URL} target="_blank" rel="noreferrer" aria-describedby="bookings-note">
-          {W.fallbackMicrosoft}
-        </a>
-      </div>
+      <FallbackButtons />
     </>
   ) : (
     <>
       <p className="small">
-        Online booking opens soon. Until then, email{" "}
-        <a className="link" href={mailto}>
-          {HELLO_EMAIL}
-        </a>{" "}
-        and we will send you a time.
+        Online booking opens soon. Until then, email {email} and we will send you a time.
       </p>
+      <FallbackButtons />
+    </>
+  );
+}
+
+/** The fallback's buttons: "Email us for a time"; with the build's Bookings address, "Book on Microsoft's page" too. */
+function FallbackButtons() {
+  return BOOKING_URL ? (
+    <div className="actions">
       <a className="btn primary" href={mailto}>
         {W.fallbackEmail}
       </a>
-    </>
+      <a className="btn secondary on-dark" href={BOOKING_URL} target="_blank" rel="noreferrer" aria-describedby="bookings-note">
+        {W.fallbackMicrosoft}
+      </a>
+    </div>
+  ) : (
+    <a className="btn primary" href={mailto}>
+      {W.fallbackEmail}
+    </a>
   );
 }
 
@@ -186,7 +222,7 @@ export function BookingPanel() {
           </a>
         </>
       ) : (
-        <FallbackBody />
+        <FallbackBody cause={state.cause} />
       )}
       <ContactLine />
       <PanelPrivacy />
@@ -227,7 +263,7 @@ export function BookingSection() {
   const [holder, setHolder] = useState<HTMLDivElement | null>(null);
 
   const fallback = () => {
-    setState({ phase: "fallback" });
+    setState({ phase: "fallback", cause: undefined });
     setFocus("panel");
   };
 
@@ -265,7 +301,7 @@ export function BookingSection() {
     p.catch(() => {
       if (!live) return;
       focusNext.current = "panel";
-      setState({ phase: "fallback" });
+      setState({ phase: "fallback", cause: "turnstile" });
     });
     return () => {
       live = false;
@@ -539,7 +575,7 @@ export function BookingSection() {
                 </ul>
               </div>
             )}
-            <form className="bk-step" action="#" method="post" noValidate onSubmit={submit}>
+            <form className="bk-step" method="post" noValidate onSubmit={submit}>
               {step === 1 && (
                 <>
                   <DayGrid
